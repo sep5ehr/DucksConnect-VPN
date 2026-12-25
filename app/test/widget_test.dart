@@ -625,7 +625,7 @@ void main() {
     final core = CoreController(
       () async => throw const CoreUnavailable(
         CoreProblem.noCore,
-        'C:/x/arman-vpn-core.exe',
+        'C:/x/ducksconnect-core.exe',
       ),
       pollInterval: const Duration(hours: 1),
     );
@@ -636,7 +636,7 @@ void main() {
     expect(find.text("Can't reach the core"), findsOneWidget);
     expect(
       find.text(
-        'The core program was not found next to the app (C:/x/arman-vpn-core.exe).',
+        'The core program was not found next to the app (C:/x/ducksconnect-core.exe).',
       ),
       findsOneWidget,
     );
@@ -5128,7 +5128,7 @@ class FakeTunService implements TunService {
   String? prompt;
 
   @override
-  String get executable => 'arman-vpn-tun.exe';
+  String get executable => 'ducksconnect-tun.exe';
 
   @override
   Future<TunServiceResult> install({String? prompt}) async {

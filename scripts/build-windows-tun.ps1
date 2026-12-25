@@ -1,4 +1,4 @@
-# Builds the TUN service (core\cmd\arman-vpn-tun) into -Out as
+# Builds the TUN service (core\cmd\ducksconnect-tun) into -Out as
 # ducksconnect-tun.exe, beside the core, from where the app installs it.
 # scripts\build-windows.ps1 and scripts\update-installed-windows.ps1 run it.
 #
@@ -20,15 +20,15 @@ $public = if ($PSBoundParameters.ContainsKey('PublicKey')) { $PublicKey } else {
 Push-Location "$root\core"
 try {
     $env:APP_VERSION = $Version
-    go generate ./cmd/arman-vpn-tun
-    if ($LASTEXITCODE -ne 0) { throw 'go generate failed (arman-vpn-tun)' }
+    go generate ./cmd/ducksconnect-tun
+    if ($LASTEXITCODE -ne 0) { throw 'go generate failed (ducksconnect-tun)' }
 
     # windowsgui: no console window when the app or Setup starts it.
     $ldflags = "-s -w -H windowsgui -X github.com/duckworks/ducksconnect/core/internal/version.Current=$Version"
     if ($public) { $ldflags += " -X github.com/duckworks/ducksconnect/core/internal/signing.Key=$public" }
     $exe = Join-Path $Out 'ducksconnect-tun.exe'
-    go build -tags with_gvisor -trimpath -ldflags $ldflags -o $exe ./cmd/arman-vpn-tun
-    if ($LASTEXITCODE -ne 0) { throw 'go build failed (arman-vpn-tun)' }
+    go build -tags with_gvisor -trimpath -ldflags $ldflags -o $exe ./cmd/ducksconnect-tun
+    if ($LASTEXITCODE -ne 0) { throw 'go build failed (ducksconnect-tun)' }
     if ($public) {
         go run ./tools/sign $exe
         if ($LASTEXITCODE -ne 0) { throw 'signing the TUN service failed' }

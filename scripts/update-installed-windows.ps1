@@ -53,7 +53,7 @@ $public = & "$PSScriptRoot\signing-key.ps1"
 Push-Location "$root\core"
 try {
     $env:APP_VERSION = $version
-    go generate ./cmd/arman-vpn-core
+    go generate ./cmd/ducksconnect-core
     if ($LASTEXITCODE -ne 0) { throw 'go generate failed' }
     $ldflags = "-s -w -X github.com/armanlife/arman-vpn-client/core/internal/version.Current=$version"
     if ($public) { $ldflags += " -X github.com/armanlife/arman-vpn-client/core/internal/signing.Key=$public" }
@@ -68,9 +68,9 @@ try {
     }
     $ldflags += $local.Ldflags
     if ($local.Tags.Count -gt 0) {
-        go build -trimpath -tags ($local.Tags -join ',') -ldflags $ldflags -o "$coreOut\arman-vpn-core.exe" ./cmd/arman-vpn-core
+        go build -trimpath -tags ($local.Tags -join ',') -ldflags $ldflags -o "$coreOut\ducksconnect-core.exe" ./cmd/ducksconnect-core
     } else {
-        go build -trimpath -ldflags $ldflags -o "$coreOut\arman-vpn-core.exe" ./cmd/arman-vpn-core
+        go build -trimpath -ldflags $ldflags -o "$coreOut\ducksconnect-core.exe" ./cmd/ducksconnect-core
     }
     if ($LASTEXITCODE -ne 0) { throw 'go build failed' }
 } finally {
@@ -150,10 +150,10 @@ if ($LASTEXITCODE -ge 8) { throw "copying the app failed (robocopy $LASTEXITCODE
 # old icon, say) must not stay behind and be used.
 robocopy "$release\data" "$dir\data" /MIR /R:10 /W:1 /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { throw "copying the app's assets failed (robocopy $LASTEXITCODE)" }
-robocopy $coreOut "$dir\core" arman-vpn-core.exe arman-vpn-tun.exe arman-vpn-tun.exe.sig aether.exe /R:10 /W:1 /NFL /NDL /NJH /NJS /NP | Out-Null
+robocopy $coreOut "$dir\core" ducksconnect-core.exe ducksconnect-tun.exe ducksconnect-tun.exe.sig aether.exe /R:10 /W:1 /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { throw "copying the core failed (robocopy $LASTEXITCODE)" }
-if (-not (Test-Path "$coreOut\arman-vpn-tun.exe.sig")) {
-    Remove-Item "$dir\core\arman-vpn-tun.exe.sig" -ErrorAction SilentlyContinue
+if (-not (Test-Path "$coreOut\ducksconnect-tun.exe.sig")) {
+    Remove-Item "$dir\core\ducksconnect-tun.exe.sig" -ErrorAction SilentlyContinue
 }
 Set-ItemProperty $uninstallKey -Name DisplayVersion -Value $version
 Write-Host "Installed $version in $dir"
@@ -161,9 +161,9 @@ Write-Host "Installed $version in $dir"
 # The installed TUN service, if any, replaces itself with the new one: the
 # app's core asks only when the service is older, and a test build keeps
 # the version. It refuses a build its key did not sign (then install it
-# again: core\arman-vpn-tun.exe install, with the administrator prompt).
+# again: core\ducksconnect-tun.exe install, with the administrator prompt).
 if (Get-Service ArmanVPNTun -ErrorAction SilentlyContinue) {
-    $p = Start-Process -FilePath "$dir\core\arman-vpn-tun.exe" -ArgumentList update -Wait -PassThru -NoNewWindow -RedirectStandardError "$coreOut\tun-update.txt"
+    $p = Start-Process -FilePath "$dir\core\ducksconnect-tun.exe" -ArgumentList update -Wait -PassThru -NoNewWindow -RedirectStandardError "$coreOut\tun-update.txt"
     $why = (Get-Content "$coreOut\tun-update.txt" -Raw -ErrorAction SilentlyContinue)
     if ($p.ExitCode -eq 0) { Write-Host 'The TUN service updated itself' }
     elseif ($why -match 'already this build') { Write-Host 'The TUN service is already this build' }

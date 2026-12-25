@@ -1,6 +1,6 @@
 # Prints the public half of the key that updates are signed with
 # (core\internal\signing): the release's SHA256SUMS.txt, which the Windows
-# app checks before it installs a new version, and arman-vpn-tun.exe,
+# app checks before it installs a new version, and ducksconnect-tun.exe,
 # which the installed TUN service checks before it replaces itself. The
 # private key comes from ARMAN_VPN_SIGNING_KEY (base64, CI's secret) or
 # the file named by ARMAN_VPN_SIGNING_KEY_FILE (a developer key); without

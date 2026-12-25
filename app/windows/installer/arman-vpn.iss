@@ -16,7 +16,7 @@
 ; its folder, which the next install offers again.
 ;
 ; The TUN mode's service is the one part that needs administrator rights:
-; Setup always runs core\arman-vpn-tun.exe install, which asks for them
+; Setup always runs core\ducksconnect-tun.exe install, which asks for them
 ; itself and installs the service in Program Files; the uninstall removes it
 ; again.
 
@@ -189,13 +189,13 @@ Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopico
 ; prompt; declined, the app installs it the first time TUN mode is chosen.
 ; Not in a silent run: no prompt there, and an installed service updates
 ; itself from the app.
-Filename: "{app}\core\arman-vpn-tun.exe"; Parameters: "install"; Flags: waituntilterminated skipifsilent; Check: not TunServiceInstalled
+Filename: "{app}\core\ducksconnect-tun.exe"; Parameters: "install"; Flags: waituntilterminated skipifsilent; Check: not TunServiceInstalled
 Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
 
 ; The TUN service goes with the app: through its pipe, with no prompt while
 ; it runs; it does nothing when the service is not installed.
 [UninstallRun]
-Filename: "{app}\core\arman-vpn-tun.exe"; Parameters: "uninstall"; Flags: waituntilterminated; RunOnceId: "RemoveTunService"
+Filename: "{app}\core\ducksconnect-tun.exe"; Parameters: "uninstall"; Flags: waituntilterminated; RunOnceId: "RemoveTunService"
 
 ; The app updates itself (core\internal\update) by replacing its files, so
 ; this uninstaller does not know every file a later version brought: the
@@ -232,7 +232,7 @@ begin
 end;
 
 // TunServiceInstalled tells whether the TUN mode's Windows service is
-// installed (core\cmd\arman-vpn-tun).
+// installed (core\cmd\ducksconnect-tun).
 function TunServiceInstalled: Boolean;
 begin
   Result := RegKeyExists(HKLM, 'SYSTEM\CurrentControlSet\Services\ArmanVPNTun');
