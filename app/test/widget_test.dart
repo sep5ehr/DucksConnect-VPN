@@ -613,7 +613,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Refused'), findsOneWidget);
     expect(find.text('Active'), findsNothing);
-    expect(find.textContaining('Mozilla refused this account'), findsOneWidget);
+    expect(find.textContaining('DucksConnect refused this account'), findsOneWidget);
     expect(find.text('Sign in again'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox());
@@ -879,7 +879,7 @@ void main() {
 
     expect(
       find.text(
-        'Mozilla did not complete the final step of adding the account '
+        'DucksConnect did not complete the final step of adding the account '
         '(HTTP 406).',
       ),
       findsOneWidget,
@@ -1775,7 +1775,7 @@ void main() {
         'Connection',
         'Routing',
         'DNS',
-        'If Mozilla is blocked',
+        'If DucksConnect is blocked',
         'WARP',
         'Relay server',
         'TLS fragmentation',
@@ -1936,7 +1936,7 @@ void main() {
     expect(texts(0), 'General, General, Connection, Routing, DNS');
     expect(
       texts(1),
-      'If Mozilla is blocked, WARP, Relay server, TLS fragmentation, '
+      'If DucksConnect is blocked, WARP, Relay server, TLS fragmentation, '
       'Upstream proxy',
     );
     expect(texts(2), 'App, Data usage, Logs, Advanced, Reset settings');
@@ -1953,7 +1953,7 @@ void main() {
     core.dispose();
   });
 
-  testWidgets('the relay server is under If Mozilla is blocked', (
+  testWidgets('the relay server is under If DucksConnect is blocked', (
     tester,
   ) async {
     stillMotion(tester);
@@ -2220,7 +2220,7 @@ void main() {
       await tester.ensureVisible(fingerprint);
       await tester.tap(fingerprint);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Firefox').last);
+      await tester.tap(find.text('Alternative').last);
       await tester.pumpAndSettle();
       network = api.config['network'] as Map<String, Object?>;
       expect(network['warp_fingerprint'], 'firefox');
@@ -2956,7 +2956,7 @@ void main() {
     final ports = find.descendant(
       of: find
           .ancestor(
-            of: find.text('Ports Mozilla does not support'),
+            of: find.text('Ports DucksConnect does not support'),
             matching: find.byType(Row),
           )
           .first,
@@ -3548,7 +3548,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text("Don't have a Firefox Account?"), findsOneWidget);
+    expect(find.text("Don't have a DucksConnect account?"), findsOneWidget);
     expect(find.text('accounts.firefox.com'), findsOneWidget);
 
     await tester.tap(find.text('About'));

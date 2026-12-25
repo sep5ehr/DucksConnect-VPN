@@ -93,7 +93,7 @@ void main() {
     // Mozilla answers and refuses the country (HTTP 451): not a block.
     expect(
       failureCodeText(fa, Failure.region),
-      'سرویس موزیلا در کشور شما ارائه نمی‌شود.',
+      'سرویس DucksConnect در کشور شما ارائه نمی‌شود.',
     );
     expect(fa.noNetwork, isNot(contains('داده')));
   });
