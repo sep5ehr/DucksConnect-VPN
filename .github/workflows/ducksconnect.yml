@@ -34,6 +34,8 @@ jobs:
           set -euo pipefail
           git clone --depth 1 https://github.com/armanlife/arman-vpn-client.git "$RUNNER_TEMP/upstream"
           rsync -a --delete --exclude='.git' --exclude='.github/workflows/*' "$RUNNER_TEMP/upstream/" ./
+          mkdir -p app/lib/ui
+          cp patches/login_gate.dart app/lib/ui/login_gate.dart
           python3 - <<'PY'
           from pathlib import Path
           import json, re
@@ -49,7 +51,8 @@ jobs:
           # Keep the upstream license and notices; rebrand only product-facing
           # identifiers. The Go module path stays upstream to avoid breaking imports.
           edit("README.md", lambda s: s.replace("Arman VPN", "DucksConnect").replace("armanlife/arman-vpn-client", "sep5ehr/DucksConnect-VPN"))
-          edit("app/pubspec.yaml", lambda s: s.replace("name: arman_vpn", "name: ducks_connect").replace("Cross-platform shell for the Go VPN core", "DucksConnect VPN client"))
+          edit("app/pubspec.yaml", lambda s: s.replace("name: arman_vpn", "name: ducks_connect").replace("Cross-platform shell for the Go VPN core", "DucksConnect VPN client").replace("dependencies:\n  flutter:", "dependencies:\n  crypto: ^3.0.6\n  flutter:"))
+          edit("app/lib/ui/app.dart", lambda s: s.replace("import 'welcome_page.dart';", "import 'welcome_page.dart';\nimport 'login_gate.dart';").replace("home: Shell(core: core, settings: settings),", "home: DucksConnectLoginGate(child: Shell(core: core, settings: settings)),"))
           edit("app/lib/app_info.dart", lambda s: s.replace("armanlife/arman-vpn-client", "sep5ehr/DucksConnect-VPN")
                .replace("https://raw.githubusercontent.com/arman-org/update-manifests/main/arman-vpn-client/updates.json",
                         "https://raw.githubusercontent.com/sep5ehr/DucksConnect-VPN/main/.github/updates.json")
