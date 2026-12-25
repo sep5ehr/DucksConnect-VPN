@@ -22,6 +22,7 @@ import 'servers_page.dart';
 import 'settings_page.dart';
 import 'still_when_hidden.dart';
 import 'welcome_page.dart';
+import 'login_gate.dart';
 import 'widgets.dart';
 
 ThemeData _theme(Brightness brightness, Locale locale) {
@@ -126,7 +127,7 @@ class VpnApp extends StatelessWidget {
           ),
         );
       },
-      home: Shell(core: core, settings: settings),
+      home: DucksConnectLoginGate(child: Shell(core: core, settings: settings)),
     ),
   );
 }
