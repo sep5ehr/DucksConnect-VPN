@@ -151,7 +151,7 @@ func (d *Daemon) useController(e *proxyEngine, why wakeReason) (c *proxy.Control
 	d.mu.Unlock()
 	if err, wait := e.wakeWait(waitReason, time.Now()); err != nil {
 		at, _, _ := e.wakeFailure()
-		return nil, nil, proxy.NotConnected(fmt.Errorf("connecting to Mozilla failed %s ago; trying again in %s: %w", time.Since(at).Round(time.Second), wait.Round(time.Second), err))
+		return nil, nil, proxy.NotConnected(fmt.Errorf("connecting to DucksConnect failed %s ago; trying again in %s: %w", time.Since(at).Round(time.Second), wait.Round(time.Second), err))
 	}
 	wake := func(e *proxyEngine) error { return d.wake(e, why) }
 	if d.wakeHook != nil {
@@ -241,13 +241,13 @@ func (d *Daemon) wake(e *proxyEngine, why wakeReason) error {
 		e.idle.wakeErr, e.idle.wakeCode, e.idle.wakeFailedAt = err, code, now
 		e.idle.wakeRetryAt, e.idle.wakeLasting = now.Add(wait), lasting
 		e.idle.mu.Unlock()
-		logx.Warn("connecting to Mozilla failed; the proxy stays idle and connections wait before trying again retry_in=%s err=%s", wait, logx.Err(err))
+		logx.Warn("connecting to DucksConnect failed; the proxy stays idle and connections wait before trying again retry_in=%s err=%s", wait, logx.Err(err))
 		d.noteConnectFailure(e, attempt, code, lasting)
 		if errors.Is(err, accounts.ErrNoUsableAccount) {
 			// The restarted engine reports the wait for an account.
 			d.RequestRestart()
 		}
-		return proxy.NotConnected(fmt.Errorf("connecting to Mozilla: %w", err))
+		return proxy.NotConnected(fmt.Errorf("connecting to DucksConnect: %w", err))
 	}
 	if !d.runController(e, controller) {
 		return errProxyNotRunning
@@ -323,7 +323,7 @@ func (d *Daemon) sleepIfIdle(e *proxyEngine) bool {
 	if err := proxy.WriteIdleStatus(e.statusFile, proxy.StatusSleeping); err != nil {
 		logx.Warn("writing status file failed path=%s err=%s", e.statusFile, logx.Err(err))
 	}
-	logx.Info("no connection through Mozilla for %s; the proxy sleeps and the account is not used until the next connection", limit)
+	logx.Info("no connection through DucksConnect for %s; the proxy sleeps and the account is not used until the next connection", limit)
 	return true
 }
 

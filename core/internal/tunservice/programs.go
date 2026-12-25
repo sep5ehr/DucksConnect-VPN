@@ -193,7 +193,7 @@ func (s *session) tellRefused(name, path string) {
 	}
 	s.told[key] = true
 	s.toldMu.Unlock()
-	logx.Info("TUN: UDP of program=%s refused (Mozilla does not carry its port)", name)
+	logx.Info("TUN: UDP of program=%s refused (DucksConnect does not carry its port)", name)
 	// Off the packet path: the core may be slow to read.
 	go func() { _ = s.owner.Send(tunapi.Message{Type: tunapi.TypeUDPRefused, Program: name, Path: path}) }()
 }

@@ -56,7 +56,7 @@ func dnsDescription(cfg config.DNS) string {
 func (d *Daemon) dnsTestTargets() [][2]string {
 	cfg := d.config()
 	targets := [][2]string{
-		{"api.accounts.firefox.com", "Firefox Accounts"},
+		{"api.accounts.firefox.com", "DucksConnect accounts"},
 		{hostOf(cfg.Network.GuardianEndpoint), "Guardian (proxy pass)"},
 		{"firefox.settings.services.mozilla.com", "Server list"},
 	}
@@ -68,7 +68,7 @@ func (d *Daemon) dnsTestTargets() [][2]string {
 			}
 		}
 	}
-	return append(targets, [2]string{upstream, "Proxy server (Fastly)"})
+	return append(targets, [2]string{upstream, "Proxy server (DucksConnect)"})
 }
 
 func hostOf(raw string) string {

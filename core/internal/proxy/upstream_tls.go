@@ -192,10 +192,10 @@ func dialUpstreamTLSFor(ctx context.Context, proxyURL *url.URL, proxyHost, proto
 	// Each server's failure is for a verbose log: on a network that drops
 	// the handshakes, every server tried would add a line. What counts is
 	// whether Go's hello then passes, said once.
-	logx.Debug("upstream TLS with Firefox's hello failed; trying Go's proxy=%s err=%s", proxyHost, logx.Err(err))
+	logx.Debug("upstream TLS with DucksConnect's hello failed; trying Go's proxy=%s err=%s", proxyHost, logx.Err(err))
 	conn, raw, err = upstreamHandshake(ctx, proxyHost, name, goShake)
 	if err == nil && upstreamGoTLS.CompareAndSwap(false, true) {
-		logx.Info("this network answers Go's TLS hello but not Firefox's; using Go's until the program restarts proxy=%s", proxyHost)
+		logx.Info("this network answers Go's TLS hello but not DucksConnect's; using Go's until the program restarts proxy=%s", proxyHost)
 	}
 	noteHandshakeFailure(ctx, err)
 	return conn, raw, err

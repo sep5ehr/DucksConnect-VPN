@@ -17,6 +17,10 @@ const appVersion = String.fromEnvironment('APP_VERSION', defaultValue: '0.0.0');
 /// check.
 const githubRepo = 'sep5ehr/DucksConnect-VPN';
 
+/// The account comes from the DucksConnect panel: the app offers no pages or
+/// buttons to see or add accounts. main.dart sets it.
+bool managedApp = false;
+
 /// The update manifest and its mirror. A build may name others
 /// (--dart-define=UPDATE_MANIFEST_URL=..., UPDATE_MANIFEST_MIRROR=...) to
 /// show a manifest that is not published yet on a device, without touching

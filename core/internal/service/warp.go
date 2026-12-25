@@ -137,7 +137,7 @@ func (d *Daemon) connectWithWarp(ctx context.Context, connect func() (*proxy.Con
 	}
 	if warpAlways(n) {
 		// Never directly: WARP or nothing.
-		logx.Info("WARP: Mozilla is reached through WARP alone (network.warp_always)")
+		logx.Info("WARP: DucksConnect is reached through WARP alone (network.warp_always)")
 		if !d.useWarp(ctx, n) {
 			return nil, &proxy.WarpError{Err: errors.New("WARP did not connect")}
 		}
@@ -146,7 +146,7 @@ func (d *Daemon) connectWithWarp(ctx context.Context, connect func() (*proxy.Con
 	memory := evasion.NetworkMemory()
 	op := d.operator(ctx)
 	if strikes := memory.Strikes(warpDir, op.key); strikes > 0 {
-		logx.Info("WARP: Mozilla was not reached directly on this network lately, and was through WARP; connecting through WARP network=%q", op.key)
+		logx.Info("WARP: DucksConnect was not reached directly on this network lately, and was through WARP; connecting through WARP network=%q", op.key)
 		if d.useWarp(ctx, n) {
 			controller, err := connect()
 			if err == nil {
@@ -178,7 +178,7 @@ func (d *Daemon) connectWithWarp(ctx context.Context, connect func() (*proxy.Con
 		}
 		return controller, err
 	}
-	logx.Warn("Mozilla did not connect directly; trying through WARP err=%s", logx.Err(err))
+	logx.Warn("DucksConnect did not connect directly; trying through WARP err=%s", logx.Err(err))
 	if !d.useWarp(ctx, n) {
 		return nil, err
 	}
@@ -816,7 +816,7 @@ func (d *Daemon) connectWarpOnly(ctx context.Context, e *proxyEngine) (*proxy.Co
 	e.idle.mu.Lock()
 	e.selected, e.selectionSource = server, "warp_only"
 	e.idle.mu.Unlock()
-	logx.Info("connected through WARP alone, without Mozilla")
+	logx.Info("connected through WARP alone, without DucksConnect")
 	return controller, nil
 }
 

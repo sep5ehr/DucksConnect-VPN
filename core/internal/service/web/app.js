@@ -10,8 +10,8 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 
 const PAGES = {
   overview: ["Overview", ""],
-  locations: ["Servers", "Mozilla's exit locations"],
-  accounts: ["Accounts", "Firefox Accounts used in rotation"],
+  locations: ["Servers", "DucksConnect's exit locations"],
+  accounts: ["Accounts", "DucksConnect accounts used in rotation"],
   logs: ["Logs", "Live service log"],
   settings: ["Settings", "Stored in config.json in the data folder"],
   help: ["Help", "What this proxy can and cannot do"],
@@ -227,12 +227,12 @@ function statusLabel(account, status = account.status) {
   return STATUS_LABELS[status] || status;
 }
 
-// placeName names where the proxy leaves from. Mozilla's recommended
+// placeName names where the proxy leaves from. DucksConnect's recommended
 // location names no place, so the public IP check's city and country are
 // used for it when known.
 function placeName(proxy, exit = state.status && state.status.exit) {
   if (!proxy) return "";
-  // WARP alone has no location of Mozilla's: where WARP leaves, once known.
+  // WARP alone has no location of DucksConnect's: where WARP leaves, once known.
   if (proxy.selection_source === "warp_only") {
     if (!exit || !exit.country_code) return "WARP";
     const country = exit.country_name || countryName(exit.country_code);
@@ -253,7 +253,7 @@ function locationName(loc) {
 }
 
 // Secret fields. The SOCKS5 password, the new dashboard password, and the
-// Firefox Account password are text fields masked with CSS (class
+// DucksConnect account password are text fields masked with CSS (class
 // "secret"), not type=password, so the browser's password manager neither
 // offers saved passwords nor a generated one for them; browsers without
 // -webkit-text-security fall back to type=password. Every secret, the login
@@ -291,7 +291,7 @@ function hideSecrets(root) {
   for (const input of root.querySelectorAll("input[data-reveal]")) setRevealed(input, false);
 }
 
-// The public IP is the address websites see: Mozilla's exit, as reported
+// The public IP is the address websites see: DucksConnect's exit, as reported
 // by the public IP check, IPv4 and IPv6 separately (api-ipv4/api-ipv6.ip.sb,
 // else Cloudflare's trace). Sites reachable over IPv6 see the IPv6 one.
 const REGION_NAMES = typeof Intl.DisplayNames === "function" ? new Intl.DisplayNames(["en"], { type: "region" }) : null;
@@ -493,7 +493,7 @@ function renderStatus() {
   pill.textContent = asleep ? "Sleeping" : label;
   $("#mini-status").className = "mini-status " + look;
   // The recommended location shows the flag of the country it leaves from.
-  // So does WARP alone, which has no location of Mozilla's; before the
+  // So does WARP alone, which has no location of DucksConnect's; before the
   // exit is known it shows no flag.
   const warpOnly = Boolean(s.proxy && s.proxy.selection_source === "warp_only");
   const exitCode = s.exit && s.exit.country_code;
@@ -516,15 +516,15 @@ function renderStatus() {
   const viaWarp = Boolean(s.warp && s.warp.active);
   $("#hero-eyebrow").textContent = sleeping ? "Sleeping: wakes on the next connection"
     : phase !== "running" ? "Proxy status"
-    : warpOnly ? "Connected through WARP, without Mozilla"
-    : viaWarp ? "Connected through Mozilla VPN, by way of WARP"
-    : "Connected through Mozilla VPN";
+    : warpOnly ? "Connected through WARP, without DucksConnect"
+    : viaWarp ? "Connected through DucksConnect VPN, by way of WARP"
+    : "Connected through DucksConnect VPN";
   $("#hero-title").textContent = phase === "running" ? placeName(s.proxy) || "Connected" : label;
   let message = phase === "running" ? (warpOnly ? "Cloudflare WARP" : s.proxy ? s.proxy.upstream : "") : s.state.message;
   if (s.state.retry_at && phase !== "running") message += ` · next attempt ${relative(s.state.retry_at)}`;
   if (s.pass && s.pass.last_error) message += ` · last renewal error: ${s.pass.last_error}`;
-  if (phase === "off") message = "Turned off: the proxy port is closed and nothing connects to Mozilla. Turn it on here or in the app.";
-  if (sleeping) message = `No connection through Mozilla since ${relative(s.proxy.sleeping_since)}: the session is closed and the account is not used. The next connection, a connection test, or a real-delay test wakes it in a few seconds.`;
+  if (phase === "off") message = "Turned off: the proxy port is closed and nothing connects to DucksConnect. Turn it on here or in the app.";
+  if (sleeping) message = `No connection through DucksConnect since ${relative(s.proxy.sleeping_since)}: the session is closed and the account is not used. The next connection, a connection test, or a real-delay test wakes it in a few seconds.`;
   $("#hero-message").textContent = message;
   const chips = $("#hero-chips");
   chips.replaceChildren();
@@ -537,9 +537,9 @@ function renderStatus() {
       s.exit ? ipChip(s.exit) : null,
     ].filter(Boolean));
   }
-  if (s.upstream_proxy) chips.append(el("span", { class: "chip ok", title: `Connections to Mozilla go through ${s.upstream_proxy}` }, icon("lan"), "Upstream proxy on"));
-  if (s.warp && s.warp.only) chips.append(el("span", { class: "chip warn", title: "Everything goes through WARP, without Mozilla" }, icon("cloud"), "WARP only"));
-  else if (s.warp && s.warp.active) chips.append(el("span", { class: "chip ok", title: "Connections to Mozilla go through WARP" }, icon("cloud"), "Through WARP"));
+  if (s.upstream_proxy) chips.append(el("span", { class: "chip ok", title: `Connections to DucksConnect go through ${s.upstream_proxy}` }, icon("lan"), "Upstream proxy on"));
+  if (s.warp && s.warp.only) chips.append(el("span", { class: "chip warn", title: "Everything goes through WARP, without DucksConnect" }, icon("cloud"), "WARP only"));
+  else if (s.warp && s.warp.active) chips.append(el("span", { class: "chip ok", title: "Connections to DucksConnect go through WARP" }, icon("cloud"), "Through WARP"));
   $("#run-test").disabled = phase !== "running" || state.testing;
   $("#power span").textContent = phase === "off" ? "Turn on" : "Turn off";
   $("#power").classList.toggle("primary", phase === "off");
@@ -603,11 +603,11 @@ function renderStatus() {
 }
 
 // Notices explain requests refused in the last five minutes because of a
-// limit (a port Mozilla's proxy refuses, UDP); the server sends only those.
+// limit (a port DucksConnect's proxy refuses, UDP); the server sends only those.
 // Each one shows the latest destinations and can be closed on its own;
 // closing hides it until the next refusal of the same kind.
 const NOTICE_TEXT = {
-  port: (n) => [`Mozilla's proxy refused port ${n.detail}`, "It connects to ports 80, 443, 8080, and 8443 only; sites on other ports do not open through it.", "help-ports"],
+  port: (n) => [`DucksConnect's proxy refused port ${n.detail}`, "It connects to ports 80, 443, 8080, and 8443 only; sites on other ports do not open through it.", "help-ports"],
   command: (n) => [`An application asked for ${n.detail}`, "This type of connection isn't supported by the VPN.", "help-udp"],
   loop: () => ["This program's own connections come back to it", "Another program sends this program's traffic into its proxy, so nothing connects: in PassWall2, turn Localhost Proxy off.", "help-loop"],
 };
@@ -709,9 +709,9 @@ async function loadRoutingStatus() {
 function renderRoutingStatus(view) {
   state.regionRules = view.region_rules || [];
   renderSourceSelect(view.sources || []);
-  const [label, cls, note] = !view.enabled ? ["Off", "", "Everything goes through Mozilla"]
+  const [label, cls, note] = !view.enabled ? ["Off", "", "Everything goes through DucksConnect"]
     : view.active ? ["On", "ok", ""]
-    : ["Not working", "bad", `Everything goes through Mozilla: ${view.error || "the files are loading"}`];
+    : ["Not working", "bad", `Everything goes through DucksConnect: ${view.error || "the files are loading"}`];
   // Node.replaceChildren writes null as the text "null"; leave it out.
   $("#routing-state").replaceChildren(...[
     el("span", { class: `chip ${cls}`, text: view.updating ? "Downloading…" : label }),
@@ -775,7 +775,7 @@ $("#routing-restore").addEventListener("click", () => {
 });
 
 // The destination test asks the service where a destination goes.
-const ROUTE_LABELS = { direct: ["Direct", "ok"], proxy: ["Through Mozilla", "accent"], block: ["Blocked", "bad"] };
+const ROUTE_LABELS = { direct: ["Direct", "ok"], proxy: ["Through DucksConnect", "accent"], block: ["Blocked", "bad"] };
 
 async function testDestination() {
   const box = $("#route-test-result");
@@ -791,8 +791,8 @@ async function testDestination() {
       box.replaceChildren(...[
         el("span", { class: `chip ${cls}`, text: label }),
         el("code", { text: where }),
-        el("span", { class: "muted", text: why + (r.resolved ? ` (looked up through Mozilla: ${r.resolved})` : "") }),
-        r.port_refused ? el("span", { class: "warn-line", text: `Mozilla's proxy does not connect to port ${r.port}; it connects to 80, 443, 8080, and 8443 only. A Direct rule for this destination would let it open.` }) : null,
+        el("span", { class: "muted", text: why + (r.resolved ? ` (looked up through DucksConnect: ${r.resolved})` : "") }),
+        r.port_refused ? el("span", { class: "warn-line", text: `DucksConnect's proxy does not connect to port ${r.port}; it connects to 80, 443, 8080, and 8443 only. A Direct rule for this destination would let it open.` }) : null,
       ].filter(Boolean));
     } catch (error) {
       box.replaceChildren(el("span", { class: "form-error", text: error.message }));
@@ -878,7 +878,7 @@ function renderSpeed(traffic) {
   const direct = traffic.direct_down + traffic.direct_up;
   const sub = $("#kpi-speed-sub");
   sub.replaceChildren(el("span", { class: "speed-up", text: `↑ ${formatRate(traffic.up_rate)}` }), ` · ${total}`);
-  sub.title = `Since the proxy started: ${formatBytes(traffic.down)} down and ${formatBytes(traffic.up)} up through Mozilla` +
+  sub.title = `Since the proxy started: ${formatBytes(traffic.down)} down and ${formatBytes(traffic.up)} up through DucksConnect` +
     (direct ? `, ${formatBytes(traffic.direct_down)} down and ${formatBytes(traffic.direct_up)} up directly (routing)` : "");
 }
 
@@ -922,7 +922,7 @@ function renderTest(result) {
       el("span", { class: "chip ok", text: `HTTP ${result.http_status}` })),
     el("div", { class: "timeline" }, segment("t-tunnel", tunnel), segment("t-tls", tls), segment("t-first", response)),
     el("div", { class: "legend" },
-      stage("t-tunnel", "Tunnel", tunnel, "Opening the tunnel through Mozilla's proxy server"),
+      stage("t-tunnel", "Tunnel", tunnel, "Opening the tunnel through DucksConnect's proxy server"),
       stage("t-tls", "TLS", tls, "The encrypted handshake with the test site"),
       stage("t-first", "Response", response, "From sending the request to the first byte of the answer")),
     result.exit_ipv4 || result.exit_ipv6 ? ipBox(result.exit_ipv4, result.exit_ipv6, result.exit_country, result.exit_city, result.exit_network) : null,
@@ -945,7 +945,7 @@ $("#run-test").addEventListener("click", async (event) => {
   }
 });
 
-// Off closes the proxy's port and stops using Mozilla (the app's power
+// Off closes the proxy's port and stops using DucksConnect (the app's power
 // button does the same); on starts it again.
 $("#power").addEventListener("click", async () => {
   const on = Boolean(state.status && state.status.state.phase === "off");
@@ -978,14 +978,14 @@ function renderAccounts() {
   list.replaceChildren();
   $("#accounts-hint").textContent = `Accounts are used top to bottom. The next one takes over when the active account has used ${state.threshold}% of its quota.`;
   if (state.accounts.length === 0) {
-    list.append(el("div", { class: "card empty" }, icon("accounts"), el("strong", { text: "No accounts yet" }), el("span", { text: "Use “Add account” to sign in with a Firefox Account." })));
+    list.append(el("div", { class: "card empty" }, icon("accounts"), el("strong", { text: "No accounts yet" }), el("span", { text: "Use “Add account” to sign in with a DucksConnect account." })));
     return;
   }
   state.accounts.forEach((account, index) => {
     const status = account.enabled ? account.status : "disabled";
     // The active account is ready by definition: "Active" takes the place
     // of "Ready", so every row keeps its chips on one line.
-    // Mozilla refused it (Guardian's 403): signing in again may help, else
+    // DucksConnect refused it (Guardian's 403): signing in again may help, else
     // the account does not get the VPN; waiting for a date does not.
     const refused = account.reason_code === "not_entitled";
     const meta = el("div", { class: "account-meta" },
@@ -994,7 +994,7 @@ function renderAccounts() {
       account.retry_at && account.status !== "ready" && !refused ? el("span", { text: `until ${formatTime(account.retry_at)}` }) : null,
     );
     const reasonText = refused
-      ? "Mozilla refused this account. Sign in to it again; if it is refused again, Mozilla does not give this account the VPN (often one with a temporary email), so add another account."
+      ? "DucksConnect refused this account. Sign in to it again; if it is refused again, DucksConnect does not give this account the VPN (often one with a temporary email), so add another account."
       : account.reason;
     const reason = reasonText ? el("div", { class: "account-meta", text: reasonText }) : null;
     const actions = el("div", { class: "account-actions" },
@@ -1133,7 +1133,7 @@ function renderLocations() {
   const running = state.status && state.status.proxy;
   const currentCode = running ? (state.status.proxy.country_code || "").toUpperCase() : "";
   const titles = {
-    recommended: ["Auto (recommended)", "Mozilla picks the server, as Firefox does by default."],
+    recommended: ["Auto (recommended)", "DucksConnect picks the server, as DucksConnect does by default."],
     fastest: ["Auto (fastest)", "The server with the lowest real delay is tested and chosen whenever the proxy starts."],
     server: [`Custom server ${mode.value}`, "Set in Settings."],
   };
@@ -1144,13 +1144,13 @@ function renderLocations() {
   $("#mode-recommended").classList.toggle("current", mode.kind === "recommended");
   $("#mode-fastest").classList.toggle("current", mode.kind === "fastest");
 
-  $("#serverlist-note").textContent = state.firefoxVersion ? `Server list as Firefox ${state.firefoxVersion} (the latest) sees it; updated automatically.` : "";
+  $("#serverlist-note").textContent = state.firefoxVersion ? `Server list as DucksConnect ${state.firefoxVersion} (the latest) sees it; updated automatically.` : "";
   $("#ping-note").textContent = state.pingedAt
     ? `Real delay tested ${relative(state.pingedAt)}: the time to reach www.google.com through each server with the active account, so it covers the whole path to the exit. Test real delay checks every server.`
     : "Test real delay to compare the servers. Each one is tested through the tunnel with the active account (the proxy must be running); this takes from a few seconds to a minute.";
 
   const query = $("#location-search").value.trim().toLowerCase();
-  // Every location is listed: Mozilla's servers accept every account on
+  // Every location is listed: DucksConnect's servers accept every account on
   // all of them, including those its server list marks locked.
   let rows = state.locations.filter((l) => (!query || l.name.toLowerCase().includes(query) || l.code.toLowerCase().includes(query)));
   rows = rows.slice().sort((a, b) => {
@@ -1244,7 +1244,7 @@ const STEP_INPUT = {
 };
 
 // signInAgain re-signs an account with its stored password, so the dialog
-// only asks for what Mozilla requests (a code); without a stored password
+// only asks for what DucksConnect requests (a code); without a stored password
 // it asks for the password as usual.
 async function signInAgain(account) {
   if (!account.has_password) {
@@ -1324,7 +1324,7 @@ function renderSignIn(view) {
       break;
     case "failed":
     case "cancelled":
-      // Fastly's bot check refused the sign-in: the way out is the app's
+      // DucksConnect's bot check refused the sign-in: the way out is the app's
       // browser sign-in, moved over by its data folder.
       if (view.error_code === "blocked") {
         message.replaceChildren(
@@ -1909,9 +1909,9 @@ $("#f-upstream-on").addEventListener("change", requireUpstreamProxy);
 
 // WARP: network.warp_enabled, warp_always, and warp_only, as one mode.
 const WARP_MODE_HINTS = {
-  auto: "Connects to Mozilla directly first, and through WARP if that fails.",
-  always: "The connection to Mozilla always goes through WARP.",
-  only: "Mozilla is skipped and everything goes through WARP.",
+  auto: "Connects to DucksConnect directly first, and through WARP if that fails.",
+  always: "The connection to DucksConnect always goes through WARP.",
+  only: "DucksConnect is skipped and everything goes through WARP.",
   off: "WARP isn't used.",
 };
 
@@ -1936,8 +1936,8 @@ function fillWarpMode(network) {
 
 $("#f-warp-mode").addEventListener("change", (event) => {
   const select = event.target;
-  // WARP alone leaves Mozilla out: asked first.
-  if (select.value === "only" && !confirm("Use WARP only?\n\nMozilla won't be used, and all connections will go through WARP. Are you sure?")) {
+  // WARP alone leaves DucksConnect out: asked first.
+  if (select.value === "only" && !confirm("Use WARP only?\n\nDucksConnect won't be used, and all connections will go through WARP. Are you sure?")) {
     select.value = select.dataset.previous || select.dataset.saved || "auto";
   }
   select.dataset.previous = select.value;
@@ -1961,7 +1961,7 @@ async function loadWarp() {
     status = info.ready ? "Connections go through WARP" : "WARP is finding a way through. Please wait.";
     if (info.ready && info.colo) status += ` · Cloudflare ${info.colo_city || info.colo}`;
     if (info.ready && info.latency) status += ` · ${info.latency}`;
-  } else status = info.ready ? "Ready as a backup." : "Standing by: used only if Mozilla does not connect.";
+  } else status = info.ready ? "Ready as a backup." : "Standing by: used only if DucksConnect does not connect.";
   if (info.network) status += ` · Your network: ${info.network}`;
   $("#warp-status").textContent = status;
   const lines = info.lines || [];

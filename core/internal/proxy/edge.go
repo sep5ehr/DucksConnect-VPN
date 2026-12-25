@@ -101,7 +101,7 @@ func SetEdge(spec string) error {
 		return nil
 	}
 	edge.Store(&p)
-	logx.Info("connections to Mozilla's recommended location go to the custom edge=%s", p)
+	logx.Info("connections to DucksConnect's recommended location go to the custom edge=%s", p)
 	return nil
 }
 
@@ -323,14 +323,14 @@ func stallEdge(proxyHost string, edge netip.Addr) {
 	key := strings.ToLower(host)
 	if !edge.IsValid() {
 		ownFailed.Store(key, time.Now())
-		logx.Info("Mozilla's server takes the handshake at its own address but carries nothing; trying its spare addresses next proxy=%s", proxyHost)
+		logx.Info("DucksConnect's server takes the handshake at its own address but carries nothing; trying its spare addresses next proxy=%s", proxyHost)
 		return
 	}
 	stalledEdges.Store(key+"|"+edge.String(), time.Now())
 	if w, ok := workingSpare(host); ok && w == edge {
 		workingSpares.Delete(key)
 	}
-	logx.Info("a spare address of Mozilla's server takes the handshake but carries nothing; trying the next one proxy=%s edge=%s", proxyHost, edge)
+	logx.Info("a spare address of DucksConnect's server takes the handshake but carries nothing; trying the next one proxy=%s edge=%s", proxyHost, edge)
 }
 
 // edgeStalled reports whether a session on host's address a died before
@@ -441,16 +441,16 @@ func withSpares[T any](ctx context.Context, proxyHost string, attempt func(ctx c
 				if o.at == "" {
 					ownFailed.Delete(key)
 					if _, ok := workingSpares.LoadAndDelete(key); ok {
-						logx.Info("Mozilla's server answers at its own address again proxy=%s", proxyHost)
+						logx.Info("DucksConnect's server answers at its own address again proxy=%s", proxyHost)
 					}
 				} else if a := edgeAddrOf(o.at); a.IsValid() {
 					// Said once when the spares take over; which spare
 					// answers first changes from one connection to the next.
 					switch w, ok := workingSpare(host); {
 					case !ok:
-						logx.Info("Mozilla's server does not answer at its own address; using a spare one proxy=%s edge=%s", proxyHost, a)
+						logx.Info("DucksConnect's server does not answer at its own address; using a spare one proxy=%s edge=%s", proxyHost, a)
 					case w != a:
-						logx.Debug("Mozilla's server answered at another spare address proxy=%s edge=%s", proxyHost, a)
+						logx.Debug("DucksConnect's server answered at another spare address proxy=%s edge=%s", proxyHost, a)
 					}
 					workingSpares.Store(key, a)
 				}

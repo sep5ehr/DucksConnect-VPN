@@ -311,7 +311,7 @@ func interactiveSignIn() (*fxa.TokenResponse, string, string) {
 
 // accountTransferGuide explains signing in with the app's browser page
 // and moving the account to a device without one.
-const accountTransferGuide = "https://github.com/sep5ehr/DucksConnect-VPN/blob/main/docs/BROWSER-SIGNIN.md"
+const accountTransferGuide = "https://github.com/sep5ehr/DucksConnect-VPN/blob/main/README.md"
 
 // printBlockedHint suggests the app's browser sign-in when Fastly's bot
 // check keeps refusing the terminal one.
@@ -320,7 +320,7 @@ func printBlockedHint(err error) {
 		return
 	}
 	fmt.Println()
-	fmt.Println("Mozilla's security check is refusing sign-ins from this program right now.")
+	fmt.Println("DucksConnect's security check is refusing sign-ins from this program right now.")
 	fmt.Println("Tip: sign in with the browser in the DucksConnect app, then copy that")
 	fmt.Println("device's data folder to this one.")
 	fmt.Println("Guide: " + accountTransferGuide)
@@ -369,8 +369,8 @@ func verifySessionInteractively(email, sessionToken, verificationMethod string) 
 func promptCredentials() (string, string) {
 	reader := bufio.NewReader(os.Stdin)
 	p := newPaint(os.Stdout)
-	fmt.Printf("\n  %s\n  %s\n", p.bold("Add a Firefox Account"), p.dim("────────────────────────────────"))
-	fmt.Print("Firefox Account email: ")
+	fmt.Printf("\n  %s\n  %s\n", p.bold("Add a DucksConnect account"), p.dim("────────────────────────────────"))
+	fmt.Print("DucksConnect account email: ")
 	email, _ := reader.ReadString('\n')
 
 	fmt.Print("Password: ")

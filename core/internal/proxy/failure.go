@@ -128,7 +128,7 @@ type LocationRefusedError struct {
 	Err error
 }
 
-const locationRefusedText = "Mozilla does not let this account use this location"
+const locationRefusedText = "DucksConnect does not let this account use this location"
 
 func (e *LocationRefusedError) Error() string {
 	return locationRefusedText + ": " + e.Err.Error()

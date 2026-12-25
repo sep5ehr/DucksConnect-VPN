@@ -1260,7 +1260,7 @@ class _SettingsPageState extends State<SettingsPage> {
             options: const [
               ('', 'Default'),
               ('chrome', 'Chrome'),
-              ('firefox', 'Firefox'),
+              ('firefox', 'Alternative'),
             ],
           ),
           if (ways.length > 1 || way.isNotEmpty) ...[

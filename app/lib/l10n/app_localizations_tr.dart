@@ -32,7 +32,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get waitingForAccount =>
-      'Bağlanmak için Hesaplar sayfasından bir Firefox Account ekleyin.';
+      'Bağlanmak için Hesaplar sayfasından bir DucksConnect account ekleyin.';
 
   @override
   String get waitingForEnabledAccount =>
@@ -146,12 +146,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String accountsGuide(String size) {
-    return 'Her Firefox Account\'un ayda $size kotası var. Birden fazla hesap ekleyebilirsiniz: biri bitince uygulama kendiliğinden sıradakine geçer.';
+    return 'Her DucksConnect account\'un ayda $size kotası var. Birden fazla hesap ekleyebilirsiniz: biri bitince uygulama kendiliğinden sıradakine geçer.';
   }
 
   @override
   String get accountsGuideUnlimited =>
-      'Firefox hesaplarında şu anda sınırsız veri var.';
+      'DucksConnect hesaplarında şu anda sınırsız veri var.';
 
   @override
   String accountsOrderNote(int percent) {
@@ -170,7 +170,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get noAccounts => 'Henüz hesap yok';
 
   @override
-  String get noAccountsHint => 'Bağlanmak için bir Firefox Account ekleyin.';
+  String get noAccountsHint => 'Bağlanmak için bir DucksConnect account ekleyin.';
 
   @override
   String get delayTestFailed =>
@@ -180,11 +180,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get delayFromLastTest => 'Önceki testten';
 
   @override
-  String get createAccountTitle => 'Firefox Account\'unuz yok mu?';
+  String get createAccountTitle => 'DucksConnect account\'unuz yok mu?';
 
   @override
   String get createAccountHint =>
-      'accounts.firefox.com adresinden ücretsiz bir hesap oluşturun, ardından buraya dönüp Hesap ekle\'ye basın.';
+      'ducks.gt.tc adresinden ücretsiz bir hesap oluşturun, ardından buraya dönüp Hesap ekle\'ye basın.';
 
   @override
   String get moveUp => 'Yukarı taşı';
@@ -242,7 +242,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get reasonSignInConfirm =>
-      'Mozilla girişin onaylanmasını istiyor: «Yeniden oturum aç» düğmesine basın (yalnızca kod gerekir).';
+      'DucksConnect girişin onaylanmasını istiyor: «Yeniden oturum aç» düğmesine basın (yalnızca kod gerekir).';
 
   @override
   String reasonSignInFailed(String detail) {
@@ -261,7 +261,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get reasonNotEntitled =>
-      'Mozilla bu hesabı kabul etmedi. Hesaba yeniden giriş yapın; yine reddedilirse Mozilla bu hesaba VPN vermiyor demektir (genellikle geçici e-postalı hesaplar), başka bir hesap ekleyin.';
+      'DucksConnect bu hesabı kabul etmedi. Hesaba yeniden giriş yapın; yine reddedilirse DucksConnect bu hesaba VPN vermiyor demektir (genellikle geçici e-postalı hesaplar), başka bir hesap ekleyin.';
 
   @override
   String get more => 'Daha fazla';
@@ -287,7 +287,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get signInTitle => 'Oturum aç';
 
   @override
-  String get signInIntro => 'Bir Firefox Account ile oturum açın.';
+  String get signInIntro => 'Bir DucksConnect account ile oturum açın.';
 
   @override
   String get email => 'E-posta';
@@ -352,7 +352,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String stepEmailCode(String email) {
-    return 'Mozilla, $email adresine bir kod gönderdi. Kodu buraya girin.';
+    return 'DucksConnect, $email adresine bir kod gönderdi. Kodu buraya girin.';
   }
 
   @override
@@ -360,7 +360,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String stepUnblockCode(String email) {
-    return 'Mozilla bu oturum açma girişimini olağan dışı buldu ve $email adresine bir engel kaldırma kodu gönderdi. Kodu buraya girin.';
+    return 'DucksConnect bu oturum açma girişimini olağan dışı buldu ve $email adresine bir engel kaldırma kodu gönderdi. Kodu buraya girin.';
   }
 
   @override
@@ -368,7 +368,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String stepEmailLink(String email) {
-    return 'Mozilla\'nın $email adresine gönderdiği onay bağlantısını açın. İşlem kendiliğinden devam eder.';
+    return 'DucksConnect\'nın $email adresine gönderdiği onay bağlantısını açın. İşlem kendiliğinden devam eder.';
   }
 
   @override
@@ -378,14 +378,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get signInCancelled => 'Oturum açma iptal edildi.';
 
   @override
-  String get signInNoAccount => 'Bu e-postayla bir Firefox Account yok.';
+  String get signInNoAccount => 'Bu e-postayla bir DucksConnect account yok.';
 
   @override
   String get signInNoAccountHint =>
-      'E-postayı kontrol edin ya da bu e-postayla Mozilla\'nın sitesinde ücretsiz bir Firefox Account oluşturun, gelen kutunuzdan onaylayın ve buraya ekleyin.';
+      'E-postayı kontrol edin ya da bu e-postayla DucksConnect\'nın sitesinde ücretsiz bir DucksConnect account oluşturun, gelen kutunuzdan onaylayın ve buraya ekleyin.';
 
   @override
-  String get createAccountButton => 'Firefox Account oluştur';
+  String get createAccountButton => 'DucksConnect account oluştur';
 
   @override
   String get signInWrongPassword => 'Parola yanlış.';
@@ -403,11 +403,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get signInUnblockRejected =>
-      'Engel kaldırma kodu kabul edilmedi. Mozilla\'nın son e-postasındaki kodu kullanın.';
+      'Engel kaldırma kodu kabul edilmedi. DucksConnect\'nın son e-postasındaki kodu kullanın.';
 
   @override
   String get signInWrongCode =>
-      'Kod yanlış veya süresi dolmuş. Mozilla\'nın son e-postasındaki kodu kullanın; yeni kod gönderilince eskisi çalışmaz.';
+      'Kod yanlış veya süresi dolmuş. DucksConnect\'nın son e-postasındaki kodu kullanın; yeni kod gönderilince eskisi çalışmaz.';
 
   @override
   String get signInWrongTotp =>
@@ -422,7 +422,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get signInNetwork =>
-      'Mozilla\'ya ulaşılamadı. İnternetinizi kontrol edip yeniden deneyin.';
+      'DucksConnect\'ya ulaşılamadı. İnternetinizi kontrol edip yeniden deneyin.';
 
   @override
   String get signInDns =>
@@ -555,8 +555,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get openFolder => 'Klasörü aç';
 
   @override
-  String get unofficialNote =>
-      'Resmî olmayan istemci. Mozilla ile bir ilişkisi yoktur.';
+  String get unofficialNote => 'DucksConnect by DuckWorks';
 
   @override
   String get closeTitle => 'Pencere kapatılsın mı?';
@@ -669,7 +668,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String noticePort(String port) {
-    return 'Mozilla\'nın proxy\'si $port portuna bağlanmaz. Yalnızca 80, 443, 8080 ve 8443 portları VPN üzerinden geçer.';
+    return 'DucksConnect\'nın proxy\'si $port portuna bağlanmaz. Yalnızca 80, 443, 8080 ve 8443 portları VPN üzerinden geçer.';
   }
 
   @override
@@ -690,7 +689,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get modeFastest => 'En hızlı';
 
   @override
-  String get modeRecommendedHint => 'Konumu Mozilla sizin için seçer.';
+  String get modeRecommendedHint => 'Konumu DucksConnect sizin için seçer.';
 
   @override
   String get modeFastestHint => 'Her bağlantıda en düşük gecikmeli konum.';
@@ -803,7 +802,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get noServers =>
-      'Henüz sunucu yok. Çekirdek Mozilla\'ya ulaşınca burada görünür.';
+      'Henüz sunucu yok. Çekirdek DucksConnect\'ya ulaşınca burada görünür.';
 
   @override
   String get levelAll => 'Tümü';
@@ -850,7 +849,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get browserSignInBlocked =>
-      'Mozilla, hesabı eklemenin son adımını tamamlamadı (HTTP 406).';
+      'DucksConnect, hesabı eklemenin son adımını tamamlamadı (HTTP 406).';
 
   @override
   String get browserSignInFallback => 'E-posta ve parola ile giriş';
@@ -1043,7 +1042,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get portRefusedNote => 'Mozilla\'nın proxy\'si bu porta bağlanmaz.';
+  String get portRefusedNote => 'DucksConnect\'nın proxy\'si bu porta bağlanmaz.';
 
   @override
   String get sectionAdvanced => 'Gelişmiş';
@@ -1086,14 +1085,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get tlsFragmentOffHint => 'Normal TLS bağlantısı';
 
   @override
-  String get sectionBypass => 'Mozilla engelliyse';
+  String get sectionBypass => 'DucksConnect engelliyse';
 
   @override
   String get sharedRelay => 'Paylaşılan aktarıcı';
 
   @override
   String get sharedRelayHint =>
-      'Mozilla bölgenizi engellerse uygulamanın paylaşılan aktarıcılarını kullanın. Etkin kişisel aktarıcı önceliklidir.';
+      'DucksConnect bölgenizi engellerse uygulamanın paylaşılan aktarıcılarını kullanın. Etkin kişisel aktarıcı önceliklidir.';
 
   @override
   String get personalRelay => 'Kişisel aktarıcı';
@@ -1106,7 +1105,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get apiRelayHint =>
-      'Kendi Cloudflare Worker\'ınız veya kendi barındırmanızdaki relay.php.\nYalnızca Mozilla doğrudan yanıt vermediğinde kullanılır: ondan giriş, hesaplar ve sunucu listesi geçer, VPN trafiği geçmez.';
+      'Kendi Cloudflare Worker\'ınız veya kendi barındırmanızdaki relay.php.\nYalnızca DucksConnect doğrudan yanıt vermediğinde kullanılır: ondan giriş, hesaplar ve sunucu listesi geçer, VPN trafiği geçmez.';
 
   @override
   String get upstreamProxy => 'Üst proxy';
@@ -1122,7 +1121,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get upstreamProxyHint =>
-      'Mozilla bağlantısı bu proxy üzerinden geçer; Mozilla\'yı engelleyen veya yavaşlatan ağlar için.\nProxy bu cihazda çalışıyorsa onu VPN dışında bırakın.';
+      'DucksConnect bağlantısı bu proxy üzerinden geçer; DucksConnect\'yı engelleyen veya yavaşlatan ağlar için.\nProxy bu cihazda çalışıyorsa onu VPN dışında bırakın.';
 
   @override
   String get upstreamProxyInvalid => 'Proxy adresini girin, örneğin 127.0.0.1.';
@@ -1442,11 +1441,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get failUnreachable =>
-      'Mozilla sunucularına ulaşılamadı. Başka bir internet bağlantısı deneyin.';
+      'DucksConnect sunucularına ulaşılamadı. Başka bir internet bağlantısı deneyin.';
 
   @override
   String get failUpstreamProxy =>
-      'Üst proxy üzerinden Mozilla\'ya ulaşılamadı. Proxy\'nin çalıştığını kontrol edin.';
+      'Üst proxy üzerinden DucksConnect\'ya ulaşılamadı. Proxy\'nin çalıştığını kontrol edin.';
 
   @override
   String get failInsideVpn =>
@@ -1454,7 +1453,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get failRefused =>
-      'Mozilla sunucusu bağlantıyı reddetti. Birkaç dakika sonra tekrar deneyin.';
+      'DucksConnect sunucusu bağlantıyı reddetti. Birkaç dakika sonra tekrar deneyin.';
 
   @override
   String get failLocationRefused =>
@@ -1477,14 +1476,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get failNotEntitled =>
-      'Mozilla bu hesabın VPN kullanmasına izin vermiyor. Başka bir hesap ekleyin.';
+      'DucksConnect bu hesabın VPN kullanmasına izin vermiyor. Başka bir hesap ekleyin.';
 
   @override
-  String get failRegion => 'Mozilla ülkenizde hizmet vermiyor.';
+  String get failRegion => 'DucksConnect ülkenizde hizmet vermiyor.';
 
   @override
   String get failServer =>
-      'Mozilla hizmetinde geçici bir sorun var. Uygulama kendisi tekrar deneyecek.';
+      'DucksConnect hizmetinde geçici bir sorun var. Uygulama kendisi tekrar deneyecek.';
 
   @override
   String get failNoAccount => 'Hazır hesap yok. Hesaplar sayfasını açın.';
@@ -1796,7 +1795,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get tunProgramsHint =>
-      'Mozilla üzerinden değil, doğrudan bağlanırlar. Yalnızca VPN olmadan çalışan programlar için.';
+      'DucksConnect üzerinden değil, doğrudan bağlanırlar. Yalnızca VPN olmadan çalışan programlar için.';
 
   @override
   String get tunProgramsEmpty => 'Henüz program yok.';
@@ -1918,7 +1917,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get relayTestHint =>
-      'Yalnızca röle kontrol edilir. Mozilla isteği veya hesap bilgisi gönderilmez.';
+      'Yalnızca röle kontrol edilir. DucksConnect isteği veya hesap bilgisi gönderilmez.';
 
   @override
   String get relayTestPassed => 'Röle hazır';
@@ -1937,7 +1936,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get warpHint =>
-      'Ağınız Mozilla\'yı engellediğinde bağlantı Cloudflare\'in WARP\'ı üzerinden geçer.';
+      'Ağınız DucksConnect\'yı engellediğinde bağlantı Cloudflare\'in WARP\'ı üzerinden geçer.';
 
   @override
   String get warpUnavailable => 'WARP bu sürümde yok.';
@@ -1986,7 +1985,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get warpOnlyWarn =>
-      'Mozilla kullanılmayacak ve tüm bağlantılar WARP üzerinden gidecek. Emin misiniz?';
+      'DucksConnect kullanılmayacak ve tüm bağlantılar WARP üzerinden gidecek. Emin misiniz?';
 
   @override
   String get warpOnlyConfirm => 'Aç';
@@ -2042,7 +2041,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get warpServicesHint =>
-      'Burada seçtiğiniz veya eklediğiniz her şey Mozilla yerine WARP üzerinden gider. WARP bağlı değilse Mozilla üzerinden gider.';
+      'Burada seçtiğiniz veya eklediğiniz her şey DucksConnect yerine WARP üzerinden gider. WARP bağlı değilse DucksConnect üzerinden gider.';
 
   @override
   String get serviceTelegram => 'Telegram';
@@ -2063,7 +2062,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get warpRulesHint => 'Alan adları veya IP\'ler, her satıra bir tane';
 
   @override
-  String get warpOtherPorts => 'Mozilla\'nın desteklemediği portlar';
+  String get warpOtherPorts => 'DucksConnect\'nın desteklemediği portlar';
 
   @override
   String get warpOtherPortsHint =>
@@ -2090,21 +2089,21 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get warpModeAutoHint =>
-      'Önce Mozilla\'ya doğrudan bağlanır, olmazsa WARP üzerinden.';
+      'Önce DucksConnect\'ya doğrudan bağlanır, olmazsa WARP üzerinden.';
 
   @override
   String get warpModeAlways => 'Her zaman WARP üzerinden';
 
   @override
   String get warpModeAlwaysHint =>
-      'Mozilla\'ya bağlantı her zaman WARP üzerinden geçer.';
+      'DucksConnect\'ya bağlantı her zaman WARP üzerinden geçer.';
 
   @override
   String get warpModeOnly => 'Yalnızca WARP';
 
   @override
   String get warpModeOnlyHint =>
-      'Mozilla atlanır ve her şey WARP üzerinden gider.';
+      'DucksConnect atlanır ve her şey WARP üzerinden gider.';
 
   @override
   String get warpModeOff => 'Kapalı';

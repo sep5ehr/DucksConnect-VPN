@@ -69,7 +69,7 @@ func TestWarpChosenAsTheLocationIsForNow(t *testing.T) {
 		t.Fatal(err)
 	}
 	if warpOnly(d.config().Network) {
-		t.Fatal("a location of Mozilla's chosen, but the saved WARP alone stays")
+		t.Fatal("a location of DucksConnect's chosen, but the saved WARP alone stays")
 	}
 }
 

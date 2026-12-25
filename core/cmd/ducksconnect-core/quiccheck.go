@@ -15,8 +15,8 @@ import (
 // port, then well-known sites, to tell a block of QUIC as a whole from a
 // block of Mozilla's servers.
 var quicTargets = []struct{ name, addr string }{
-	{"Mozilla proxy (recommended)", "p.m1.fastly-masque.net:2499"},
-	{"Mozilla proxy (Germany)", "muc139.m1.fastly-masque.net:2499"},
+	{"DucksConnect proxy (recommended)", "p.m1.fastly-masque.net:2499"},
+	{"DucksConnect proxy (Germany)", "muc139.m1.fastly-masque.net:2499"},
 	{"Google", "www.google.com:443"},
 	{"Cloudflare", "cloudflare-quic.com:443"},
 }

@@ -149,7 +149,7 @@ func (s *SOCKSServer) openTarget(client net.Conn, target, clientAddr, inbound st
 	refused := portRefused(target, err)
 	if refused {
 		s.Notices.record(NoticePort, port, host)
-		reason = "Mozilla's proxy does not connect to port " + port
+		reason = "DucksConnect's proxy does not connect to port " + port
 	}
 	logx.Debug("upstream tunnel open failed client=%s target=%s err=%s", clientAddr, logx.Target(target), logx.Err(err))
 	if errors.Is(err, context.Canceled) || isNotConnected(err) ||
@@ -167,7 +167,7 @@ func (s *SOCKSServer) openTarget(client net.Conn, target, clientAddr, inbound st
 			more = fmt.Sprintf(" (and %d more connections waited on the previous reason)", held)
 		}
 		if refused {
-			logx.Warn("Mozilla's proxy does not connect to port %s; it connects to ports %s only client=%s target=%s%s", port, UpstreamPortsText, clientAddr, logx.Target(target), more)
+			logx.Warn("DucksConnect's proxy does not connect to port %s; it connects to ports %s only client=%s target=%s%s", port, UpstreamPortsText, clientAddr, logx.Target(target), more)
 		} else {
 			logx.Warn("upstream tunnel open failed client=%s target=%s err=%s%s", clientAddr, logx.Target(target), logx.Err(err), more)
 		}
@@ -199,7 +199,7 @@ func httpErrorText(target string, err error) string {
 	switch {
 	case portRefused(target, err):
 		_, port, _ := net.SplitHostPort(target)
-		return fmt.Sprintf("Mozilla's proxy does not connect to port %s; it connects to ports %s only.", port, UpstreamPortsText)
+		return fmt.Sprintf("DucksConnect's proxy does not connect to port %s; it connects to ports %s only.", port, UpstreamPortsText)
 	case errors.Is(err, ErrThisMachine):
 		return "The proxy does not connect to this computer itself."
 	case errors.Is(err, ErrBlockedByRule):
@@ -207,7 +207,7 @@ func httpErrorText(target string, err error) string {
 	case errors.Is(err, ErrNoUsableSession):
 		return "No account can supply a connection right now; see the dashboard."
 	}
-	return "The connection through Mozilla's proxy failed."
+	return "The connection through DucksConnect's proxy failed."
 }
 
 func writeHTTPError(w io.Writer, status int, text, authenticate string) {

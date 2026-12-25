@@ -786,7 +786,7 @@ func (d *Daemon) reconnectOnNewNetwork(engine *proxyEngine, controller *proxy.Co
 			return
 		}
 		if err = controller.Reconnect(); err == nil {
-			logx.Info("reconnected to Mozilla on the new network")
+			logx.Info("reconnected to DucksConnect on the new network")
 			d.autoTest(engine, "network changed")
 			return
 		}
@@ -797,12 +797,12 @@ func (d *Daemon) reconnectOnNewNetwork(engine *proxyEngine, controller *proxy.Co
 			// The new network may not let Mozilla through directly: the
 			// session is made again as a new one is, through WARP when
 			// directly does not work.
-			logx.Warn("reconnecting to Mozilla directly on the new network failed %d times; connecting again, through WARP if directly does not work err=%s", failed, logx.Err(err))
+			logx.Warn("reconnecting to DucksConnect directly on the new network failed %d times; connecting again, through WARP if directly does not work err=%s", failed, logx.Err(err))
 			d.changeWay(false)
 			return
 		}
 	}
-	logx.Warn("reconnecting to Mozilla after a network change failed err=%s", logx.Err(err))
+	logx.Warn("reconnecting to DucksConnect after a network change failed err=%s", logx.Err(err))
 }
 
 // newNetworkDirectTries is how many direct reconnects on a new network fail

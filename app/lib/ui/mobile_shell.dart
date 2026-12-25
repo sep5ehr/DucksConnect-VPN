@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../app_info.dart';
 import '../app_settings.dart';
 import '../core/android_core.dart';
 import '../core/core_controller.dart';
@@ -316,7 +317,8 @@ class _SettingsListState extends State<_SettingsList> {
           l.sectionGeneral,
         ),
         row(Icons.public_rounded, l.navServers, onOpenServers),
-        row(Icons.people_outline_rounded, l.navAccounts, onOpenAccounts),
+        if (!managedApp)
+          row(Icons.people_outline_rounded, l.navAccounts, onOpenAccounts),
       ]),
       ?group(l.groupNetwork, [
           section(

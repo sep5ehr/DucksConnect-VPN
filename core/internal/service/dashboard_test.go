@@ -208,7 +208,7 @@ func TestDashboardLoginProtectsAPI(t *testing.T) {
 	if rec := c.do(http.MethodGet, "/app", nil); rec.Code/100 != 3 || rec.Header().Get("Location") != "/app/" {
 		t.Fatalf("expected /app to redirect to /app/, got %d %q", rec.Code, rec.Header().Get("Location"))
 	}
-	if rec := c.do(http.MethodGet, "/", nil); rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "Up and running") || strings.Contains(rec.Body.String(), "Firefox") {
+	if rec := c.do(http.MethodGet, "/", nil); rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "Up and running") || strings.Contains(rec.Body.String(), "DucksConnect") {
 		t.Fatalf("expected the site root's running page, without the program's name, got %d", rec.Code)
 	}
 	for _, path := range []string{"/app/app.js", "/app/flags/de.svg", "/flags/de.svg"} {
@@ -418,7 +418,7 @@ func TestDashboardSignInWithoutAnAccount(t *testing.T) {
 		view = decodeBody[signInView](t, c.do(http.MethodGet, "/api/signin/"+id, nil))
 		return view.Step == stepFailed
 	})
-	if view.ErrorCode != signInNoAccount || !strings.Contains(view.Error, "No Firefox Account") || view.PasswordAccepted {
+	if view.ErrorCode != signInNoAccount || !strings.Contains(view.Error, "No DucksConnect account") || view.PasswordAccepted {
 		t.Fatalf("want the no-account code and text, got %+v", view)
 	}
 }
@@ -499,7 +499,7 @@ func TestDashboardSignInWithEmailCode(t *testing.T) {
 	}
 
 	if asked := waitStep(stepEmailCode, "verification code"); !asked.PasswordAccepted {
-		t.Fatalf("Mozilla accepted the password before asking for the code: %+v", asked)
+		t.Fatalf("DucksConnect accepted the password before asking for the code: %+v", asked)
 	}
 	c.do(http.MethodPost, "/api/signin/"+id, map[string]string{"value": "000000"})
 	if wrong := waitStep(stepEmailCode, "Wrong or expired code"); !strings.Contains(wrong.Message, "verification code") || wrong.ErrorCode != signInWrongCode {

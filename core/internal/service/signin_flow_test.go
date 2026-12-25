@@ -81,7 +81,7 @@ func TestSignInVerificationCountsOnlyRejectedCodes(t *testing.T) {
 			},
 		},
 		{
-			name: "Mozilla throttle stops verification", method: "email-2fa",
+			name: "DucksConnect throttle stops verification", method: "email-2fa",
 			path: "/v1/session/verify_code", step: stepEmailCode, finalStep: stepFailed,
 			replies: []reply{{status: http.StatusTooManyRequests, code: signInThrottled}},
 		},

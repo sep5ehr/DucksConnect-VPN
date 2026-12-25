@@ -104,7 +104,7 @@ func (d *Daemon) applyRouting(cfg config.Routing) {
 			logx.Warn("routing is on but everything goes through the proxy until its lists load err=%s", problem)
 		} else {
 			router = built
-			logx.Info("routing on: matching destinations go directly, the rest through Mozilla lists=%q", built.Summary)
+			logx.Info("routing on: matching destinations go directly, the rest through DucksConnect lists=%q", built.Summary)
 			if missing = built.MissingTags; len(missing) > 0 {
 				logx.Warn("routing: the geo lists have no such tags, so these rules are left out (another list source may have them) rules=%q", strings.Join(missing, " "))
 			}
@@ -329,7 +329,7 @@ func (d *Daemon) updateRoutingLists() error {
 	if controller != nil {
 		err = download(controller.HTTPClient(listDownloadTimeout))
 		if err != nil {
-			logx.Warn("downloading the routing lists through Mozilla failed; trying directly err=%s", logx.Err(err))
+			logx.Warn("downloading the routing lists through DucksConnect failed; trying directly err=%s", logx.Err(err))
 		}
 	}
 	if controller == nil || err != nil {
@@ -403,9 +403,9 @@ func (d *Daemon) testDestination(ctx context.Context, host, port string) destina
 	router := d.currentRouter()
 	switch {
 	case !cfg.Enabled:
-		out.Note = "Routing is off: everything goes through Mozilla."
+		out.Note = "Routing is off: everything goes through DucksConnect."
 	case router == nil:
-		out.Note = "Routing is on but its lists are not loaded yet, so everything goes through Mozilla."
+		out.Note = "Routing is on but its lists are not loaded yet, so everything goes through DucksConnect."
 	default:
 		// Names are looked up through Mozilla, as the proxy does; with
 		// the proxy stopped there is nothing to look them up through.
@@ -421,10 +421,10 @@ func (d *Daemon) testDestination(ctx context.Context, host, port string) destina
 	switch {
 	case out.Route != routing.Proxy.String() || port == "" || proxy.Carried(host, port):
 	case port == proxy.DNSPort:
-		out.Note = strings.TrimSpace(out.Note + " DNS to port 53 is answered by this program, with DNS over HTTPS through Mozilla.")
+		out.Note = strings.TrimSpace(out.Note + " DNS to port 53 is answered by this program, with DNS over HTTPS through DucksConnect.")
 	case proxy.WarpCarriesOtherPorts():
 		out.Route = routing.Warp.String()
-		out.Note = strings.TrimSpace(out.Note + " Mozilla does not connect to this port, so it goes through WARP.")
+		out.Note = strings.TrimSpace(out.Note + " DucksConnect does not connect to this port, so it goes through WARP.")
 	default:
 		out.PortRefused = true
 	}

@@ -229,7 +229,7 @@ func (p *AccountPool) Record(acc accounts.Account, pass *guardian.ProxyPassInfo,
 		return AccountSkipped
 	case errors.Is(err, fxa.ErrReauthRequired):
 		logx.Warn("account needs a new sign-in account=%s err=%s", logx.Email(acc.Name()), logx.Err(err))
-		why := accounts.Why{Code: accounts.ReasonSignInRequired, Text: "Firefox Account sign-in required"}
+		why := accounts.Why{Code: accounts.ReasonSignInRequired, Text: "DucksConnect account sign-in required"}
 		p.warnIfFailed(acc, p.mgr.MarkReauthRequired(acc.ID, why))
 		p.Forget(acc.ID)
 		return AccountSkipped
@@ -357,7 +357,7 @@ func (p *AccountPool) EnsureDevice(ctx context.Context, id string) {
 		// removed from the account's connected services). Guardian may
 		// accept the access token for hours more, so nothing else would
 		// notice before it expires.
-		logx.Warn("Mozilla refused the account's refresh token account=%s err=%s", logx.Email(acc.Name()), fxa.Message(err))
+		logx.Warn("DucksConnect refused the account's refresh token account=%s err=%s", logx.Email(acc.Name()), fxa.Message(err))
 		p.noteRevoked(acc, err)
 		return
 	}

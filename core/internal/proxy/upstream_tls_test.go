@@ -180,7 +180,7 @@ func TestDialUpstreamTLSWithFirefoxHello(t *testing.T) {
 				t.Fatalf("%s: %v", way, err)
 			}
 			if _, ok := conn.(*utls.UConn); !ok {
-				t.Fatalf("%s: dialed with %T, want Firefox's hello", way, conn)
+				t.Fatalf("%s: dialed with %T, want DucksConnect's hello", way, conn)
 			}
 			_ = conn.Close()
 		}
@@ -200,7 +200,7 @@ func TestDialUpstreamTLSFallsBackToGo(t *testing.T) {
 		t.Fatalf("dialed with %T, want Go's TLS", conn)
 	}
 	if !upstreamGoTLS.Load() {
-		t.Fatal("Go's hello passed where Firefox's failed: it must be remembered")
+		t.Fatal("Go's hello passed where DucksConnect's failed: it must be remembered")
 	}
 	next, _, err := dialUpstreamTLS(dialContext(t), proxyURL, host)
 	if err != nil {
@@ -211,7 +211,7 @@ func TestDialUpstreamTLSFallsBackToGo(t *testing.T) {
 		t.Fatalf("second dial with %T, want Go's TLS", next)
 	}
 	if n := count.Load(); n != 3 {
-		t.Fatalf("connections: %d, want 3 (the second dial must not try Firefox's hello)", n)
+		t.Fatalf("connections: %d, want 3 (the second dial must not try DucksConnect's hello)", n)
 	}
 }
 
@@ -252,7 +252,7 @@ func TestFirefoxHelloLive(t *testing.T) {
 		}
 		fingerprint, ok := conn.(*utls.UConn)
 		if !ok {
-			t.Fatalf("dialed with %T, want Firefox's hello", conn)
+			t.Fatalf("dialed with %T, want DucksConnect's hello", conn)
 		}
 		state := fingerprint.ConnectionState()
 		t.Logf("round %d: %s, %s, %s, resumed=%v, %s", round, state.NegotiatedProtocol, utls.VersionName(state.Version), utls.CipherSuiteName(state.CipherSuite), state.DidResume, time.Since(start).Round(time.Millisecond))

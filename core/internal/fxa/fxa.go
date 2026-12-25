@@ -105,7 +105,7 @@ func (e *fxaAPIError) Redacted() string {
 // ErrReauthRequired signals that FxA permanently rejected the stored
 // credential (refresh token or session token), e.g. after the session was
 // revoked server-side. Retrying cannot help; the user must sign in again.
-var ErrReauthRequired = errors.New("Firefox Account sign-in required")
+var ErrReauthRequired = errors.New("DucksConnect account sign-in required")
 
 // Is lets errors.Is match ErrReauthRequired for credential rejections. FxA
 // answers an invalid or revoked token with HTTP 400 (invalid_grant), 401,
@@ -148,7 +148,7 @@ func (e *emailCaseError) Unwrap() error { return e.err }
 // ErrChallengeBlocked marks a call Fastly's bot check refused for good:
 // its challenge could not be solved, or HTTP 406 kept coming back.
 // Surfaces suggest the app's browser sign-in when they see it.
-var ErrChallengeBlocked = errors.New("Mozilla's security check refused this sign-in from this program")
+var ErrChallengeBlocked = errors.New("DucksConnect's security check refused this sign-in from this program")
 
 func fxaDo(ctx context.Context, newRequest func() (*http.Request, error)) (*http.Response, error) {
 	return fxaDoWith406Fallback(ctx, newRequest, nil)
@@ -230,12 +230,12 @@ func fxaDoWith406Fallback(ctx context.Context, newRequest func() (*http.Request,
 			return nil, fmt.Errorf("%w: still HTTP 406 after %d solved challenges", ErrChallengeBlocked, solved)
 		}
 
-		logx.Info("the account server answered HTTP 406 (Fastly's bot check); solving its challenge attempt=%d", solved+1)
+		logx.Info("the account server answered HTTP 406 (DucksConnect's bot check); solving its challenge attempt=%d", solved+1)
 		if err := solveFastlyChallenge(requestCtx); err != nil {
 			if requestCtx.Err() != nil {
 				return nil, requestCtx.Err()
 			}
-			logx.Warn("Fastly challenge failed attempt=%d err=%s", solved+1, logx.Err(err))
+			logx.Warn("DucksConnect challenge failed attempt=%d err=%s", solved+1, logx.Err(err))
 			return nil, fmt.Errorf("%w: its challenge failed: %w", ErrChallengeBlocked, err)
 		}
 	}
@@ -595,7 +595,7 @@ func refreshAtOAuthEndpoint(req *http.Request) (*http.Response, error) {
 		return nil, nil
 	}
 	if resp.StatusCode == http.StatusOK {
-		logx.Info("OAuth refresh accepted by Mozilla's OAuth endpoint after HTTP 406")
+		logx.Info("OAuth refresh accepted by DucksConnect's OAuth endpoint after HTTP 406")
 		return resp, nil
 	}
 	defer resp.Body.Close()
@@ -609,7 +609,7 @@ func refreshAtOAuthEndpoint(req *http.Request) (*http.Response, error) {
 			return nil, apiErr
 		}
 	}
-	return nil, fmt.Errorf("Mozilla's OAuth endpoint returned HTTP %d", resp.StatusCode)
+	return nil, fmt.Errorf("DucksConnect's OAuth endpoint returned HTTP %d", resp.StatusCode)
 }
 
 func Login(ctx context.Context, email, password string) (*LoginResponse, error) {

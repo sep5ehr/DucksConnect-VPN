@@ -32,7 +32,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get waitingForAccount =>
-      'Thêm một Firefox Account ở trang Tài khoản để kết nối.';
+      'Thêm một DucksConnect account ở trang Tài khoản để kết nối.';
 
   @override
   String get waitingForEnabledAccount =>
@@ -146,12 +146,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String accountsGuide(String size) {
-    return 'Mỗi Firefox Account có $size dung lượng mỗi tháng. Bạn có thể thêm nhiều tài khoản: khi một tài khoản hết, ứng dụng tự chuyển sang tài khoản tiếp theo.';
+    return 'Mỗi DucksConnect account có $size dung lượng mỗi tháng. Bạn có thể thêm nhiều tài khoản: khi một tài khoản hết, ứng dụng tự chuyển sang tài khoản tiếp theo.';
   }
 
   @override
   String get accountsGuideUnlimited =>
-      'Tài khoản Firefox hiện có dữ liệu không giới hạn.';
+      'Tài khoản DucksConnect hiện có dữ liệu không giới hạn.';
 
   @override
   String accountsOrderNote(int percent) {
@@ -170,7 +170,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get noAccounts => 'Chưa có tài khoản';
 
   @override
-  String get noAccountsHint => 'Thêm một Firefox Account để kết nối.';
+  String get noAccountsHint => 'Thêm một DucksConnect account để kết nối.';
 
   @override
   String get delayTestFailed =>
@@ -180,11 +180,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get delayFromLastTest => 'Từ lần kiểm tra trước';
 
   @override
-  String get createAccountTitle => 'Chưa có Firefox Account?';
+  String get createAccountTitle => 'Chưa có DucksConnect account?';
 
   @override
   String get createAccountHint =>
-      'Hãy tạo miễn phí tại accounts.firefox.com, rồi quay lại và nhấn Thêm tài khoản.';
+      'Hãy tạo miễn phí tại ducks.gt.tc, rồi quay lại và nhấn Thêm tài khoản.';
 
   @override
   String get moveUp => 'Lên trên';
@@ -241,7 +241,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get reasonSignInConfirm =>
-      'Mozilla yêu cầu xác nhận đăng nhập: nhấn Đăng nhập lại (chỉ cần mã).';
+      'DucksConnect yêu cầu xác nhận đăng nhập: nhấn Đăng nhập lại (chỉ cần mã).';
 
   @override
   String reasonSignInFailed(String detail) {
@@ -260,7 +260,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get reasonNotEntitled =>
-      'Mozilla đã từ chối tài khoản này. Hãy đăng nhập lại; nếu vẫn bị từ chối, Mozilla không cấp VPN cho tài khoản này (thường là tài khoản dùng email tạm), hãy thêm tài khoản khác.';
+      'DucksConnect đã từ chối tài khoản này. Hãy đăng nhập lại; nếu vẫn bị từ chối, DucksConnect không cấp VPN cho tài khoản này (thường là tài khoản dùng email tạm), hãy thêm tài khoản khác.';
 
   @override
   String get more => 'Tùy chọn khác';
@@ -286,7 +286,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get signInTitle => 'Đăng nhập';
 
   @override
-  String get signInIntro => 'Đăng nhập bằng Firefox Account.';
+  String get signInIntro => 'Đăng nhập bằng DucksConnect account.';
 
   @override
   String get email => 'Email';
@@ -351,7 +351,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String stepEmailCode(String email) {
-    return 'Mozilla đã gửi mã đến $email. Nhập mã vào đây.';
+    return 'DucksConnect đã gửi mã đến $email. Nhập mã vào đây.';
   }
 
   @override
@@ -359,7 +359,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String stepUnblockCode(String email) {
-    return 'Mozilla thấy lần đăng nhập này bất thường và đã gửi mã mở khóa đến $email. Nhập mã vào đây.';
+    return 'DucksConnect thấy lần đăng nhập này bất thường và đã gửi mã mở khóa đến $email. Nhập mã vào đây.';
   }
 
   @override
@@ -367,7 +367,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String stepEmailLink(String email) {
-    return 'Mở liên kết xác nhận Mozilla đã gửi đến $email. Quá trình sẽ tự tiếp tục.';
+    return 'Mở liên kết xác nhận DucksConnect đã gửi đến $email. Quá trình sẽ tự tiếp tục.';
   }
 
   @override
@@ -377,14 +377,14 @@ class AppLocalizationsVi extends AppLocalizations {
   String get signInCancelled => 'Đã hủy đăng nhập.';
 
   @override
-  String get signInNoAccount => 'Không có Firefox Account nào với email này.';
+  String get signInNoAccount => 'Không có DucksConnect account nào với email này.';
 
   @override
   String get signInNoAccountHint =>
-      'Hãy kiểm tra email, hoặc tạo một Firefox Account miễn phí bằng email này trên trang của Mozilla, xác nhận từ hộp thư rồi thêm vào đây.';
+      'Hãy kiểm tra email, hoặc tạo một DucksConnect account miễn phí bằng email này trên trang của DucksConnect, xác nhận từ hộp thư rồi thêm vào đây.';
 
   @override
-  String get createAccountButton => 'Tạo Firefox Account';
+  String get createAccountButton => 'Tạo DucksConnect account';
 
   @override
   String get signInWrongPassword => 'Mật khẩu không đúng.';
@@ -402,11 +402,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get signInUnblockRejected =>
-      'Mã bỏ chặn không được chấp nhận. Hãy dùng mã trong email mới nhất của Mozilla.';
+      'Mã bỏ chặn không được chấp nhận. Hãy dùng mã trong email mới nhất của DucksConnect.';
 
   @override
   String get signInWrongCode =>
-      'Mã sai hoặc đã hết hạn. Hãy dùng mã trong email mới nhất của Mozilla; mã cũ không còn dùng được khi có mã mới.';
+      'Mã sai hoặc đã hết hạn. Hãy dùng mã trong email mới nhất của DucksConnect; mã cũ không còn dùng được khi có mã mới.';
 
   @override
   String get signInWrongTotp =>
@@ -422,7 +422,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get signInNetwork =>
-      'Không kết nối được tới Mozilla. Hãy kiểm tra internet rồi thử lại.';
+      'Không kết nối được tới DucksConnect. Hãy kiểm tra internet rồi thử lại.';
 
   @override
   String get signInDns =>
@@ -555,8 +555,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get openFolder => 'Mở thư mục';
 
   @override
-  String get unofficialNote =>
-      'Ứng dụng không chính thức. Không liên kết với Mozilla.';
+  String get unofficialNote => 'DucksConnect by DuckWorks';
 
   @override
   String get closeTitle => 'Đóng cửa sổ?';
@@ -669,7 +668,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String noticePort(String port) {
-    return 'Proxy của Mozilla không kết nối tới cổng $port. Chỉ các cổng 80, 443, 8080 và 8443 đi qua VPN.';
+    return 'Proxy của DucksConnect không kết nối tới cổng $port. Chỉ các cổng 80, 443, 8080 và 8443 đi qua VPN.';
   }
 
   @override
@@ -690,7 +689,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get modeFastest => 'Nhanh nhất';
 
   @override
-  String get modeRecommendedHint => 'Mozilla chọn vị trí cho bạn.';
+  String get modeRecommendedHint => 'DucksConnect chọn vị trí cho bạn.';
 
   @override
   String get modeFastestHint =>
@@ -804,7 +803,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get noServers =>
-      'Chưa có máy chủ. Danh sách sẽ hiện khi lõi kết nối được với Mozilla.';
+      'Chưa có máy chủ. Danh sách sẽ hiện khi lõi kết nối được với DucksConnect.';
 
   @override
   String get levelAll => 'Tất cả';
@@ -851,7 +850,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get browserSignInBlocked =>
-      'Mozilla chưa hoàn tất bước cuối để thêm tài khoản (HTTP 406).';
+      'DucksConnect chưa hoàn tất bước cuối để thêm tài khoản (HTTP 406).';
 
   @override
   String get browserSignInFallback => 'Đăng nhập bằng email và mật khẩu';
@@ -1045,7 +1044,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get portRefusedNote => 'Proxy của Mozilla không kết nối tới cổng này.';
+  String get portRefusedNote => 'Proxy của DucksConnect không kết nối tới cổng này.';
 
   @override
   String get sectionAdvanced => 'Nâng cao';
@@ -1087,14 +1086,14 @@ class AppLocalizationsVi extends AppLocalizations {
   String get tlsFragmentOffHint => 'Kết nối TLS thông thường';
 
   @override
-  String get sectionBypass => 'Nếu Mozilla bị chặn';
+  String get sectionBypass => 'Nếu DucksConnect bị chặn';
 
   @override
   String get sharedRelay => 'Chuyển tiếp dùng chung';
 
   @override
   String get sharedRelayHint =>
-      'Dùng máy chủ chuyển tiếp dùng chung của ứng dụng nếu Mozilla chặn khu vực của bạn. Máy chủ chuyển tiếp cá nhân đang bật được ưu tiên.';
+      'Dùng máy chủ chuyển tiếp dùng chung của ứng dụng nếu DucksConnect chặn khu vực của bạn. Máy chủ chuyển tiếp cá nhân đang bật được ưu tiên.';
 
   @override
   String get personalRelay => 'Chuyển tiếp cá nhân';
@@ -1107,7 +1106,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get apiRelayHint =>
-      'Cloudflare Worker của riêng bạn, hoặc relay.php trên hosting của bạn.\nChỉ dùng khi Mozilla không trả lời trực tiếp: đăng nhập, tài khoản và danh sách máy chủ đi qua nó, không phải lưu lượng VPN.';
+      'Cloudflare Worker của riêng bạn, hoặc relay.php trên hosting của bạn.\nChỉ dùng khi DucksConnect không trả lời trực tiếp: đăng nhập, tài khoản và danh sách máy chủ đi qua nó, không phải lưu lượng VPN.';
 
   @override
   String get upstreamProxy => 'Proxy thượng nguồn';
@@ -1123,7 +1122,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get upstreamProxyHint =>
-      'Kết nối đến Mozilla đi qua proxy này, dành cho các mạng chặn hoặc làm chậm Mozilla.\nNếu proxy chạy trên thiết bị này, hãy để nó ngoài VPN.';
+      'Kết nối đến DucksConnect đi qua proxy này, dành cho các mạng chặn hoặc làm chậm DucksConnect.\nNếu proxy chạy trên thiết bị này, hãy để nó ngoài VPN.';
 
   @override
   String get upstreamProxyInvalid => 'Nhập địa chỉ proxy, ví dụ 127.0.0.1.';
@@ -1442,18 +1441,18 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get failUnreachable =>
-      'Không thể kết nối đến máy chủ của Mozilla. Hãy thử kết nối internet khác.';
+      'Không thể kết nối đến máy chủ của DucksConnect. Hãy thử kết nối internet khác.';
 
   @override
   String get failUpstreamProxy =>
-      'Không thể kết nối đến Mozilla qua proxy thượng nguồn. Hãy kiểm tra xem proxy có đang chạy không.';
+      'Không thể kết nối đến DucksConnect qua proxy thượng nguồn. Hãy kiểm tra xem proxy có đang chạy không.';
 
   @override
   String get failInsideVpn => 'Internet này đã đi qua một VPN. Hãy tắt nó.';
 
   @override
   String get failRefused =>
-      'Máy chủ Mozilla đã từ chối kết nối. Hãy thử lại sau vài phút.';
+      'Máy chủ DucksConnect đã từ chối kết nối. Hãy thử lại sau vài phút.';
 
   @override
   String get failLocationRefused =>
@@ -1477,15 +1476,15 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get failNotEntitled =>
-      'Mozilla không cho tài khoản này dùng VPN. Hãy thêm tài khoản khác.';
+      'DucksConnect không cho tài khoản này dùng VPN. Hãy thêm tài khoản khác.';
 
   @override
   String get failRegion =>
-      'Mozilla không cung cấp dịch vụ tại quốc gia của bạn.';
+      'DucksConnect không cung cấp dịch vụ tại quốc gia của bạn.';
 
   @override
   String get failServer =>
-      'Dịch vụ Mozilla đang gặp sự cố tạm thời. Ứng dụng sẽ tự thử lại.';
+      'Dịch vụ DucksConnect đang gặp sự cố tạm thời. Ứng dụng sẽ tự thử lại.';
 
   @override
   String get failNoAccount =>
@@ -1793,7 +1792,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get tunProgramsHint =>
-      'Kết nối trực tiếp, không qua Mozilla. Chỉ dành cho chương trình chạy được mà không cần VPN.';
+      'Kết nối trực tiếp, không qua DucksConnect. Chỉ dành cho chương trình chạy được mà không cần VPN.';
 
   @override
   String get tunProgramsEmpty => 'Chưa có chương trình nào.';
@@ -1916,7 +1915,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get relayTestHint =>
-      'Chỉ kiểm tra relay. Không gửi yêu cầu tới Mozilla hoặc thông tin tài khoản.';
+      'Chỉ kiểm tra relay. Không gửi yêu cầu tới DucksConnect hoặc thông tin tài khoản.';
 
   @override
   String get relayTestPassed => 'Relay đã sẵn sàng';
@@ -1936,7 +1935,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get warpHint =>
-      'Khi mạng của bạn chặn Mozilla, kết nối đi qua WARP của Cloudflare.';
+      'Khi mạng của bạn chặn DucksConnect, kết nối đi qua WARP của Cloudflare.';
 
   @override
   String get warpUnavailable => 'Phiên bản này không có WARP.';
@@ -1985,7 +1984,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get warpOnlyWarn =>
-      'Mozilla sẽ không được dùng và mọi kết nối sẽ đi qua WARP. Bạn chắc chứ?';
+      'DucksConnect sẽ không được dùng và mọi kết nối sẽ đi qua WARP. Bạn chắc chứ?';
 
   @override
   String get warpOnlyConfirm => 'Bật';
@@ -2040,7 +2039,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get warpServicesHint =>
-      'Mọi thứ bạn chọn hoặc thêm ở đây đi qua WARP thay vì Mozilla. Khi WARP chưa kết nối, chúng đi qua Mozilla.';
+      'Mọi thứ bạn chọn hoặc thêm ở đây đi qua WARP thay vì DucksConnect. Khi WARP chưa kết nối, chúng đi qua DucksConnect.';
 
   @override
   String get serviceTelegram => 'Telegram';
@@ -2061,7 +2060,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get warpRulesHint => 'Tên miền hoặc IP, mỗi dòng một';
 
   @override
-  String get warpOtherPorts => 'Cổng Mozilla không hỗ trợ';
+  String get warpOtherPorts => 'Cổng DucksConnect không hỗ trợ';
 
   @override
   String get warpOtherPortsHint =>
@@ -2088,19 +2087,19 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get warpModeAutoHint =>
-      'Kết nối trực tiếp tới Mozilla trước, nếu không được thì qua WARP.';
+      'Kết nối trực tiếp tới DucksConnect trước, nếu không được thì qua WARP.';
 
   @override
   String get warpModeAlways => 'Luôn qua WARP';
 
   @override
-  String get warpModeAlwaysHint => 'Kết nối tới Mozilla luôn đi qua WARP.';
+  String get warpModeAlwaysHint => 'Kết nối tới DucksConnect luôn đi qua WARP.';
 
   @override
   String get warpModeOnly => 'Chỉ WARP';
 
   @override
-  String get warpModeOnlyHint => 'Bỏ qua Mozilla và mọi thứ đi qua WARP.';
+  String get warpModeOnlyHint => 'Bỏ qua DucksConnect và mọi thứ đi qua WARP.';
 
   @override
   String get warpModeOff => 'Tắt';

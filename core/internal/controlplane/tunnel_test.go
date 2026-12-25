@@ -61,7 +61,7 @@ func TestRenewalTunnelFallsBackWithoutReplayingAnUncertainPost(t *testing.T) {
 	}{
 		{"read stream failed", http.MethodGet, true, 0, false},
 		{"refresh not connected", http.MethodPost, false, 0, false},
-		{"refresh may have reached Mozilla", http.MethodPost, true, 0, true},
+		{"refresh may have reached DucksConnect", http.MethodPost, true, 0, true},
 		{"refresh got HTTP 406", http.MethodPost, true, 406, false},
 		{"refresh got HTTP 503", http.MethodPost, true, 503, true},
 		{"Guardian rejected access token", http.MethodGet, true, 401, true},

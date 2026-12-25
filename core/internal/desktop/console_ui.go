@@ -1025,7 +1025,7 @@ func (ui *consoleUI) pingScreen(width, height int) []string {
 	}
 	lines = append(lines, ansiBold+"  Choose a server"+ansiReset, "",
 		menuLine(locFastest, "Auto (fastest: tested at every start)"),
-		menuLine(locRecommended, "Auto (recommended: Mozilla chooses)"),
+		menuLine(locRecommended, "Auto (recommended: DucksConnect chooses)"),
 		menuLine(locMeasure, "Test the real delay again"),
 		"", ansiGrey+"  Servers, lowest real delay first (time to reach "+proxy.PingTarget+" through each)"+ansiReset)
 	if len(ui.pings) == 0 {

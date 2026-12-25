@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
+import 'app_info.dart';
 import 'app_settings.dart';
 import 'core/android_core.dart';
 import 'core/core_api.dart';
@@ -20,6 +21,7 @@ import 'ui/app.dart';
 /// [CoreProcess.executableFrom], `core\ducksconnect-core.exe` beside the app).
 Future<void> main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
+  managedApp = true;
   if (Platform.isAndroid) return runAndroid();
   final dataDir = CoreLocator.dataDir(args);
   final settings = await AppSettings.load(dataDir);

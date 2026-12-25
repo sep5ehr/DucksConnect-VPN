@@ -182,8 +182,8 @@ func waitState(t *testing.T, m *Manager) Status {
 
 func TestParseSumsReadsSha256sumOutput(t *testing.T) {
 	a, b := strings.Repeat("ab", 32), strings.Repeat("CD", 32)
-	got := ParseSums([]byte(a + "  Firefox-VPN-1.2.3-Windows-x64.zip\n" + b + " *SHA256SUMS.txt\r\nnot a line\n\n" + "abc  short.txt\n"))
-	if len(got) != 2 || got["Firefox-VPN-1.2.3-Windows-x64.zip"] != a || got["SHA256SUMS.txt"] != strings.ToLower(b) {
+	got := ParseSums([]byte(a + "  DucksConnect-VPN-1.2.3-Windows-x64.zip\n" + b + " *SHA256SUMS.txt\r\nnot a line\n\n" + "abc  short.txt\n"))
+	if len(got) != 2 || got["DucksConnect-VPN-1.2.3-Windows-x64.zip"] != a || got["SHA256SUMS.txt"] != strings.ToLower(b) {
 		t.Fatalf("got %v", got)
 	}
 }

@@ -90,7 +90,7 @@ func (d *Daemon) blameServer(err error) bool {
 	w.fails = append(recent, now)
 	if len(w.fails) >= pathStrikes && now.Sub(w.changed) >= pathActSpacing && d.hasController() {
 		w.fails, w.changed = nil, now
-		logx.Warn("Mozilla's servers failed %d times within %s directly; connecting again, through WARP if directly does not work err=%s", pathStrikes, pathWindow, logx.Err(err))
+		logx.Warn("DucksConnect's servers failed %d times within %s directly; connecting again, through WARP if directly does not work err=%s", pathStrikes, pathWindow, logx.Err(err))
 		go d.changeWay(false)
 	}
 	return true
@@ -110,7 +110,7 @@ func (d *Daemon) checkWarpWay() {
 	}
 	w.mu.Unlock()
 	if ok {
-		logx.Info("WARP: a request through it got through; the failures are Mozilla's server's")
+		logx.Info("WARP: a request through it got through; the failures are DucksConnect's server's")
 		return
 	}
 	logx.Warn("WARP: a request through it did not get through (%s); starting it again", reason)
@@ -198,7 +198,7 @@ func (d *Daemon) watchDirect(key string) {
 			if server.Addr == "" || !directReaches(server.Addr) {
 				continue
 			}
-			logx.Info("Mozilla's server answers directly again on this network; the next connection tries directly first network=%q", key)
+			logx.Info("DucksConnect's server answers directly again on this network; the next connection tries directly first network=%q", key)
 			evasion.NetworkMemory().Note(warpDir, key, true)
 			d.directAgain.Store(&key)
 			return

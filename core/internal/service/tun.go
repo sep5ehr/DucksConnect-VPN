@@ -242,7 +242,7 @@ func (d *Daemon) NoteRefusedUDP(program, path string) {
 	d.tun.mu.Lock()
 	d.tun.refusedUDP, d.tun.refusedUDPPath = program, path
 	d.tun.mu.Unlock()
-	logx.Info("TUN: UDP of program=%s was refused (a call or a game; Mozilla does not carry its port)", program)
+	logx.Info("TUN: UDP of program=%s was refused (a call or a game; DucksConnect does not carry its port)", program)
 }
 
 // tunStatus is the TUN's state for cfg's programs; StatusView calls it
@@ -300,6 +300,6 @@ func (d *Daemon) ReconnectUpstream() {
 		return
 	}
 	if err := controller.Reconnect(); err != nil {
-		logx.Debug("reconnecting to Mozilla for the TUN failed err=%s", logx.Err(err))
+		logx.Debug("reconnecting to DucksConnect for the TUN failed err=%s", logx.Err(err))
 	}
 }

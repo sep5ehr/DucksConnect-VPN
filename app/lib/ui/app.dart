@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../app_info.dart';
 import '../app_settings.dart';
 import '../core/android_core.dart';
 import '../core/core_api.dart';
@@ -211,7 +212,7 @@ class _ShellState extends State<Shell> {
       final pages = [
         _Page.overview,
         _Page.servers,
-        _Page.accounts,
+        if (!managedApp) _Page.accounts,
         _Page.settings,
         _Page.logs,
         _Page.about,

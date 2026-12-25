@@ -23,7 +23,7 @@ const (
 
 // errPingWarpOnly: through WARP alone no location is used, so none is
 // measured (its pass is a placeholder, and the test would only cross WARP).
-var errPingWarpOnly = errors.New("through WARP alone no location of Mozilla's is used, so none is measured")
+var errPingWarpOnly = errors.New("through WARP alone no location of DucksConnect's is used, so none is measured")
 
 // errPingNeedsProxy reports a latency measurement without a running proxy.
 var errPingNeedsProxy = errors.New("start the proxy first: latency is measured through the tunnel with the active account's proxy pass")
@@ -119,7 +119,7 @@ func (d *Daemon) pingThroughWarp(ctx context.Context, force bool) (context.Conte
 			if evasion.NetworkMemory().Strikes(warpDir, op.key) == 0 {
 				return ctx, false
 			}
-			logx.Info("WARP: this network reached Mozilla only through WARP lately; measuring the locations through it network=%q", op.key)
+			logx.Info("WARP: this network reached DucksConnect only through WARP lately; measuring the locations through it network=%q", op.key)
 		}
 		if _, err := d.startWarp(ctx); err != nil {
 			logx.Warn("WARP: %s", logx.Err(err))

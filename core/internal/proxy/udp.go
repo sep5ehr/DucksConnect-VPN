@@ -40,7 +40,7 @@ type udpTunnelOpener interface {
 
 // ErrUDPPort is UDP to a port Mozilla's proxy refuses, refused here without
 // asking it.
-var ErrUDPPort = errors.New("Mozilla's proxy does not carry UDP to this port")
+var ErrUDPPort = errors.New("DucksConnect's proxy does not carry UDP to this port")
 
 // PortRange is a range of ports, both ends included.
 type PortRange struct{ From, To uint16 }

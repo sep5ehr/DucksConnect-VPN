@@ -32,7 +32,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get waitingForAccount =>
-      'برای اتصال، در بخش حساب‌ها یک Firefox Account اضافه کنید.';
+      'برای اتصال، در بخش حساب‌ها یک DucksConnect account اضافه کنید.';
 
   @override
   String get waitingForEnabledAccount =>
@@ -146,12 +146,12 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String accountsGuide(String size) {
-    return 'هر حساب Firefox ماهی $size حجم دارد. می‌توانید چند حساب اضافه کنید؛ وقتی حجم یکی تمام شود، برنامه خودش به حساب بعدی می‌رود.';
+    return 'هر حساب DucksConnect ماهی $size حجم دارد. می‌توانید چند حساب اضافه کنید؛ وقتی حجم یکی تمام شود، برنامه خودش به حساب بعدی می‌رود.';
   }
 
   @override
   String get accountsGuideUnlimited =>
-      'حجم ماهانه حساب‌های Firefox در حال حاضر نامحدود است.';
+      'حجم ماهانه حساب‌های DucksConnect در حال حاضر نامحدود است.';
 
   @override
   String accountsOrderNote(int percent) {
@@ -170,7 +170,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get noAccounts => 'هنوز حسابی نیست';
 
   @override
-  String get noAccountsHint => 'برای اتصال یک Firefox Account اضافه کنید.';
+  String get noAccountsHint => 'برای اتصال یک DucksConnect account اضافه کنید.';
 
   @override
   String get delayTestFailed =>
@@ -180,11 +180,11 @@ class AppLocalizationsFa extends AppLocalizations {
   String get delayFromLastTest => 'از تست قبلی';
 
   @override
-  String get createAccountTitle => 'حساب Firefox ندارید؟';
+  String get createAccountTitle => 'حساب DucksConnect ندارید؟';
 
   @override
   String get createAccountHint =>
-      'در accounts.firefox.com یک حساب رایگان بسازید، بعد برگردید و «افزودن حساب» را بزنید.';
+      'در ducks.gt.tc یک حساب رایگان بسازید، بعد برگردید و «افزودن حساب» را بزنید.';
 
   @override
   String get moveUp => 'بالا بردن';
@@ -242,7 +242,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get reasonSignInConfirm =>
-      'موزیلا می‌خواهد ورود تایید شود: «ورود دوباره» را بزنید (فقط کد لازم است).';
+      'DucksConnect می‌خواهد ورود تایید شود: «ورود دوباره» را بزنید (فقط کد لازم است).';
 
   @override
   String reasonSignInFailed(String detail) {
@@ -261,7 +261,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get reasonNotEntitled =>
-      'موزیلا این حساب را قبول نکرد. یک بار دوباره وارد آن شوید؛ اگر باز قبول نشد، موزیلا به این حساب VPN نمی‌دهد (معمولا حساب‌هایی با ایمیل موقت) و باید حساب دیگری اضافه کنید.';
+      'DucksConnect این حساب را قبول نکرد. یک بار دوباره وارد آن شوید؛ اگر باز قبول نشد، DucksConnect به این حساب VPN نمی‌دهد (معمولا حساب‌هایی با ایمیل موقت) و باید حساب دیگری اضافه کنید.';
 
   @override
   String get more => 'بیشتر';
@@ -287,7 +287,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get signInTitle => 'ورود';
 
   @override
-  String get signInIntro => 'با Firefox Account وارد شوید.';
+  String get signInIntro => 'با DucksConnect account وارد شوید.';
 
   @override
   String get email => 'ایمیل';
@@ -351,7 +351,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String stepEmailCode(String email) {
-    return 'موزیلا یک کد به $email فرستاد. آن را اینجا وارد کنید.';
+    return 'DucksConnect یک کد به $email فرستاد. آن را اینجا وارد کنید.';
   }
 
   @override
@@ -359,7 +359,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String stepUnblockCode(String email) {
-    return 'موزیلا این ورود را غیرعادی می‌داند و یک کد رفع مسدودی به $email فرستاد. آن را اینجا وارد کنید.';
+    return 'DucksConnect این ورود را غیرعادی می‌داند و یک کد رفع مسدودی به $email فرستاد. آن را اینجا وارد کنید.';
   }
 
   @override
@@ -367,7 +367,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String stepEmailLink(String email) {
-    return 'لینک تاییدی را که موزیلا به $email فرستاد باز کنید. ادامه کار خودکار است.';
+    return 'لینک تاییدی را که DucksConnect به $email فرستاد باز کنید. ادامه کار خودکار است.';
   }
 
   @override
@@ -377,14 +377,14 @@ class AppLocalizationsFa extends AppLocalizations {
   String get signInCancelled => 'ورود لغو شد.';
 
   @override
-  String get signInNoAccount => 'هیچ Firefox Account با این ایمیل وجود ندارد.';
+  String get signInNoAccount => 'هیچ DucksConnect account با این ایمیل وجود ندارد.';
 
   @override
   String get signInNoAccountHint =>
-      'ایمیل را بررسی کنید، یا با همین ایمیل یک Firefox Account رایگان در سایت موزیلا بسازید، آن را از صندوق ایمیلتان تایید کنید و بعد اینجا اضافه‌اش کنید.';
+      'ایمیل را بررسی کنید، یا با همین ایمیل یک DucksConnect account رایگان در سایت DucksConnect بسازید، آن را از صندوق ایمیلتان تایید کنید و بعد اینجا اضافه‌اش کنید.';
 
   @override
-  String get createAccountButton => 'ساخت Firefox Account';
+  String get createAccountButton => 'ساخت DucksConnect account';
 
   @override
   String get signInWrongPassword => 'رمز عبور اشتباه است.';
@@ -402,11 +402,11 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get signInUnblockRejected =>
-      'کد رفع مسدودی پذیرفته نشد. کد آخرین ایمیل موزیلا را وارد کنید.';
+      'کد رفع مسدودی پذیرفته نشد. کد آخرین ایمیل DucksConnect را وارد کنید.';
 
   @override
   String get signInWrongCode =>
-      'کد اشتباه است یا منقضی شده. کد آخرین ایمیل موزیلا را وارد کنید؛ با ارسال کد جدید، کد قبلی دیگر کار نمی‌کند.';
+      'کد اشتباه است یا منقضی شده. کد آخرین ایمیل DucksConnect را وارد کنید؛ با ارسال کد جدید، کد قبلی دیگر کار نمی‌کند.';
 
   @override
   String get signInWrongTotp =>
@@ -421,7 +421,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get signInNetwork =>
-      'به موزیلا وصل نشد. اینترنت را بررسی کنید و دوباره امتحان کنید.';
+      'به DucksConnect وصل نشد. اینترنت را بررسی کنید و دوباره امتحان کنید.';
 
   @override
   String get signInDns =>
@@ -553,7 +553,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get openFolder => 'باز کردن پوشه';
 
   @override
-  String get unofficialNote => 'کلاینت غیررسمی. وابسته به Mozilla نیست.';
+  String get unofficialNote => 'DucksConnect by DuckWorks';
 
   @override
   String get closeTitle => 'پنجره بسته شود؟';
@@ -666,7 +666,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String noticePort(String port) {
-    return 'پروکسی موزیلا به پورت $port وصل نمی‌شود. فقط پورت‌های 80، 443، 8080 و 8443 از VPN عبور می‌کنند.';
+    return 'پروکسی DucksConnect به پورت $port وصل نمی‌شود. فقط پورت‌های 80، 443، 8080 و 8443 از VPN عبور می‌کنند.';
   }
 
   @override
@@ -687,7 +687,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get modeFastest => 'سریع‌ترین';
 
   @override
-  String get modeRecommendedHint => 'موزیلا لوکیشن را برایتان انتخاب می‌کند.';
+  String get modeRecommendedHint => 'DucksConnect لوکیشن را برایتان انتخاب می‌کند.';
 
   @override
   String get modeFastestHint => 'لوکیشنی با کمترین تاخیر در هر اتصال.';
@@ -800,7 +800,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get noServers =>
-      'هنوز سروری نیست. وقتی هسته به موزیلا وصل شود، سرورها نمایش داده می‌شوند.';
+      'هنوز سروری نیست. وقتی هسته به DucksConnect وصل شود، سرورها نمایش داده می‌شوند.';
 
   @override
   String get levelAll => 'همه';
@@ -847,7 +847,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get browserSignInBlocked =>
-      'موزیلا درخواست نهایی افزودن حساب را نپذیرفت (خطای ۴۰۶).';
+      'DucksConnect درخواست نهایی افزودن حساب را نپذیرفت (خطای ۴۰۶).';
 
   @override
   String get browserSignInFallback => 'ورود با ایمیل و رمز عبور';
@@ -1040,7 +1040,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get portRefusedNote => 'پروکسی موزیلا به این پورت وصل نمی‌شود.';
+  String get portRefusedNote => 'پروکسی DucksConnect به این پورت وصل نمی‌شود.';
 
   @override
   String get sectionAdvanced => 'پیشرفته';
@@ -1079,14 +1079,14 @@ class AppLocalizationsFa extends AppLocalizations {
   String get tlsFragmentOffHint => 'اتصال عادی TLS';
 
   @override
-  String get sectionBypass => 'اگر موزیلا مسدود است';
+  String get sectionBypass => 'اگر DucksConnect مسدود است';
 
   @override
   String get sharedRelay => 'رله اشتراکی';
 
   @override
   String get sharedRelayHint =>
-      'اگر موزیلا دسترسی از منطقه شما را محدود کرده، از رله‌های اشتراکی برنامه استفاده می‌شود. رله شخصیِ فعال در اولویت است.';
+      'اگر DucksConnect دسترسی از منطقه شما را محدود کرده، از رله‌های اشتراکی برنامه استفاده می‌شود. رله شخصیِ فعال در اولویت است.';
 
   @override
   String get personalRelay => 'رله شخصی';
@@ -1099,7 +1099,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get apiRelayHint =>
-      'Cloudflare Worker خودتان، یا فایل relay.php روی هاست خودتان.\nفقط وقتی موزیلا مستقیم جواب ندهد استفاده می‌شود: لاگین، حساب‌ها و لیست سرورها از آن عبور می‌کنند، نه ترافیک VPN.';
+      'Cloudflare Worker خودتان، یا فایل relay.php روی هاست خودتان.\nفقط وقتی DucksConnect مستقیم جواب ندهد استفاده می‌شود: لاگین، حساب‌ها و لیست سرورها از آن عبور می‌کنند، نه ترافیک VPN.';
 
   @override
   String get upstreamProxy => 'پروکسی بالادستی';
@@ -1115,7 +1115,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get upstreamProxyHint =>
-      'اتصال به موزیلا از این پروکسی عبور می‌کند؛ برای شبکه‌هایی که موزیلا را مسدود یا کند می‌کنند.\nاگر پروکسی روی همین دستگاه است، آن را از VPN خارج کنید.';
+      'اتصال به DucksConnect از این پروکسی عبور می‌کند؛ برای شبکه‌هایی که DucksConnect را مسدود یا کند می‌کنند.\nاگر پروکسی روی همین دستگاه است، آن را از VPN خارج کنید.';
 
   @override
   String get upstreamProxyInvalid =>
@@ -1434,11 +1434,11 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get failUnreachable =>
-      'اتصال به سرورهای موزیلا برقرار نشد. اینترنت دیگری را امتحان کنید.';
+      'اتصال به سرورهای DucksConnect برقرار نشد. اینترنت دیگری را امتحان کنید.';
 
   @override
   String get failUpstreamProxy =>
-      'اتصال به موزیلا از طریق پروکسی بالادستی برقرار نشد. روشن بودن پروکسی را بررسی کنید.';
+      'اتصال به DucksConnect از طریق پروکسی بالادستی برقرار نشد. روشن بودن پروکسی را بررسی کنید.';
 
   @override
   String get failInsideVpn =>
@@ -1446,7 +1446,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get failRefused =>
-      'سرور موزیلا اتصال را رد کرد. چند دقیقه دیگر دوباره امتحان کنید.';
+      'سرور DucksConnect اتصال را رد کرد. چند دقیقه دیگر دوباره امتحان کنید.';
 
   @override
   String get failLocationRefused =>
@@ -1469,14 +1469,14 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get failNotEntitled =>
-      'این حساب از طرف موزیلا اجازه VPN ندارد. حساب دیگری اضافه کنید.';
+      'این حساب از طرف DucksConnect اجازه VPN ندارد. حساب دیگری اضافه کنید.';
 
   @override
-  String get failRegion => 'سرویس موزیلا در کشور شما ارائه نمی‌شود.';
+  String get failRegion => 'سرویس DucksConnect در کشور شما ارائه نمی‌شود.';
 
   @override
   String get failServer =>
-      'سرویس موزیلا موقتا مشکل دارد. برنامه خودش دوباره تلاش می‌کند.';
+      'سرویس DucksConnect موقتا مشکل دارد. برنامه خودش دوباره تلاش می‌کند.';
 
   @override
   String get failNoAccount => 'هیچ حسابی آماده نیست. صفحه حساب‌ها را باز کنید.';
@@ -1780,7 +1780,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get tunProgramsHint =>
-      'مستقیم وصل می‌شوند، نه از موزیلا؛ فقط برای برنامه‌هایی که بدون VPN کار می‌کنند.';
+      'مستقیم وصل می‌شوند، نه از DucksConnect؛ فقط برای برنامه‌هایی که بدون VPN کار می‌کنند.';
 
   @override
   String get tunProgramsEmpty => 'هنوز برنامه‌ای اضافه نشده است.';
@@ -1902,7 +1902,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get relayTestHint =>
-      'فقط خود رله بررسی می‌شود؛ درخواستی به موزیلا یا اطلاعات حساب ارسال نمی‌شود.';
+      'فقط خود رله بررسی می‌شود؛ درخواستی به DucksConnect یا اطلاعات حساب ارسال نمی‌شود.';
 
   @override
   String get relayTestPassed => 'رله آماده است';
@@ -1921,7 +1921,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get warpHint =>
-      'وقتی موزیلا در اینترنت شما مسدود شده باشد، اتصال از طریق WARP کلودفلر برقرار می‌شود.';
+      'وقتی DucksConnect در اینترنت شما مسدود شده باشد، اتصال از طریق WARP کلودفلر برقرار می‌شود.';
 
   @override
   String get warpUnavailable => 'WARP در این نسخه نیست.';
@@ -1970,7 +1970,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get warpOnlyWarn =>
-      'از موزیلا استفاده نمی‌شود و همه کانکشن‌ها از WARP می‌روند. مطمئن هستید؟';
+      'از DucksConnect استفاده نمی‌شود و همه کانکشن‌ها از WARP می‌روند. مطمئن هستید؟';
 
   @override
   String get warpOnlyConfirm => 'روشن شود';
@@ -2026,7 +2026,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get warpServicesHint =>
-      'هر چه اینجا انتخاب یا اضافه کنید، به جای موزیلا از WARP می‌رود. اگر WARP وصل نباشد، از موزیلا می‌رود.';
+      'هر چه اینجا انتخاب یا اضافه کنید، به جای DucksConnect از WARP می‌رود. اگر WARP وصل نباشد، از DucksConnect می‌رود.';
 
   @override
   String get serviceTelegram => 'تلگرام';
@@ -2047,7 +2047,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get warpRulesHint => 'دامنه یا IP، هر خط یکی';
 
   @override
-  String get warpOtherPorts => 'پورت‌هایی که موزیلا پشتیبانی نمی‌کند';
+  String get warpOtherPorts => 'پورت‌هایی که DucksConnect پشتیبانی نمی‌کند';
 
   @override
   String get warpOtherPortsHint =>
@@ -2074,19 +2074,19 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get warpModeAutoHint =>
-      'اول مستقیم به موزیلا وصل می‌شود؛ اگر نشد، از WARP.';
+      'اول مستقیم به DucksConnect وصل می‌شود؛ اگر نشد، از WARP.';
 
   @override
   String get warpModeAlways => 'همیشه از WARP';
 
   @override
-  String get warpModeAlwaysHint => 'اتصال به موزیلا همیشه از WARP می‌گذرد.';
+  String get warpModeAlwaysHint => 'اتصال به DucksConnect همیشه از WARP می‌گذرد.';
 
   @override
   String get warpModeOnly => 'فقط WARP';
 
   @override
-  String get warpModeOnlyHint => 'موزیلا کنار می‌رود و همه چیز از WARP می‌رود.';
+  String get warpModeOnlyHint => 'DucksConnect کنار می‌رود و همه چیز از WARP می‌رود.';
 
   @override
   String get warpModeOff => 'خاموش';

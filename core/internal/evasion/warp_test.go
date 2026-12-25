@@ -259,7 +259,7 @@ func TestPrepare(t *testing.T) {
 		return nil
 	}
 	how, err := (builtin{}).Prepare(context.Background(), register, "socks5://127.0.0.1:10810")
-	if err != nil || how != "through Mozilla" || len(tried) != 2 {
+	if err != nil || how != "through DucksConnect" || len(tried) != 2 {
 		t.Fatalf("%q %v %v", how, err, tried)
 	}
 	if _, err := (builtin{}).Prepare(context.Background(), register, ""); err == nil {

@@ -390,7 +390,7 @@ func TestRefusalsSayWhy(t *testing.T) {
 	p := newFakeUDPProxy(t)
 	p.answer = func(fields map[string]string) (int, string) {
 		if strings.Contains(fields[":path"], "/53/") {
-			return 502, "Fastly; error=destination_ip_prohibited"
+			return 502, "DucksConnect; error=destination_ip_prohibited"
 		}
 		return 401, ""
 	}

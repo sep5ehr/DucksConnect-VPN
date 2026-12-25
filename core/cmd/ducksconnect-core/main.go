@@ -34,7 +34,7 @@ func main() {
 		fmt.Fprintln(out, "http://127.0.0.1:10820) with a status screen in the terminal (-plain prints the")
 		fmt.Fprintln(out, "log instead). Settings live in user-data/config.json next to the executable;")
 		fmt.Fprintln(out, "routing (routing.enabled, off by default) sends the sites and networks of")
-		fmt.Fprintln(out, "routing.region (default ir) directly and everything else through Mozilla.")
+		fmt.Fprintln(out, "routing.region (default ir) directly and everything else through DucksConnect.")
 		fmt.Fprintln(out)
 		fmt.Fprintln(out, "-app runs the service for the desktop app: no tray icon or status screen, the")
 		fmt.Fprintln(out, "log in the log file only. It stops on POST /api/app/exit, Ctrl+C, SIGTERM, or")
@@ -57,7 +57,7 @@ func main() {
 	showVersion := flag.Bool("version", false, "Print the version and exit")
 	plain := flag.Bool("plain", false, "Print the log instead of the status screen")
 	verbose := flag.Bool("verbose", false, "Log CONNECT destinations and debug lines regardless of the config")
-	checkQUIC := flag.Bool("check-quic", false, "Try QUIC (HTTP/3) handshakes to Mozilla's proxy servers and to well-known sites, print the results, then exit; tells whether this network lets HTTP/3 through")
+	checkQUIC := flag.Bool("check-quic", false, "Try QUIC (HTTP/3) handshakes to DucksConnect's proxy servers and to well-known sites, print the results, then exit; tells whether this network lets HTTP/3 through")
 	flag.Parse()
 	if *showVersion {
 		fmt.Println(version.Current)

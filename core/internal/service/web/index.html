@@ -147,7 +147,7 @@
             <div class="hero-actions">
               <button id="run-test" class="btn primary"><svg><use href="#i-bolt"/></svg><span>Test connection</span></button>
               <button id="restart-proxy" class="btn"><svg><use href="#i-refresh"/></svg><span>Restart</span></button>
-              <button id="power" class="btn" title="Off: the proxy port closes and nothing connects to Mozilla until it is turned on again (here or in the app)"><svg><use href="#i-power"/></svg><span>Turn off</span></button>
+              <button id="power" class="btn" title="Off: the proxy port closes and nothing connects to DucksConnect until it is turned on again (here or in the app)"><svg><use href="#i-power"/></svg><span>Turn off</span></button>
             </div>
           </article>
 
@@ -212,7 +212,7 @@
           <div class="toolbar-row">
             <p class="muted" id="accounts-hint"></p>
             <div class="hero-actions">
-              <a class="btn" href="https://accounts.firefox.com/" target="_blank" rel="noopener noreferrer"><svg><use href="#i-link"/></svg><span>Create account</span></a>
+              <a class="btn" href="https://ducks.gt.tc/" target="_blank" rel="noopener noreferrer"><svg><use href="#i-link"/></svg><span>Create account</span></a>
               <button id="add-account" class="btn primary"><svg><use href="#i-plus"/></svg><span>Add account</span></button>
               <details class="more-menu" id="backup-menu">
                 <summary class="btn" title="More" aria-label="More"><svg><use href="#i-more"/></svg></summary>
@@ -315,7 +315,7 @@
               <a href="#set-routing"><svg><use href="#i-route"/></svg><span>Routing</span></a>
               <a href="#set-accounts"><svg><use href="#i-accounts"/></svg><span>Accounts</span></a>
               <a href="#set-warp"><svg><use href="#i-cloud"/></svg><span>WARP</span></a>
-              <a href="#set-blocked"><svg><use href="#i-lock"/></svg><span>If Mozilla is blocked</span></a>
+              <a href="#set-blocked"><svg><use href="#i-lock"/></svg><span>If DucksConnect is blocked</span></a>
               <a href="#set-fragment"><svg><use href="#i-cut"/></svg><span>TLS fragmentation</span></a>
               <a href="#set-upstream"><svg><use href="#i-lan"/></svg><span>Upstream proxy</span></a>
               <a href="#set-advanced"><svg><use href="#i-tune"/></svg><span>Advanced</span></a>
@@ -355,16 +355,16 @@
 
               <fieldset class="card" id="set-connection">
                 <legend><svg><use href="#i-globe"/></svg>Connection</legend>
-                <p class="set-intro">How this program reaches Mozilla, and where the traffic leaves from.</p>
+                <p class="set-intro">How this program reaches DucksConnect, and where the traffic leaves from.</p>
                 <div class="set-list">
                   <div class="set-row">
                     <span class="set-ic"><svg><use href="#i-pin"/></svg></span>
-                    <span class="set-text"><label for="location-select">Location</label><small class="points"><span>Auto: Mozilla's recommended location</span><span>Fastest: the lowest delay, chosen at each start</span></small></span>
+                    <span class="set-text"><label for="location-select">Location</label><small class="points"><span>Auto: DucksConnect's recommended location</span><span>Fastest: the lowest delay, chosen at each start</span></small></span>
                     <span class="set-ctl"><select name="location" id="location-select"></select></span>
                   </div>
                   <div class="set-row" id="server-field" hidden>
                     <span class="set-ic"><svg><use href="#i-server"/></svg></span>
-                    <span class="set-text"><label for="f-server">Server address</label><small>host:port of a Mozilla proxy server</small></span>
+                    <span class="set-text"><label for="f-server">Server address</label><small>host:port of a DucksConnect proxy server</small></span>
                     <span class="set-ctl"><input id="f-server" name="proxy.server" spellcheck="false" placeholder="host:443"></span>
                   </div>
                   <div class="set-row">
@@ -380,7 +380,7 @@
                   </div>
                   <div class="set-row">
                     <span class="set-ic"><svg><use href="#i-lan"/></svg></span>
-                    <span class="set-text"><label for="f-ip-version">IP version</label><small>The connection to Mozilla's servers only</small></span>
+                    <span class="set-text"><label for="f-ip-version">IP version</label><small>The connection to DucksConnect's servers only</small></span>
                     <span class="set-ctl">
                       <select id="f-ip-version" name="proxy.ip_version">
                         <option value="auto">Auto (IPv4, then IPv6)</option>
@@ -393,7 +393,7 @@
                   </div>
                   <div class="set-row">
                     <span class="set-ic"><svg><use href="#i-moon"/></svg></span>
-                    <span class="set-text"><label for="f-sleep">Pause when unused</label><small class="points"><span>No traffic for this long: the connection to Mozilla closes and the account rests</span><span>The next connection wakes it in a few seconds</span></small></span>
+                    <span class="set-text"><label for="f-sleep">Pause when unused</label><small class="points"><span>No traffic for this long: the connection to DucksConnect closes and the account rests</span><span>The next connection wakes it in a few seconds</span></small></span>
                     <span class="set-ctl">
                       <select id="f-sleep" name="proxy.idle_sleep">
                         <option value="0s">Never</option>
@@ -449,7 +449,7 @@
 
               <fieldset class="card" id="set-dns">
                 <legend><svg><use href="#i-dns"/></svg>DNS</legend>
-                <p class="set-intro">How this program finds Mozilla's servers. Sites opened through the VPN are looked up by Mozilla's exit, never here.</p>
+                <p class="set-intro">How this program finds DucksConnect's servers. Sites opened through the VPN are looked up by DucksConnect's exit, never here.</p>
                 <div class="set-list">
                   <div class="set-row">
                     <span class="set-ic"><svg><use href="#i-dns"/></svg></span>
@@ -478,7 +478,7 @@
                   </div>
                   <div class="set-row stack">
                     <span class="set-ic"><svg><use href="#i-gauge"/></svg></span>
-                    <span class="set-text"><span class="set-title">Test</span><small class="points"><span>Looks up Mozilla's addresses with the servers above and with the system DNS</span><span>Filtered: the network tampers with DNS</span></small></span>
+                    <span class="set-text"><span class="set-title">Test</span><small class="points"><span>Looks up DucksConnect's addresses with the servers above and with the system DNS</span><span>Filtered: the network tampers with DNS</span></small></span>
                     <span class="set-ctl start"><button type="button" class="btn" id="dns-test"><svg><use href="#i-gauge"/></svg><span>Test DNS</span></button></span>
                   </div>
                 </div>
@@ -487,7 +487,7 @@
 
               <fieldset class="card" id="set-routing">
                 <legend><svg><use href="#i-route"/></svg>Routing</legend>
-                <p class="set-intro">Sends chosen sites straight through your own internet instead of Mozilla: they open faster and use no quota.</p>
+                <p class="set-intro">Sends chosen sites straight through your own internet instead of DucksConnect: they open faster and use no quota.</p>
                 <div class="set-list">
                   <div class="set-row">
                     <span class="set-ic"><svg><use href="#i-flag"/></svg></span>
@@ -552,7 +552,7 @@
                   </details>
                   <div class="set-row">
                     <span class="set-ic"><svg><use href="#i-search"/></svg></span>
-                    <span class="set-text"><label for="f-resolve">Look up names for IP rules</label><small>Applies the IP rules to sites no name rule matched (an encrypted lookup through Mozilla)</small></span>
+                    <span class="set-text"><label for="f-resolve">Look up names for IP rules</label><small>Applies the IP rules to sites no name rule matched (an encrypted lookup through DucksConnect)</small></span>
                     <span class="set-ctl"><label class="switch"><input type="checkbox" id="f-resolve" name="routing.resolve_domains"><span></span></label></span>
                   </div>
                 </div>
@@ -612,7 +612,7 @@
 
               <fieldset class="card" id="set-warp">
                 <legend><svg><use href="#i-cloud"/></svg>WARP</legend>
-                <p class="set-intro">When your network blocks Mozilla, the connection goes through Cloudflare's WARP.</p>
+                <p class="set-intro">When your network blocks DucksConnect, the connection goes through Cloudflare's WARP.</p>
                 <p class="set-intro warn-line" id="warp-missing" hidden>The WARP engine is not part of this build (no aether beside the core), so WARP is not available here.</p>
                 <div class="set-list">
                   <div class="set-row">
@@ -639,7 +639,7 @@
                 </div>
 
                 <h4 class="set-sub">What goes through WARP</h4>
-                <p class="set-intro">While WARP carries the connections, these go through WARP instead of Mozilla. When WARP is not connected, they go through Mozilla.</p>
+                <p class="set-intro">While WARP carries the connections, these go through WARP instead of DucksConnect. When WARP is not connected, they go through DucksConnect.</p>
                 <div class="set-list">
                   <div class="set-row">
                     <span class="set-ic"><svg><use href="#i-globe"/></svg></span>
@@ -658,7 +658,7 @@
                   </div>
                   <div class="set-row">
                     <span class="set-ic"><svg><use href="#i-ethernet"/></svg></span>
-                    <span class="set-text"><label for="f-warp-ports">Ports Mozilla does not support</label><small>TCP and UDP traffic on ports other than 80, 443, 8080 and 8443 (SSH, mail, calls) goes through WARP</small></span>
+                    <span class="set-text"><label for="f-warp-ports">Ports DucksConnect does not support</label><small>TCP and UDP traffic on ports other than 80, 443, 8080 and 8443 (SSH, mail, calls) goes through WARP</small></span>
                     <span class="set-ctl"><label class="switch"><input type="checkbox" id="f-warp-ports" name="routing.warp_other_ports"><span></span></label></span>
                   </div>
                 </div>
@@ -760,11 +760,11 @@
               </fieldset>
 
               <fieldset class="card" id="set-blocked">
-                <legend><svg><use href="#i-lock"/></svg>If Mozilla is blocked</legend>
+                <legend><svg><use href="#i-lock"/></svg>If DucksConnect is blocked</legend>
                 <div class="set-list">
                   <div class="set-row">
                     <span class="set-ic"><svg><use href="#i-swap"/></svg></span>
-                    <span class="set-text"><label for="f-shared-relay-on">Shared relay</label><small>Use the app's shared relays if Mozilla blocks your region. An enabled personal relay takes priority.</small></span>
+                    <span class="set-text"><label for="f-shared-relay-on">Shared relay</label><small>Use the app's shared relays if DucksConnect blocks your region. An enabled personal relay takes priority.</small></span>
                     <span class="set-ctl"><label class="switch"><input type="checkbox" id="f-shared-relay-on" name="network.shared_relay_enabled"><span></span></label></span>
                   </div>
                   <div class="set-row">
@@ -774,7 +774,7 @@
                   </div>
                   <div class="set-row">
                     <span class="set-ic"><svg><use href="#i-swap"/></svg></span>
-                    <span class="set-text"><label for="f-relay">Relay server</label><small>Your own Cloudflare Worker, or relay.php on your own host.<br>Used only when Mozilla doesn't answer directly: the sign-in, accounts, and server list go through it, not the VPN traffic.</small></span>
+                    <span class="set-text"><label for="f-relay">Relay server</label><small>Your own Cloudflare Worker, or relay.php on your own host.<br>Used only when DucksConnect doesn't answer directly: the sign-in, accounts, and server list go through it, not the VPN traffic.</small></span>
                     <span class="set-ctl"><input id="f-relay" name="network.api_relay" spellcheck="false" placeholder="https://relay.NAME.workers.dev/?secret=…"></span>
                   </div>
                   <div class="set-row">
@@ -809,7 +809,7 @@
                 <div class="set-list">
                   <div class="set-row">
                     <span class="set-ic"><svg><use href="#i-lan"/></svg></span>
-                    <span class="set-text"><label for="f-upstream-on">Use the upstream proxy</label><small>The connection to Mozilla goes through this proxy, for networks that block or slow Mozilla.<br>If the proxy runs on this device, leave it out of the VPN.</small></span>
+                    <span class="set-text"><label for="f-upstream-on">Use the upstream proxy</label><small>The connection to DucksConnect goes through this proxy, for networks that block or slow DucksConnect.<br>If the proxy runs on this device, leave it out of the VPN.</small></span>
                     <span class="set-ctl"><label class="switch"><input type="checkbox" id="f-upstream-on" name="network.upstream_proxy_enabled"><span></span></label></span>
                   </div>
                   <div class="set-row">
@@ -844,7 +844,7 @@
                   </div>
                   <div class="set-row">
                     <span class="set-ic"><svg><use href="#i-server"/></svg></span>
-                    <span class="set-text"><label for="f-upstream">Connections to Mozilla</label><small>Each device stays on one connection, so more only helps when several devices share the proxy</small></span>
+                    <span class="set-text"><label for="f-upstream">Connections to DucksConnect</label><small>Each device stays on one connection, so more only helps when several devices share the proxy</small></span>
                     <span class="set-ctl">
                       <select id="f-upstream" name="proxy.upstream_connections" data-int>
                         <option value="1">1</option>
@@ -878,7 +878,7 @@
           <div class="help-grid">
             <article class="card help-card wide" id="help-connect">
               <h3>Connecting applications</h3>
-              <p>Any application that can use a SOCKS5 or HTTP proxy can use this one: v2rayN, v2rayNG, NekoBox, a browser, Telegram, and others. Their traffic to any website goes through Mozilla's VPN servers; it is not limited to Mozilla. The same address serves SOCKS5 and HTTP proxy clients.</p>
+              <p>Any application that can use a SOCKS5 or HTTP proxy can use this one: v2rayN, v2rayNG, NekoBox, a browser, Telegram, and others. Their traffic to any website goes through DucksConnect's VPN servers; it is not limited to DucksConnect. The same address serves SOCKS5 and HTTP proxy clients.</p>
               <div class="help-fields">
                 <div class="help-field"><span>SOCKS5 address</span><code id="help-socks-addr">127.0.0.1:10810</code><button type="button" class="btn sm" id="help-copy-addr"><svg><use href="#i-copy"/></svg><span>Copy</span></button></div>
                 <div class="help-field"><span>Link for v2rayN, v2rayNG, NekoBox</span><code id="help-socks-link">socks://Og@127.0.0.1:10810</code><button type="button" class="btn sm" id="help-copy-link"><svg><use href="#i-copy"/></svg><span>Copy</span></button></div>
@@ -891,10 +891,10 @@
 
             <article class="card help-card" id="help-ports">
               <h3>TCP: ports 80, 443, 8080, and 8443</h3>
-              <p>Mozilla's proxy connects to the web ports <strong>80, 443, 8080, and 8443</strong> only. Every other port is refused by Mozilla's server, for example <code>http://203.0.113.5:9898/</code>, SSH (22), or mail (25, 465, 587, 993). This program cannot change that, with two exceptions: git over SSH to GitHub goes to GitHub's SSH server on port 443 by itself, and DNS (53) sent through the proxy is answered by this program, with DNS over HTTPS through Mozilla.</p>
+              <p>DucksConnect's proxy connects to the web ports <strong>80, 443, 8080, and 8443</strong> only. Every other port is refused by DucksConnect's server, for example <code>http://203.0.113.5:9898/</code>, SSH (22), or mail (25, 465, 587, 993). This program cannot change that, with two exceptions: git over SSH to GitHub goes to GitHub's SSH server on port 443 by itself, and DNS (53) sent through the proxy is answered by this program, with DNS over HTTPS through DucksConnect.</p>
               <ul>
                 <li>Serve your own site on one of the four ports (8080 and 8443 are the usual choices).</li>
-                <li>Or let the browser reach that address directly: Firefox, Settings, Network Settings, <em>No proxy for</em>.</li>
+                <li>Or let the browser reach that address directly: DucksConnect, Settings, Network Settings, <em>No proxy for</em>.</li>
               </ul>
             </article>
 
@@ -905,12 +905,12 @@
 
             <article class="card help-card" id="help-loop">
               <h3>The program's own connections come back to it</h3>
-              <p>Another program sends this program's own traffic into its proxy, so it cannot reach Mozilla and nothing connects. In PassWall2 on a router, turn Localhost Proxy off. In another VPN program's TUN mode (v2rayN, Clash, sing-box), let ducksconnect-core connect directly, with a process rule.</p>
+              <p>Another program sends this program's own traffic into its proxy, so it cannot reach DucksConnect and nothing connects. In PassWall2 on a router, turn Localhost Proxy off. In another VPN program's TUN mode (v2rayN, Clash, sing-box), let ducksconnect-core connect directly, with a process rule.</p>
             </article>
 
             <article class="card help-card" id="help-routing">
               <h3>Your country's sites directly (routing)</h3>
-              <p>Optional, in Settings, Routing. The sites and networks of the chosen region (Iran by default; also China, Russia, Afghanistan, Turkey, Indonesia, or Brazil) then go directly through your own internet: faster, not refused for a foreign address, and without using the accounts' quota; everything else still goes through Mozilla. The lists of domains and networks are downloaded by themselves every 10 days. A site reached directly sees your real address.</p>
+              <p>Optional, in Settings, Routing. The sites and networks of the chosen region (Iran by default; also China, Russia, Afghanistan, Turkey, Indonesia, or Brazil) then go directly through your own internet: faster, not refused for a foreign address, and without using the accounts' quota; everything else still goes through DucksConnect. The lists of domains and networks are downloaded by themselves every 10 days. A site reached directly sees your real address.</p>
             </article>
             <article class="card help-card" id="help-logs">
               <h3>Logs</h3>
@@ -927,15 +927,15 @@
       <div class="dialog-head">
         <div class="brand-mark" aria-hidden="true"></div>
         <div>
-          <h2>Add Firefox Account</h2>
+          <h2>Add DucksConnect account</h2>
           <p class="muted small">The account joins the rotation at the end of the list.</p>
         </div>
       </div>
-      <p class="banner warn small" id="signin-warning" hidden>This dashboard is not on this computer. The Firefox Account password is sent over the network without encryption.</p>
+      <p class="banner warn small" id="signin-warning" hidden>This dashboard is not on this computer. The DucksConnect account password is sent over the network without encryption.</p>
       <div id="signin-start">
         <label class="field"><span>Email</span><input name="email" type="email" autocomplete="off" required></label>
         <label class="field"><span>Password</span><input name="password" class="secret" autocomplete="off" spellcheck="false" autocapitalize="off" data-reveal data-1p-ignore data-lpignore="true" data-bwignore required></label>
-        <p class="muted small">Don't have a Firefox Account? <a href="https://accounts.firefox.com/" target="_blank" rel="noopener noreferrer">Create one</a></p>
+        <p class="muted small">Don't have a DucksConnect account? <a href="https://ducks.gt.tc/" target="_blank" rel="noopener noreferrer">Create one</a></p>
         <p class="muted small">The password is saved encrypted in the data folder for when you choose Sign in again.</p>
       </div>
       <div id="signin-step" hidden>
@@ -954,7 +954,7 @@
   <dialog id="relay-test-dialog" aria-labelledby="relay-test-title">
     <div class="dialog-body">
       <h2 id="relay-test-title">Relay health test</h2>
-      <p class="muted small">Checks only the relay. No Mozilla request or account information is sent.</p>
+      <p class="muted small">Checks only the relay. No DucksConnect request or account information is sent.</p>
       <p id="relay-test-state" role="status">Testing…</p>
       <pre id="relay-test-log" dir="ltr" aria-live="polite"></pre>
       <div class="dialog-actions">

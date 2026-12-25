@@ -7,7 +7,7 @@
   "stateConnected": "Connected",
   "stateConnecting": "Connecting…",
   "stateWaiting": "Waiting",
-  "waitingForAccount": "Add a Firefox Account on the Accounts page to connect.",
+  "waitingForAccount": "Add a DucksConnect account on the Accounts page to connect.",
   "waitingForEnabledAccount": "All accounts are turned off. Turn one on in Accounts.",
   "@waitingForEnabledAccount": {
     "description": "Home hint while the proxy waits: accounts exist, but every one is turned off."
@@ -140,8 +140,8 @@
       }
     }
   },
-  "accountsGuide": "Each Firefox Account has {size} of data a month. You can add several: when one runs out, the app moves to the next one by itself.",
-  "accountsGuideUnlimited": "Firefox Accounts have unlimited data at the moment.",
+  "accountsGuide": "Each DucksConnect account has {size} of data a month. You can add several: when one runs out, the app moves to the next one by itself.",
+  "accountsGuideUnlimited": "DucksConnect accounts have unlimited data at the moment.",
   "accountsOrderNote": "In the order of this list: each up to {percent}%, the last one until its data runs out.",
   "@accountsGuide": {
     "placeholders": {
@@ -167,11 +167,11 @@
     }
   },
   "noAccounts": "No accounts yet",
-  "noAccountsHint": "Add a Firefox Account to connect.",
+  "noAccountsHint": "Add a DucksConnect account to connect.",
   "delayTestFailed": "Couldn't measure the servers' delay. Check your internet.",
   "delayFromLastTest": "From the last test",
-  "createAccountTitle": "Don't have a Firefox Account?",
-  "createAccountHint": "Create one for free at accounts.firefox.com, then come back and press Add account.",
+  "createAccountTitle": "Don't have a DucksConnect account?",
+  "createAccountHint": "Create one for free at ducks.gt.tc, then come back and press Add account.",
   "moveUp": "Move up",
   "moveDown": "Move down",
   "statusActive": "Active",
@@ -199,7 +199,7 @@
   },
   "reasonQuotaExhausted": "This month's data is used up; it is used again after the monthly reset.",
   "reasonSignInRequired": "Sign in again to use this account.",
-  "reasonSignInConfirm": "Mozilla asks to confirm the sign-in: press Sign in again (only the code is needed).",
+  "reasonSignInConfirm": "DucksConnect asks to confirm the sign-in: press Sign in again (only the code is needed).",
   "reasonSignInFailed": "Automatic sign-in failed ({detail}). Sign in again.",
   "@reasonSignInFailed": {
     "placeholders": {
@@ -227,7 +227,7 @@
       }
     }
   },
-  "reasonNotEntitled": "Mozilla refused this account. Sign in to it again; if it is refused again, Mozilla does not give this account the VPN (often one with a temporary email), so add another account.",
+  "reasonNotEntitled": "DucksConnect refused this account. Sign in to it again; if it is refused again, DucksConnect does not give this account the VPN (often one with a temporary email), so add another account.",
   "more": "More",
   "refreshQuota": "Refresh quota",
   "remove": "Remove",
@@ -242,7 +242,7 @@
   },
   "unlimitedQuota": "Unlimited quota",
   "signInTitle": "Sign in",
-  "signInIntro": "Sign in with a Firefox Account.",
+  "signInIntro": "Sign in with a DucksConnect account.",
   "email": "Email",
   "emailInvalid": "Enter the account email",
   "password": "Password",
@@ -263,7 +263,7 @@
   "captchaLabel": "Characters in the image",
   "codeLabel": "Code",
   "captchaBroken": "The CAPTCHA image could not be shown.",
-  "stepEmailCode": "Mozilla emailed a code to {email}. Enter it here.",
+  "stepEmailCode": "DucksConnect emailed a code to {email}. Enter it here.",
   "@stepEmailCode": {
     "placeholders": {
       "email": {
@@ -272,7 +272,7 @@
     }
   },
   "stepTotp": "Enter the code from your authenticator app.",
-  "stepUnblockCode": "Mozilla finds this sign-in unusual and emailed an unblock code to {email}. Enter it here.",
+  "stepUnblockCode": "DucksConnect finds this sign-in unusual and emailed an unblock code to {email}. Enter it here.",
   "@stepUnblockCode": {
     "placeholders": {
       "email": {
@@ -281,7 +281,7 @@
     }
   },
   "stepCaptcha": "Type the characters in the image.",
-  "stepEmailLink": "Open the confirmation link Mozilla emailed to {email}. This continues by itself.",
+  "stepEmailLink": "Open the confirmation link DucksConnect emailed to {email}. This continues by itself.",
   "@stepEmailLink": {
     "placeholders": {
       "email": {
@@ -291,25 +291,25 @@
   },
   "signInFailed": "The account was not added.",
   "signInCancelled": "Sign-in cancelled.",
-  "signInNoAccount": "No Firefox Account exists for this email.",
-  "signInNoAccountHint": "Check the email, or create a free Firefox Account with it on Mozilla's site, confirm it from your inbox, then add it here.",
-  "createAccountButton": "Create a Firefox Account",
+  "signInNoAccount": "No DucksConnect account exists for this email.",
+  "signInNoAccountHint": "Check the email, or create a free DucksConnect account with it on DucksConnect's site, confirm it from your inbox, then add it here.",
+  "createAccountButton": "Create a DucksConnect account",
   "signInWrongPassword": "Incorrect password.",
   "signInNoPassword": "This account has no password: it was made with Google or Apple sign-in. Set a password, then sign in here with it.",
   "@signInNoPassword": {
-    "description": "Sign-in failed: the Firefox Account was made with Google or Apple sign-in and has no password (FxA errno 210)."
+    "description": "Sign-in failed: the DucksConnect account was made with Google or Apple sign-in and has no password (FxA errno 210)."
   },
   "setPasswordButton": "Set a password",
   "@setPasswordButton": {
-    "description": "Button in place of Try again after signInNoPassword; opens Mozilla's page to set a password."
+    "description": "Button in place of Try again after signInNoPassword; opens DucksConnect's page to set a password."
   },
   "signInTooManyAttempts": "Too many attempts. Wait a while and try again.",
-  "signInUnblockRejected": "The unblock code was not accepted. Use the code from the latest email from Mozilla.",
-  "signInWrongCode": "Wrong or expired code. Use the code from the latest email from Mozilla; an older code stops working when a new one is sent.",
+  "signInUnblockRejected": "The unblock code was not accepted. Use the code from the latest email from DucksConnect.",
+  "signInWrongCode": "Wrong or expired code. Use the code from the latest email from DucksConnect; an older code stops working when a new one is sent.",
   "signInWrongTotp": "Wrong code. Enter the code the authenticator app shows now.",
   "signInTooManyCodes": "Too many wrong codes. Start the sign-in again.",
   "signInTimedOut": "The sign-in took too long. Start it again.",
-  "signInNetwork": "Mozilla could not be reached. Check your internet and try again.",
+  "signInNetwork": "DucksConnect could not be reached. Check your internet and try again.",
   "signInDns": "DNS did not answer. Turn on the system DNS in Settings, or reset the settings.",
   "coreConnecting": "Connecting to the core…",
   "coreLost": "Lost the connection to the core. Retrying…",
@@ -365,7 +365,7 @@
   "saved": "Saved",
   "dataFolder": "Data folder",
   "openFolder": "Open folder",
-  "unofficialNote": "Unofficial client. Not affiliated with Mozilla.",
+  "unofficialNote": "DucksConnect by DuckWorks",
   "closeTitle": "Close the window?",
   "closeBody": "In the tray, the VPN stays connected. Quitting turns it off.",
   "rememberChoice": "Remember my choice",
@@ -433,7 +433,7 @@
   "navServers": "Servers",
   "navLogs": "Logs",
   "realDelay": "Real delay",
-  "noticePort": "Mozilla's proxy does not connect to port {port}. Only ports 80, 443, 8080 and 8443 go through the VPN.",
+  "noticePort": "DucksConnect's proxy does not connect to port {port}. Only ports 80, 443, 8080 and 8443 go through the VPN.",
   "@noticePort": {
     "placeholders": {
       "port": {
@@ -456,7 +456,7 @@
   "dismiss": "Dismiss",
   "modeRecommended": "Recommended",
   "modeFastest": "Fastest",
-  "modeRecommendedHint": "Mozilla picks the location for you.",
+  "modeRecommendedHint": "DucksConnect picks the location for you.",
   "modeFastestHint": "The location with the lowest delay at each connection.",
   "testDelay": "Test real delay",
   "testingDelay": "Testing… this can take a minute",
@@ -517,7 +517,7 @@
       }
     }
   },
-  "noServers": "No servers yet. They appear once the core reaches Mozilla.",
+  "noServers": "No servers yet. They appear once the core reaches DucksConnect.",
   "levelAll": "All",
   "filter": "Filter",
   "follow": "Auto-scroll",
@@ -532,7 +532,7 @@
   "signInMethodBrowser": "Sign in with the browser",
   "signInMethodApi": "Sign in directly",
   "browserSignInBroken": "The sign-in page could not be opened.",
-  "browserSignInBlocked": "Mozilla did not complete the final step of adding the account (HTTP 406).",
+  "browserSignInBlocked": "DucksConnect did not complete the final step of adding the account (HTTP 406).",
   "browserSignInFallback": "Sign in with email and password",
   "backupExport": "Save a backup",
   "backupImport": "Import a backup",
@@ -619,7 +619,7 @@
       }
     }
   },
-  "portRefusedNote": "Mozilla's proxy does not connect to this port.",
+  "portRefusedNote": "DucksConnect's proxy does not connect to this port.",
   "sectionAdvanced": "Advanced",
   "tlsFragment": "TLS fragmentation",
   "tlsFragmentAuto": "Automatic",
@@ -632,18 +632,18 @@
   "tlsFragmentRecord": "TLS record",
   "tlsFragmentRecordHint": "Splits the server name (SNI) across two TLS records",
   "tlsFragmentOffHint": "Normal TLS connection",
-  "sectionBypass": "If Mozilla is blocked",
+  "sectionBypass": "If DucksConnect is blocked",
   "sharedRelay": "Shared relay",
-  "sharedRelayHint": "Use the app's shared relays if Mozilla blocks your region. An enabled personal relay takes priority.",
+  "sharedRelayHint": "Use the app's shared relays if DucksConnect blocks your region. An enabled personal relay takes priority.",
   "personalRelay": "Personal relay",
   "apiRelay": "Relay server",
   "apiRelayUse": "Use the relay server",
-  "apiRelayHint": "Your own Cloudflare Worker, or relay.php on your own host.\nUsed only when Mozilla doesn't answer directly: the sign-in, accounts, and server list go through it, not the VPN traffic.",
+  "apiRelayHint": "Your own Cloudflare Worker, or relay.php on your own host.\nUsed only when DucksConnect doesn't answer directly: the sign-in, accounts, and server list go through it, not the VPN traffic.",
   "upstreamProxy": "Upstream proxy",
   "upstreamProxyOn": "Upstream proxy is on",
   "upstreamProxyAddress": "Proxy address",
   "upstreamProxyPort": "Port",
-  "upstreamProxyHint": "The connection to Mozilla goes through this proxy, for networks that block or slow Mozilla.\nIf the proxy runs on this device, leave it out of the VPN.",
+  "upstreamProxyHint": "The connection to DucksConnect goes through this proxy, for networks that block or slow DucksConnect.\nIf the proxy runs on this device, leave it out of the VPN.",
   "upstreamProxyInvalid": "Enter the proxy's address, such as 127.0.0.1.",
   "upstreamProxyInvalidPort": "Enter a port from 1 to 65535.",
   "upstreamProxyOwn": "That's this app's own proxy. Enter another one.",
@@ -857,10 +857,10 @@
     "placeholders": { "count": { "type": "int" } }
   },
   "connectRetrying": "Couldn't connect. Check your internet.",
-  "failUnreachable": "Couldn't reach Mozilla's servers. Try another internet connection.",
-  "failUpstreamProxy": "Couldn't reach Mozilla through your upstream proxy. Check that it's running.",
+  "failUnreachable": "Couldn't reach DucksConnect's servers. Try another internet connection.",
+  "failUpstreamProxy": "Couldn't reach DucksConnect through your upstream proxy. Check that it's running.",
   "failInsideVpn": "This internet already goes through a VPN. Turn it off.",
-  "failRefused": "Mozilla's server refused the connection. Try again in a few minutes.",
+  "failRefused": "DucksConnect's server refused the connection. Try again in a few minutes.",
   "failLocationRefused": "This country isn't open to your account. Choose another country.",
   "useRecommendedLocation": "Use the recommended location",
   "exitMismatch": "You chose {chosen}, but your IP is in {exit}.",
@@ -876,9 +876,9 @@
   },
   "failSignIn": "This account's sign-in has expired. Sign in again on the Accounts page.",
   "failQuota": "This month's data is used up. Add another account.",
-  "failNotEntitled": "Mozilla doesn't let this account use the VPN. Add another account.",
-  "failRegion": "Mozilla doesn't offer its service in your country.",
-  "failServer": "Mozilla's service has a temporary problem. The app tries again by itself.",
+  "failNotEntitled": "DucksConnect doesn't let this account use the VPN. Add another account.",
+  "failRegion": "DucksConnect doesn't offer its service in your country.",
+  "failServer": "DucksConnect's service has a temporary problem. The app tries again by itself.",
   "failNoAccount": "No account is ready. Open the Accounts page.",
   "failTestSite": "Connected to the server, but sites don't open. Try another country.",
   "failOther": "Couldn't connect. Try again.",
@@ -1068,7 +1068,7 @@
     "description": "The computer's settings section for TUN mode, after Routing."
   },
   "tunPrograms": "Programs that bypass the VPN",
-  "tunProgramsHint": "They connect directly, not through Mozilla. Only for programs that work without a VPN.",
+  "tunProgramsHint": "They connect directly, not through DucksConnect. Only for programs that work without a VPN.",
   "tunProgramsEmpty": "No programs yet.",
   "addProgram": "Add program",
   "programFiles": "Programs",
@@ -1136,19 +1136,19 @@
   "connRouteBlocked": "Blocked",
   "connRoutePort": "Port refused",
   "@connRoutePort": {
-    "description": "Mozilla's proxy connects to ports 80, 443, 8080, and 8443 only."
+    "description": "DucksConnect's proxy connects to ports 80, 443, 8080, and 8443 only."
   },
   "connRouteFailed": "Failed",
   "testRelay": "Test relay health",
   "relayTestTitle": "Relay health test",
-  "relayTestHint": "Checks only the relay. No Mozilla request or account information is sent.",
+  "relayTestHint": "Checks only the relay. No DucksConnect request or account information is sent.",
   "relayTestPassed": "Relay is ready",
   "relayTestFailed": "Relay health could not be confirmed",
   "relayTestCopy": "Copy report",
   "relayTestInterrupted": "The test ended before a complete result was received.",
   "warp": "WARP",
-  "@warp": {"description": "Settings section: Cloudflare's WARP as the way to Mozilla."},
-  "warpHint": "When your network blocks Mozilla, the connection goes through Cloudflare's WARP.",
+  "@warp": {"description": "Settings section: Cloudflare's WARP as the way to DucksConnect."},
+  "warpHint": "When your network blocks DucksConnect, the connection goes through Cloudflare's WARP.",
   "@warpHint": {"description": "What WARP does, under the switch."},
   "warpUnavailable": "WARP is not included in this build.",
   "@warpUnavailable": {"description": "This build has no WARP engine."},
@@ -1180,7 +1180,7 @@
   "@warpPath": {"description": "Title of the steps the connection takes: network, WARP, exit."},
   "warpOnlyWarnTitle": "Use WARP only?",
   "@warpOnlyWarnTitle": {"description": "Warning dialog title before turning WARP-only on."},
-  "warpOnlyWarn": "Mozilla won't be used, and all connections will go through WARP. Are you sure?",
+  "warpOnlyWarn": "DucksConnect won't be used, and all connections will go through WARP. Are you sure?",
   "@warpOnlyWarn": {"description": "Warning dialog text before turning WARP-only on."},
   "warpOnlyConfirm": "Turn on",
   "warpAdvanced": "WARP settings",
@@ -1199,14 +1199,14 @@
   "warpNoize": "Obfuscation profile",
   "warpNoizeH3Only": "HTTP/3 only",
   "warpServices": "Apps through WARP",
-  "warpServicesHint": "Whatever you choose or add here goes through WARP instead of Mozilla. When WARP is not connected, it goes through Mozilla.",
+  "warpServicesHint": "Whatever you choose or add here goes through WARP instead of DucksConnect. When WARP is not connected, it goes through DucksConnect.",
   "serviceTelegram": "Telegram",
   "serviceInstagram": "Instagram",
   "serviceWhatsapp": "WhatsApp",
   "serviceYoutube": "YouTube",
   "warpRules": "Other sites",
   "warpRulesHint": "Domains or IPs, one per line",
-  "warpOtherPorts": "Ports Mozilla does not support",
+  "warpOtherPorts": "Ports DucksConnect does not support",
   "warpOtherPortsHint": "TCP and UDP traffic on these ports goes through WARP.",
   "@warpOnlyConfirm": {"description": "Warning dialog button that turns WARP-only on."},
   "failWarp": "WARP is finding a way through. Please wait.",
@@ -1220,11 +1220,11 @@
   "warpMode": "WARP mode",
   "@warpMode": {"description": "WARP settings: the choice of how WARP is used (network.warp_enabled, warp_always, warp_only)."},
   "warpModeAuto": "Automatic",
-  "warpModeAutoHint": "Connects to Mozilla directly first, and through WARP if that fails.",
+  "warpModeAutoHint": "Connects to DucksConnect directly first, and through WARP if that fails.",
   "warpModeAlways": "Always through WARP",
-  "warpModeAlwaysHint": "The connection to Mozilla always goes through WARP.",
+  "warpModeAlwaysHint": "The connection to DucksConnect always goes through WARP.",
   "warpModeOnly": "WARP only",
-  "warpModeOnlyHint": "Mozilla is skipped and everything goes through WARP.",
+  "warpModeOnlyHint": "DucksConnect is skipped and everything goes through WARP.",
   "warpModeOff": "Off",
   "warpModeOffHint": "WARP isn't used.",
   "failWarpGaveUp": "WARP couldn't connect. Try again.",

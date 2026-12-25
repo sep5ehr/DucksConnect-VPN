@@ -114,7 +114,7 @@ func printServerList(countries []Country) {
 			flags += " [RECOMMENDED]"
 		}
 		if country.Locked {
-			flags += " [locked in Firefox]"
+			flags += " [locked in DucksConnect]"
 		}
 		fmt.Printf("\n=== %s (%s)%s ===\n", country.Name, country.Code, flags)
 		for _, city := range country.Cities {

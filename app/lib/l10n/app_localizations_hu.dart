@@ -32,7 +32,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get waitingForAccount =>
-      'A csatlakozáshoz adjon hozzá egy Firefox Accountot a Fiókok oldalon.';
+      'A csatlakozáshoz adjon hozzá egy DucksConnect Accountot a Fiókok oldalon.';
 
   @override
   String get waitingForEnabledAccount =>
@@ -146,12 +146,12 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String accountsGuide(String size) {
-    return 'Minden Firefox Account havi $size adatkerettel rendelkezik. Több fiókot is hozzáadhat: ha az egyik elfogy, az alkalmazás magától a következőre vált.';
+    return 'Minden DucksConnect account havi $size adatkerettel rendelkezik. Több fiókot is hozzáadhat: ha az egyik elfogy, az alkalmazás magától a következőre vált.';
   }
 
   @override
   String get accountsGuideUnlimited =>
-      'A Firefox-fiókok jelenleg korlátlan adatmennyiséget kapnak.';
+      'A DucksConnect-fiókok jelenleg korlátlan adatmennyiséget kapnak.';
 
   @override
   String accountsOrderNote(int percent) {
@@ -171,7 +171,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get noAccountsHint =>
-      'A csatlakozáshoz adjon hozzá egy Firefox Accountot.';
+      'A csatlakozáshoz adjon hozzá egy DucksConnect Accountot.';
 
   @override
   String get delayTestFailed =>
@@ -181,11 +181,11 @@ class AppLocalizationsHu extends AppLocalizations {
   String get delayFromLastTest => 'Az előző mérésből';
 
   @override
-  String get createAccountTitle => 'Nincs Firefox Accountja?';
+  String get createAccountTitle => 'Nincs DucksConnect Accountja?';
 
   @override
   String get createAccountHint =>
-      'Hozzon létre egyet ingyen az accounts.firefox.com oldalon, majd térjen vissza, és nyomja meg a Fiók hozzáadása gombot.';
+      'Hozzon létre egyet ingyen az ducks.gt.tc oldalon, majd térjen vissza, és nyomja meg a Fiók hozzáadása gombot.';
 
   @override
   String get moveUp => 'Feljebb';
@@ -243,7 +243,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get reasonSignInConfirm =>
-      'A Mozilla a bejelentkezés megerősítését kéri: nyomja meg az „Újbóli bejelentkezés” gombot (csak a kód kell).';
+      'A DucksConnect a bejelentkezés megerősítését kéri: nyomja meg az „Újbóli bejelentkezés” gombot (csak a kód kell).';
 
   @override
   String reasonSignInFailed(String detail) {
@@ -262,7 +262,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get reasonNotEntitled =>
-      'A Mozilla elutasította ezt a fiókot. Jelentkezzen be újra; ha ismét elutasítja, a Mozilla nem ad VPN-t ennek a fióknak (gyakran ideiglenes e-mailes fiókoknál), ezért adjon hozzá másik fiókot.';
+      'A DucksConnect elutasította ezt a fiókot. Jelentkezzen be újra; ha ismét elutasítja, a DucksConnect nem ad VPN-t ennek a fióknak (gyakran ideiglenes e-mailes fiókoknál), ezért adjon hozzá másik fiókot.';
 
   @override
   String get more => 'Továbbiak';
@@ -288,7 +288,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get signInTitle => 'Bejelentkezés';
 
   @override
-  String get signInIntro => 'Jelentkezzen be egy Firefox Accounttal.';
+  String get signInIntro => 'Jelentkezzen be egy DucksConnect Accounttal.';
 
   @override
   String get email => 'E-mail';
@@ -353,7 +353,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String stepEmailCode(String email) {
-    return 'A Mozilla kódot küldött a(z) $email címre. Írja be ide.';
+    return 'A DucksConnect kódot küldött a(z) $email címre. Írja be ide.';
   }
 
   @override
@@ -361,7 +361,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String stepUnblockCode(String email) {
-    return 'A Mozilla szokatlannak találta ezt a bejelentkezést, és feloldókódot küldött a(z) $email címre. Írja be ide.';
+    return 'A DucksConnect szokatlannak találta ezt a bejelentkezést, és feloldókódot küldött a(z) $email címre. Írja be ide.';
   }
 
   @override
@@ -369,7 +369,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String stepEmailLink(String email) {
-    return 'Nyissa meg a megerősítő linket, amelyet a Mozilla a(z) $email címre küldött. Utána minden magától folytatódik.';
+    return 'Nyissa meg a megerősítő linket, amelyet a DucksConnect a(z) $email címre küldött. Utána minden magától folytatódik.';
   }
 
   @override
@@ -380,14 +380,14 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get signInNoAccount =>
-      'Ehhez az e-mail-címhez nem tartozik Firefox Account.';
+      'Ehhez az e-mail-címhez nem tartozik DucksConnect account.';
 
   @override
   String get signInNoAccountHint =>
-      'Ellenőrizze a címet, vagy hozzon létre vele ingyenes Firefox Accountot a Mozilla oldalán, erősítse meg a postafiókjából, majd adja hozzá itt.';
+      'Ellenőrizze a címet, vagy hozzon létre vele ingyenes DucksConnect Accountot a DucksConnect oldalán, erősítse meg a postafiókjából, majd adja hozzá itt.';
 
   @override
-  String get createAccountButton => 'Firefox Account létrehozása';
+  String get createAccountButton => 'DucksConnect account létrehozása';
 
   @override
   String get signInWrongPassword => 'Hibás jelszó.';
@@ -405,11 +405,11 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get signInUnblockRejected =>
-      'A feloldókódot nem fogadta el. Használja a Mozilla legutóbbi e-mailjében lévő kódot.';
+      'A feloldókódot nem fogadta el. Használja a DucksConnect legutóbbi e-mailjében lévő kódot.';
 
   @override
   String get signInWrongCode =>
-      'Hibás vagy lejárt kód. Használja a Mozilla legutóbbi e-mailjében lévő kódot; egy új kód küldésekor a régi már nem működik.';
+      'Hibás vagy lejárt kód. Használja a DucksConnect legutóbbi e-mailjében lévő kódot; egy új kód küldésekor a régi már nem működik.';
 
   @override
   String get signInWrongTotp =>
@@ -425,7 +425,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get signInNetwork =>
-      'A Mozilla nem érhető el. Ellenőrizze az internetet, és próbálja újra.';
+      'A DucksConnect nem érhető el. Ellenőrizze az internetet, és próbálja újra.';
 
   @override
   String get signInDns =>
@@ -559,8 +559,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get openFolder => 'Mappa megnyitása';
 
   @override
-  String get unofficialNote =>
-      'Nem hivatalos kliens. Nem áll kapcsolatban a Mozillával.';
+  String get unofficialNote => 'DucksConnect by DuckWorks';
 
   @override
   String get closeTitle => 'Bezárja az ablakot?';
@@ -673,7 +672,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String noticePort(String port) {
-    return 'A Mozilla proxyja nem csatlakozik a(z) $port porthoz. Csak a 80-as, 443-as, 8080-as és 8443-as port megy át a VPN-en.';
+    return 'A DucksConnect proxyja nem csatlakozik a(z) $port porthoz. Csak a 80-as, 443-as, 8080-as és 8443-as port megy át a VPN-en.';
   }
 
   @override
@@ -694,7 +693,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get modeFastest => 'Leggyorsabb';
 
   @override
-  String get modeRecommendedHint => 'A Mozilla választja ki a helyszínt.';
+  String get modeRecommendedHint => 'A DucksConnect választja ki a helyszínt.';
 
   @override
   String get modeFastestHint =>
@@ -855,7 +854,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get browserSignInBlocked =>
-      'A Mozilla nem fejezte be a fiók hozzáadásának utolsó lépését (HTTP 406).';
+      'A DucksConnect nem fejezte be a fiók hozzáadásának utolsó lépését (HTTP 406).';
 
   @override
   String get browserSignInFallback => 'Bejelentkezés e-maillel és jelszóval';
@@ -1050,7 +1049,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get portRefusedNote =>
-      'A Mozilla proxyja nem csatlakozik ehhez a porthoz.';
+      'A DucksConnect proxyja nem csatlakozik ehhez a porthoz.';
 
   @override
   String get sectionAdvanced => 'Speciális';
@@ -1093,14 +1092,14 @@ class AppLocalizationsHu extends AppLocalizations {
   String get tlsFragmentOffHint => 'Normál TLS-kapcsolat';
 
   @override
-  String get sectionBypass => 'Ha a Mozilla le van tiltva';
+  String get sectionBypass => 'Ha a DucksConnect le van tiltva';
 
   @override
   String get sharedRelay => 'Megosztott átjátszó';
 
   @override
   String get sharedRelayHint =>
-      'Az alkalmazás megosztott átjátszóinak használata, ha a Mozilla blokkolja a régiót. Az engedélyezett saját átjátszó elsőbbséget élvez.';
+      'Az alkalmazás megosztott átjátszóinak használata, ha a DucksConnect blokkolja a régiót. Az engedélyezett saját átjátszó elsőbbséget élvez.';
 
   @override
   String get personalRelay => 'Saját átjátszó';
@@ -1113,7 +1112,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get apiRelayHint =>
-      'Saját Cloudflare Worker, vagy relay.php a saját tárhelyén.\nCsak akkor használatos, ha a Mozilla közvetlenül nem válaszol: a bejelentkezés, a fiókok és a szerverlista megy rajta keresztül, a VPN-forgalom nem.';
+      'Saját Cloudflare Worker, vagy relay.php a saját tárhelyén.\nCsak akkor használatos, ha a DucksConnect közvetlenül nem válaszol: a bejelentkezés, a fiókok és a szerverlista megy rajta keresztül, a VPN-forgalom nem.';
 
   @override
   String get upstreamProxy => 'Felsőbb szintű proxy';
@@ -1453,7 +1452,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get failUnreachable =>
-      'Nem sikerült elérni a Mozilla szervereit. Próbáljon másik internetkapcsolatot.';
+      'Nem sikerült elérni a DucksConnect szervereit. Próbáljon másik internetkapcsolatot.';
 
   @override
   String get failUpstreamProxy =>
@@ -1465,7 +1464,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get failRefused =>
-      'A Mozilla szervere elutasította a kapcsolatot. Próbálja újra néhány perc múlva.';
+      'A DucksConnect szervere elutasította a kapcsolatot. Próbálja újra néhány perc múlva.';
 
   @override
   String get failLocationRefused =>
@@ -1489,15 +1488,15 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get failNotEntitled =>
-      'A Mozilla nem engedi, hogy ez a fiók használja a VPN-t. Adjon hozzá egy másik fiókot.';
+      'A DucksConnect nem engedi, hogy ez a fiók használja a VPN-t. Adjon hozzá egy másik fiókot.';
 
   @override
   String get failRegion =>
-      'A Mozilla nem nyújtja szolgáltatását az Ön országában.';
+      'A DucksConnect nem nyújtja szolgáltatását az Ön országában.';
 
   @override
   String get failServer =>
-      'A Mozilla szolgáltatásában átmeneti hiba van. Az alkalmazás magától újrapróbálja.';
+      'A DucksConnect szolgáltatásában átmeneti hiba van. Az alkalmazás magától újrapróbálja.';
 
   @override
   String get failNoAccount =>
@@ -1930,7 +1929,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get relayTestHint =>
-      'Csak az átjátszót ellenőrzi. Nem küld Mozilla-kérést vagy fiókadatokat.';
+      'Csak az átjátszót ellenőrzi. Nem küld DucksConnect-kérést vagy fiókadatokat.';
 
   @override
   String get relayTestPassed => 'Az átjátszó kész';
@@ -1999,7 +1998,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get warpOnlyWarn =>
-      'A Mozilla nem lesz használatban, és minden kapcsolat WARP-on át megy. Biztos?';
+      'A DucksConnect nem lesz használatban, és minden kapcsolat WARP-on át megy. Biztos?';
 
   @override
   String get warpOnlyConfirm => 'Bekapcsolás';
@@ -2055,7 +2054,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get warpServicesHint =>
-      'Amit itt kiválaszt vagy hozzáad, az a Mozilla helyett a WARP-on megy. Ha a WARP nem kapcsolódik, a Mozillán megy.';
+      'Amit itt kiválaszt vagy hozzáad, az a DucksConnect helyett a WARP-on megy. Ha a WARP nem kapcsolódik, a Mozillán megy.';
 
   @override
   String get serviceTelegram => 'Telegram';
@@ -2076,7 +2075,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get warpRulesHint => 'Domainek vagy IP-k, soronként egy';
 
   @override
-  String get warpOtherPorts => 'Portok, amelyeket a Mozilla nem támogat';
+  String get warpOtherPorts => 'Portok, amelyeket a DucksConnect nem támogat';
 
   @override
   String get warpOtherPortsHint =>
@@ -2117,7 +2116,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get warpModeOnlyHint =>
-      'A Mozilla kimarad, és minden WARP-on át megy.';
+      'A DucksConnect kimarad, és minden WARP-on át megy.';
 
   @override
   String get warpModeOff => 'Ki';

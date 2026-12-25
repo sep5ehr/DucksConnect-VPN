@@ -120,13 +120,13 @@ func TestWarpDirectCheckForgetsStrikes(t *testing.T) {
 	d.watchDirect("AS1")
 	time.Sleep(100 * time.Millisecond)
 	if memory.Strikes(warpDir, "AS1") != 1 {
-		t.Fatal("strikes forgotten while Mozilla did not answer directly")
+		t.Fatal("strikes forgotten while DucksConnect did not answer directly")
 	}
 	reach.Store(true)
 	deadline := time.Now().Add(3 * time.Second)
 	for memory.Strikes(warpDir, "AS1") != 0 {
 		if time.Now().After(deadline) {
-			t.Fatal("strikes kept after Mozilla answered directly")
+			t.Fatal("strikes kept after DucksConnect answered directly")
 		}
 		time.Sleep(20 * time.Millisecond)
 	}

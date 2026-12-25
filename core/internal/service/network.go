@@ -122,9 +122,9 @@ func configureAPIRelay(n config.Network) error {
 	}
 	switch {
 	case viaWarp:
-		logx.Info("connections to Mozilla and the control plane go through WARP socks=%s", proxyAddress)
+		logx.Info("connections to DucksConnect and the control plane go through WARP socks=%s", proxyAddress)
 	case proxyAddress != "":
-		logx.Info("connections to Mozilla and the control plane go through the upstream proxy=%s kind=%s", proxyAddress, proxyKind)
+		logx.Info("connections to DucksConnect and the control plane go through the upstream proxy=%s kind=%s", proxyAddress, proxyKind)
 	}
 	raw := strings.TrimSpace(n.APIRelayInUse())
 	if raw != "" {
@@ -292,7 +292,7 @@ func (t *relayFallback) relayFirst() bool {
 	defer t.mu.Unlock()
 	if network != t.network || time.Now().After(t.relayUntil) {
 		if !t.relayUntil.IsZero() {
-			logx.Info("control plane: trying Mozilla directly again")
+			logx.Info("control plane: trying DucksConnect directly again")
 		}
 		t.relayUntil = time.Time{}
 		return false
@@ -305,7 +305,7 @@ func (t *relayFallback) useRelay(why string) {
 	t.mu.Lock()
 	defer t.mu.Unlock()
 	if t.relayUntil.IsZero() {
-		logx.Warn("control plane: Mozilla not reached directly, through relay=%s for %s err=%s", t.relay.relay.Host, relayFirstFor, why)
+		logx.Warn("control plane: DucksConnect not reached directly, through relay=%s for %s err=%s", t.relay.relay.Host, relayFirstFor, why)
 	}
 	t.relayUntil, t.network = time.Now().Add(relayFirstFor), network
 }

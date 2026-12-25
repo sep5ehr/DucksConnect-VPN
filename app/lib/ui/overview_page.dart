@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
+import '../app_info.dart';
 import '../app_settings.dart';
 import '../core/android_core.dart';
 import '../core/core_controller.dart';
@@ -262,6 +263,7 @@ void _openAccounts(
   AppSettings settings,
   VoidCallback? onOpenAccounts,
 ) {
+  if (managedApp) return;
   if (onOpenAccounts != null) {
     onOpenAccounts();
   } else {

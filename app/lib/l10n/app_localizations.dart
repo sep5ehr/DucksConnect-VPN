@@ -165,7 +165,7 @@ abstract class AppLocalizations {
   /// No description provided for @waitingForAccount.
   ///
   /// In en, this message translates to:
-  /// **'Add a Firefox Account on the Accounts page to connect.'**
+  /// **'Add a DucksConnect account on the Accounts page to connect.'**
   String get waitingForAccount;
 
   /// Home hint while the proxy waits: accounts exist, but every one is turned off.
@@ -327,13 +327,13 @@ abstract class AppLocalizations {
   /// No description provided for @accountsGuide.
   ///
   /// In en, this message translates to:
-  /// **'Each Firefox Account has {size} of data a month. You can add several: when one runs out, the app moves to the next one by itself.'**
+  /// **'Each DucksConnect account has {size} of data a month. You can add several: when one runs out, the app moves to the next one by itself.'**
   String accountsGuide(String size);
 
   /// No description provided for @accountsGuideUnlimited.
   ///
   /// In en, this message translates to:
-  /// **'Firefox Accounts have unlimited data at the moment.'**
+  /// **'DucksConnect accounts have unlimited data at the moment.'**
   String get accountsGuideUnlimited;
 
   /// No description provided for @accountsOrderNote.
@@ -363,7 +363,7 @@ abstract class AppLocalizations {
   /// No description provided for @noAccountsHint.
   ///
   /// In en, this message translates to:
-  /// **'Add a Firefox Account to connect.'**
+  /// **'Add a DucksConnect account to connect.'**
   String get noAccountsHint;
 
   /// No description provided for @delayTestFailed.
@@ -381,13 +381,13 @@ abstract class AppLocalizations {
   /// No description provided for @createAccountTitle.
   ///
   /// In en, this message translates to:
-  /// **'Don\'t have a Firefox Account?'**
+  /// **'Don\'t have a DucksConnect account?'**
   String get createAccountTitle;
 
   /// No description provided for @createAccountHint.
   ///
   /// In en, this message translates to:
-  /// **'Create one for free at accounts.firefox.com, then come back and press Add account.'**
+  /// **'Create one for free at ducks.gt.tc, then come back and press Add account.'**
   String get createAccountHint;
 
   /// No description provided for @moveUp.
@@ -489,7 +489,7 @@ abstract class AppLocalizations {
   /// No description provided for @reasonSignInConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Mozilla asks to confirm the sign-in: press Sign in again (only the code is needed).'**
+  /// **'DucksConnect asks to confirm the sign-in: press Sign in again (only the code is needed).'**
   String get reasonSignInConfirm;
 
   /// No description provided for @reasonSignInFailed.
@@ -513,7 +513,7 @@ abstract class AppLocalizations {
   /// No description provided for @reasonNotEntitled.
   ///
   /// In en, this message translates to:
-  /// **'Mozilla refused this account. Sign in to it again; if it is refused again, Mozilla does not give this account the VPN (often one with a temporary email), so add another account.'**
+  /// **'DucksConnect refused this account. Sign in to it again; if it is refused again, DucksConnect does not give this account the VPN (often one with a temporary email), so add another account.'**
   String get reasonNotEntitled;
 
   /// No description provided for @more.
@@ -561,7 +561,7 @@ abstract class AppLocalizations {
   /// No description provided for @signInIntro.
   ///
   /// In en, this message translates to:
-  /// **'Sign in with a Firefox Account.'**
+  /// **'Sign in with a DucksConnect account.'**
   String get signInIntro;
 
   /// No description provided for @email.
@@ -687,7 +687,7 @@ abstract class AppLocalizations {
   /// No description provided for @stepEmailCode.
   ///
   /// In en, this message translates to:
-  /// **'Mozilla emailed a code to {email}. Enter it here.'**
+  /// **'DucksConnect emailed a code to {email}. Enter it here.'**
   String stepEmailCode(String email);
 
   /// No description provided for @stepTotp.
@@ -699,7 +699,7 @@ abstract class AppLocalizations {
   /// No description provided for @stepUnblockCode.
   ///
   /// In en, this message translates to:
-  /// **'Mozilla finds this sign-in unusual and emailed an unblock code to {email}. Enter it here.'**
+  /// **'DucksConnect finds this sign-in unusual and emailed an unblock code to {email}. Enter it here.'**
   String stepUnblockCode(String email);
 
   /// No description provided for @stepCaptcha.
@@ -711,7 +711,7 @@ abstract class AppLocalizations {
   /// No description provided for @stepEmailLink.
   ///
   /// In en, this message translates to:
-  /// **'Open the confirmation link Mozilla emailed to {email}. This continues by itself.'**
+  /// **'Open the confirmation link DucksConnect emailed to {email}. This continues by itself.'**
   String stepEmailLink(String email);
 
   /// No description provided for @signInFailed.
@@ -729,19 +729,19 @@ abstract class AppLocalizations {
   /// No description provided for @signInNoAccount.
   ///
   /// In en, this message translates to:
-  /// **'No Firefox Account exists for this email.'**
+  /// **'No DucksConnect account exists for this email.'**
   String get signInNoAccount;
 
   /// No description provided for @signInNoAccountHint.
   ///
   /// In en, this message translates to:
-  /// **'Check the email, or create a free Firefox Account with it on Mozilla\'s site, confirm it from your inbox, then add it here.'**
+  /// **'Check the email, or create a free DucksConnect account with it on DucksConnect\'s site, confirm it from your inbox, then add it here.'**
   String get signInNoAccountHint;
 
   /// No description provided for @createAccountButton.
   ///
   /// In en, this message translates to:
-  /// **'Create a Firefox Account'**
+  /// **'Create a DucksConnect account'**
   String get createAccountButton;
 
   /// No description provided for @signInWrongPassword.
@@ -750,13 +750,13 @@ abstract class AppLocalizations {
   /// **'Incorrect password.'**
   String get signInWrongPassword;
 
-  /// Sign-in failed: the Firefox Account was made with Google or Apple sign-in and has no password (FxA errno 210).
+  /// Sign-in failed: the DucksConnect account was made with Google or Apple sign-in and has no password (FxA errno 210).
   ///
   /// In en, this message translates to:
   /// **'This account has no password: it was made with Google or Apple sign-in. Set a password, then sign in here with it.'**
   String get signInNoPassword;
 
-  /// Button in place of Try again after signInNoPassword; opens Mozilla's page to set a password.
+  /// Button in place of Try again after signInNoPassword; opens DucksConnect's page to set a password.
   ///
   /// In en, this message translates to:
   /// **'Set a password'**
@@ -771,13 +771,13 @@ abstract class AppLocalizations {
   /// No description provided for @signInUnblockRejected.
   ///
   /// In en, this message translates to:
-  /// **'The unblock code was not accepted. Use the code from the latest email from Mozilla.'**
+  /// **'The unblock code was not accepted. Use the code from the latest email from DucksConnect.'**
   String get signInUnblockRejected;
 
   /// No description provided for @signInWrongCode.
   ///
   /// In en, this message translates to:
-  /// **'Wrong or expired code. Use the code from the latest email from Mozilla; an older code stops working when a new one is sent.'**
+  /// **'Wrong or expired code. Use the code from the latest email from DucksConnect; an older code stops working when a new one is sent.'**
   String get signInWrongCode;
 
   /// No description provided for @signInWrongTotp.
@@ -801,7 +801,7 @@ abstract class AppLocalizations {
   /// No description provided for @signInNetwork.
   ///
   /// In en, this message translates to:
-  /// **'Mozilla could not be reached. Check your internet and try again.'**
+  /// **'DucksConnect could not be reached. Check your internet and try again.'**
   String get signInNetwork;
 
   /// No description provided for @signInDns.
@@ -1053,7 +1053,7 @@ abstract class AppLocalizations {
   /// No description provided for @unofficialNote.
   ///
   /// In en, this message translates to:
-  /// **'Unofficial client. Not affiliated with Mozilla.'**
+  /// **'Unofficial client. Not affiliated with DucksConnect.'**
   String get unofficialNote;
 
   /// No description provided for @closeTitle.
@@ -1251,7 +1251,7 @@ abstract class AppLocalizations {
   /// No description provided for @noticePort.
   ///
   /// In en, this message translates to:
-  /// **'Mozilla\'s proxy does not connect to port {port}. Only ports 80, 443, 8080 and 8443 go through the VPN.'**
+  /// **'DucksConnect\'s proxy does not connect to port {port}. Only ports 80, 443, 8080 and 8443 go through the VPN.'**
   String noticePort(String port);
 
   /// No description provided for @noticeCommand.
@@ -1287,7 +1287,7 @@ abstract class AppLocalizations {
   /// No description provided for @modeRecommendedHint.
   ///
   /// In en, this message translates to:
-  /// **'Mozilla picks the location for you.'**
+  /// **'DucksConnect picks the location for you.'**
   String get modeRecommendedHint;
 
   /// No description provided for @modeFastestHint.
@@ -1485,7 +1485,7 @@ abstract class AppLocalizations {
   /// No description provided for @noServers.
   ///
   /// In en, this message translates to:
-  /// **'No servers yet. They appear once the core reaches Mozilla.'**
+  /// **'No servers yet. They appear once the core reaches DucksConnect.'**
   String get noServers;
 
   /// No description provided for @levelAll.
@@ -1575,7 +1575,7 @@ abstract class AppLocalizations {
   /// No description provided for @browserSignInBlocked.
   ///
   /// In en, this message translates to:
-  /// **'Mozilla did not complete the final step of adding the account (HTTP 406).'**
+  /// **'DucksConnect did not complete the final step of adding the account (HTTP 406).'**
   String get browserSignInBlocked;
 
   /// No description provided for @browserSignInFallback.
@@ -1917,7 +1917,7 @@ abstract class AppLocalizations {
   /// No description provided for @portRefusedNote.
   ///
   /// In en, this message translates to:
-  /// **'Mozilla\'s proxy does not connect to this port.'**
+  /// **'DucksConnect\'s proxy does not connect to this port.'**
   String get portRefusedNote;
 
   /// No description provided for @sectionAdvanced.
@@ -1995,7 +1995,7 @@ abstract class AppLocalizations {
   /// No description provided for @sectionBypass.
   ///
   /// In en, this message translates to:
-  /// **'If Mozilla is blocked'**
+  /// **'If DucksConnect is blocked'**
   String get sectionBypass;
 
   /// No description provided for @sharedRelay.
@@ -2007,7 +2007,7 @@ abstract class AppLocalizations {
   /// No description provided for @sharedRelayHint.
   ///
   /// In en, this message translates to:
-  /// **'Use the app\'s shared relays if Mozilla blocks your region. An enabled personal relay takes priority.'**
+  /// **'Use the app\'s shared relays if DucksConnect blocks your region. An enabled personal relay takes priority.'**
   String get sharedRelayHint;
 
   /// No description provided for @personalRelay.
@@ -2031,7 +2031,7 @@ abstract class AppLocalizations {
   /// No description provided for @apiRelayHint.
   ///
   /// In en, this message translates to:
-  /// **'Your own Cloudflare Worker, or relay.php on your own host.\nUsed only when Mozilla doesn\'t answer directly: the sign-in, accounts, and server list go through it, not the VPN traffic.'**
+  /// **'Your own Cloudflare Worker, or relay.php on your own host.\nUsed only when DucksConnect doesn\'t answer directly: the sign-in, accounts, and server list go through it, not the VPN traffic.'**
   String get apiRelayHint;
 
   /// No description provided for @upstreamProxy.
@@ -2061,7 +2061,7 @@ abstract class AppLocalizations {
   /// No description provided for @upstreamProxyHint.
   ///
   /// In en, this message translates to:
-  /// **'The connection to Mozilla goes through this proxy, for networks that block or slow Mozilla.\nIf the proxy runs on this device, leave it out of the VPN.'**
+  /// **'The connection to DucksConnect goes through this proxy, for networks that block or slow DucksConnect.\nIf the proxy runs on this device, leave it out of the VPN.'**
   String get upstreamProxyHint;
 
   /// No description provided for @upstreamProxyInvalid.
@@ -2577,13 +2577,13 @@ abstract class AppLocalizations {
   /// No description provided for @failUnreachable.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t reach Mozilla\'s servers. Try another internet connection.'**
+  /// **'Couldn\'t reach DucksConnect\'s servers. Try another internet connection.'**
   String get failUnreachable;
 
   /// No description provided for @failUpstreamProxy.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t reach Mozilla through your upstream proxy. Check that it\'s running.'**
+  /// **'Couldn\'t reach DucksConnect through your upstream proxy. Check that it\'s running.'**
   String get failUpstreamProxy;
 
   /// No description provided for @failInsideVpn.
@@ -2595,7 +2595,7 @@ abstract class AppLocalizations {
   /// No description provided for @failRefused.
   ///
   /// In en, this message translates to:
-  /// **'Mozilla\'s server refused the connection. Try again in a few minutes.'**
+  /// **'DucksConnect\'s server refused the connection. Try again in a few minutes.'**
   String get failRefused;
 
   /// No description provided for @failLocationRefused.
@@ -2631,19 +2631,19 @@ abstract class AppLocalizations {
   /// No description provided for @failNotEntitled.
   ///
   /// In en, this message translates to:
-  /// **'Mozilla doesn\'t let this account use the VPN. Add another account.'**
+  /// **'DucksConnect doesn\'t let this account use the VPN. Add another account.'**
   String get failNotEntitled;
 
   /// No description provided for @failRegion.
   ///
   /// In en, this message translates to:
-  /// **'Mozilla doesn\'t offer its service in your country.'**
+  /// **'DucksConnect doesn\'t offer its service in your country.'**
   String get failRegion;
 
   /// No description provided for @failServer.
   ///
   /// In en, this message translates to:
-  /// **'Mozilla\'s service has a temporary problem. The app tries again by itself.'**
+  /// **'DucksConnect\'s service has a temporary problem. The app tries again by itself.'**
   String get failServer;
 
   /// No description provided for @failNoAccount.
@@ -3117,7 +3117,7 @@ abstract class AppLocalizations {
   /// No description provided for @tunProgramsHint.
   ///
   /// In en, this message translates to:
-  /// **'They connect directly, not through Mozilla. Only for programs that work without a VPN.'**
+  /// **'They connect directly, not through DucksConnect. Only for programs that work without a VPN.'**
   String get tunProgramsHint;
 
   /// No description provided for @tunProgramsEmpty.
@@ -3312,7 +3312,7 @@ abstract class AppLocalizations {
   /// **'Blocked'**
   String get connRouteBlocked;
 
-  /// Mozilla's proxy connects to ports 80, 443, 8080, and 8443 only.
+  /// DucksConnect's proxy connects to ports 80, 443, 8080, and 8443 only.
   ///
   /// In en, this message translates to:
   /// **'Port refused'**
@@ -3339,7 +3339,7 @@ abstract class AppLocalizations {
   /// No description provided for @relayTestHint.
   ///
   /// In en, this message translates to:
-  /// **'Checks only the relay. No Mozilla request or account information is sent.'**
+  /// **'Checks only the relay. No DucksConnect request or account information is sent.'**
   String get relayTestHint;
 
   /// No description provided for @relayTestPassed.
@@ -3366,7 +3366,7 @@ abstract class AppLocalizations {
   /// **'The test ended before a complete result was received.'**
   String get relayTestInterrupted;
 
-  /// Settings section: Cloudflare's WARP as the way to Mozilla.
+  /// Settings section: Cloudflare's WARP as the way to DucksConnect.
   ///
   /// In en, this message translates to:
   /// **'WARP'**
@@ -3375,7 +3375,7 @@ abstract class AppLocalizations {
   /// What WARP does, under the switch.
   ///
   /// In en, this message translates to:
-  /// **'When your network blocks Mozilla, the connection goes through Cloudflare\'s WARP.'**
+  /// **'When your network blocks DucksConnect, the connection goes through Cloudflare\'s WARP.'**
   String get warpHint;
 
   /// This build has no WARP engine.
@@ -3471,7 +3471,7 @@ abstract class AppLocalizations {
   /// Warning dialog text before turning WARP-only on.
   ///
   /// In en, this message translates to:
-  /// **'Mozilla won\'t be used, and all connections will go through WARP. Are you sure?'**
+  /// **'DucksConnect won\'t be used, and all connections will go through WARP. Are you sure?'**
   String get warpOnlyWarn;
 
   /// Warning dialog button that turns WARP-only on.
@@ -3579,7 +3579,7 @@ abstract class AppLocalizations {
   /// No description provided for @warpServicesHint.
   ///
   /// In en, this message translates to:
-  /// **'Whatever you choose or add here goes through WARP instead of Mozilla. When WARP is not connected, it goes through Mozilla.'**
+  /// **'Whatever you choose or add here goes through WARP instead of DucksConnect. When WARP is not connected, it goes through DucksConnect.'**
   String get warpServicesHint;
 
   /// No description provided for @serviceTelegram.
@@ -3621,7 +3621,7 @@ abstract class AppLocalizations {
   /// No description provided for @warpOtherPorts.
   ///
   /// In en, this message translates to:
-  /// **'Ports Mozilla does not support'**
+  /// **'Ports DucksConnect does not support'**
   String get warpOtherPorts;
 
   /// No description provided for @warpOtherPortsHint.
@@ -3669,7 +3669,7 @@ abstract class AppLocalizations {
   /// No description provided for @warpModeAutoHint.
   ///
   /// In en, this message translates to:
-  /// **'Connects to Mozilla directly first, and through WARP if that fails.'**
+  /// **'Connects to DucksConnect directly first, and through WARP if that fails.'**
   String get warpModeAutoHint;
 
   /// No description provided for @warpModeAlways.
@@ -3681,7 +3681,7 @@ abstract class AppLocalizations {
   /// No description provided for @warpModeAlwaysHint.
   ///
   /// In en, this message translates to:
-  /// **'The connection to Mozilla always goes through WARP.'**
+  /// **'The connection to DucksConnect always goes through WARP.'**
   String get warpModeAlwaysHint;
 
   /// No description provided for @warpModeOnly.
@@ -3693,7 +3693,7 @@ abstract class AppLocalizations {
   /// No description provided for @warpModeOnlyHint.
   ///
   /// In en, this message translates to:
-  /// **'Mozilla is skipped and everything goes through WARP.'**
+  /// **'DucksConnect is skipped and everything goes through WARP.'**
   String get warpModeOnlyHint;
 
   /// No description provided for @warpModeOff.

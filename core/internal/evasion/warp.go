@@ -591,7 +591,7 @@ func (builtin) Prepare(ctx context.Context, register func(ctx context.Context, u
 	if err2 := register(ctx, upstream); err2 != nil {
 		return "", errors.Join(err, err2)
 	}
-	return "through Mozilla", nil
+	return "through DucksConnect", nil
 }
 
 // writePrivate writes data to path for this user alone, through a file

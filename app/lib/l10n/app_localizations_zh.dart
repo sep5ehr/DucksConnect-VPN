@@ -31,7 +31,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get stateWaiting => '等待中';
 
   @override
-  String get waitingForAccount => '在“账户”页添加 Firefox 账户后即可连接。';
+  String get waitingForAccount => '在“账户”页添加 DucksConnect 账户后即可连接。';
 
   @override
   String get waitingForEnabledAccount => '所有账户都已关闭。请在“账户”页启用一个。';
@@ -144,11 +144,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String accountsGuide(String size) {
-    return '每个 Firefox 账户每月有 $size 流量。你可以添加多个账户：一个用完后，应用会自动切换到下一个。';
+    return '每个 DucksConnect 账户每月有 $size 流量。你可以添加多个账户：一个用完后，应用会自动切换到下一个。';
   }
 
   @override
-  String get accountsGuideUnlimited => 'Firefox 账户目前流量不限量。';
+  String get accountsGuideUnlimited => 'DucksConnect 账户目前流量不限量。';
 
   @override
   String accountsOrderNote(int percent) {
@@ -167,7 +167,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get noAccounts => '还没有账户';
 
   @override
-  String get noAccountsHint => '添加 Firefox 账户即可连接。';
+  String get noAccountsHint => '添加 DucksConnect 账户即可连接。';
 
   @override
   String get delayTestFailed => '无法测量服务器延迟。请检查网络。';
@@ -176,11 +176,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get delayFromLastTest => '来自上次测试';
 
   @override
-  String get createAccountTitle => '还没有 Firefox 账户？';
+  String get createAccountTitle => '还没有 DucksConnect 账户？';
 
   @override
   String get createAccountHint =>
-      '可在 accounts.firefox.com 免费注册，然后回到这里点击“添加账户”。';
+      '可在 ducks.gt.tc 免费注册，然后回到这里点击“添加账户”。';
 
   @override
   String get moveUp => '上移';
@@ -235,7 +235,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get reasonSignInRequired => '请重新登录以使用此账户。';
 
   @override
-  String get reasonSignInConfirm => 'Mozilla 要求确认登录：请点“重新登录”（只需验证码）。';
+  String get reasonSignInConfirm => 'DucksConnect 要求确认登录：请点“重新登录”（只需验证码）。';
 
   @override
   String reasonSignInFailed(String detail) {
@@ -254,7 +254,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get reasonNotEntitled =>
-      'Mozilla 拒绝了此账户。请重新登录该账户；如果仍被拒绝，说明 Mozilla 不为此账户提供 VPN（通常是临时邮箱注册的账户），请添加其他账户。';
+      'DucksConnect 拒绝了此账户。请重新登录该账户；如果仍被拒绝，说明 DucksConnect 不为此账户提供 VPN（通常是临时邮箱注册的账户），请添加其他账户。';
 
   @override
   String get more => '更多';
@@ -280,7 +280,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get signInTitle => '登录';
 
   @override
-  String get signInIntro => '使用 Firefox 账户登录。';
+  String get signInIntro => '使用 DucksConnect 账户登录。';
 
   @override
   String get email => '邮箱';
@@ -344,7 +344,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String stepEmailCode(String email) {
-    return 'Mozilla 已向 $email 发送验证码，请在此输入。';
+    return 'DucksConnect 已向 $email 发送验证码，请在此输入。';
   }
 
   @override
@@ -352,7 +352,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String stepUnblockCode(String email) {
-    return 'Mozilla 检测到此次登录异常，已向 $email 发送解锁码，请在此输入。';
+    return 'DucksConnect 检测到此次登录异常，已向 $email 发送解锁码，请在此输入。';
   }
 
   @override
@@ -360,7 +360,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String stepEmailLink(String email) {
-    return '请打开 Mozilla 发送到 $email 的确认链接，确认后将自动继续。';
+    return '请打开 DucksConnect 发送到 $email 的确认链接，确认后将自动继续。';
   }
 
   @override
@@ -370,14 +370,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get signInCancelled => '登录已取消。';
 
   @override
-  String get signInNoAccount => '此邮箱没有 Firefox 账户。';
+  String get signInNoAccount => '此邮箱没有 DucksConnect 账户。';
 
   @override
   String get signInNoAccountHint =>
-      '请检查邮箱地址，或用它在 Mozilla 网站免费创建一个 Firefox 账户，在邮箱中确认后再在此添加。';
+      '请检查邮箱地址，或用它在 DucksConnect 网站免费创建一个 DucksConnect 账户，在邮箱中确认后再在此添加。';
 
   @override
-  String get createAccountButton => '创建 Firefox 账户';
+  String get createAccountButton => '创建 DucksConnect 账户';
 
   @override
   String get signInWrongPassword => '密码错误。';
@@ -393,11 +393,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get signInTooManyAttempts => '尝试次数过多。请稍候再试。';
 
   @override
-  String get signInUnblockRejected => '解锁码未被接受。请使用 Mozilla 最新邮件中的验证码。';
+  String get signInUnblockRejected => '解锁码未被接受。请使用 DucksConnect 最新邮件中的验证码。';
 
   @override
   String get signInWrongCode =>
-      '验证码错误或已过期。请使用 Mozilla 最新邮件中的验证码；发送新验证码后，旧的即失效。';
+      '验证码错误或已过期。请使用 DucksConnect 最新邮件中的验证码；发送新验证码后，旧的即失效。';
 
   @override
   String get signInWrongTotp => '验证码错误。请输入身份验证器应用当前显示的验证码。';
@@ -409,7 +409,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get signInTimedOut => '登录耗时过长。请重新开始。';
 
   @override
-  String get signInNetwork => '无法连接 Mozilla。请检查网络后重试。';
+  String get signInNetwork => '无法连接 DucksConnect。请检查网络后重试。';
 
   @override
   String get signInDns => 'DNS 没有响应。请在设置中打开系统 DNS，或重置设置。';
@@ -539,7 +539,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get openFolder => '打开文件夹';
 
   @override
-  String get unofficialNote => '非官方客户端，与 Mozilla 无关。';
+  String get unofficialNote => 'DucksConnect by DuckWorks';
 
   @override
   String get closeTitle => '关闭窗口？';
@@ -649,7 +649,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String noticePort(String port) {
-    return 'Mozilla 代理不支持端口 $port，只有 80、443、8080 和 8443 端口可以走 VPN。';
+    return 'DucksConnect 代理不支持端口 $port，只有 80、443、8080 和 8443 端口可以走 VPN。';
   }
 
   @override
@@ -670,7 +670,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get modeFastest => '最快';
 
   @override
-  String get modeRecommendedHint => '由 Mozilla 为你选择节点。';
+  String get modeRecommendedHint => '由 DucksConnect 为你选择节点。';
 
   @override
   String get modeFastestHint => '每次连接时自动选择延迟最低的节点。';
@@ -777,7 +777,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get noServers => '暂无服务器。核心连接到 Mozilla 后即会显示。';
+  String get noServers => '暂无服务器。核心连接到 DucksConnect 后即会显示。';
 
   @override
   String get levelAll => '全部';
@@ -822,7 +822,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get browserSignInBroken => '无法打开登录页面。';
 
   @override
-  String get browserSignInBlocked => 'Mozilla 未能完成添加账号的最后一步（HTTP 406）。';
+  String get browserSignInBlocked => 'DucksConnect 未能完成添加账号的最后一步（HTTP 406）。';
 
   @override
   String get browserSignInFallback => '使用邮箱和密码登录';
@@ -1010,7 +1010,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get portRefusedNote => 'Mozilla 代理不支持此端口。';
+  String get portRefusedNote => 'DucksConnect 代理不支持此端口。';
 
   @override
   String get sectionAdvanced => '高级';
@@ -1049,13 +1049,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tlsFragmentOffHint => '普通 TLS 连接';
 
   @override
-  String get sectionBypass => '如果 Mozilla 被封锁';
+  String get sectionBypass => '如果 DucksConnect 被封锁';
 
   @override
   String get sharedRelay => '共享中继';
 
   @override
-  String get sharedRelayHint => '如果 Mozilla 屏蔽了你所在的地区，则使用应用的共享中继。已启用的个人中继优先。';
+  String get sharedRelayHint => '如果 DucksConnect 屏蔽了你所在的地区，则使用应用的共享中继。已启用的个人中继优先。';
 
   @override
   String get personalRelay => '个人中继';
@@ -1068,7 +1068,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get apiRelayHint =>
-      '你自己的 Cloudflare Worker，或你自己主机上的 relay.php。\n仅在 Mozilla 无法直接应答时使用：登录、账户和服务器列表经过它，VPN 流量不经过。';
+      '你自己的 Cloudflare Worker，或你自己主机上的 relay.php。\n仅在 DucksConnect 无法直接应答时使用：登录、账户和服务器列表经过它，VPN 流量不经过。';
 
   @override
   String get upstreamProxy => '上游代理';
@@ -1084,7 +1084,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get upstreamProxyHint =>
-      '与 Mozilla 的连接通过此代理，适用于封锁或限速 Mozilla 的网络。\n如果代理运行在本设备上，请将其排除在 VPN 之外。';
+      '与 DucksConnect 的连接通过此代理，适用于封锁或限速 DucksConnect 的网络。\n如果代理运行在本设备上，请将其排除在 VPN 之外。';
 
   @override
   String get upstreamProxyInvalid => '请输入代理地址，例如 127.0.0.1。';
@@ -1395,16 +1395,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get connectRetrying => '无法连接。请检查网络。';
 
   @override
-  String get failUnreachable => '无法连接到 Mozilla 的服务器。请尝试其他网络。';
+  String get failUnreachable => '无法连接到 DucksConnect 的服务器。请尝试其他网络。';
 
   @override
-  String get failUpstreamProxy => '无法通过上游代理连接到 Mozilla。请检查代理是否正在运行。';
+  String get failUpstreamProxy => '无法通过上游代理连接到 DucksConnect。请检查代理是否正在运行。';
 
   @override
   String get failInsideVpn => '此网络已经通过 VPN。请将其关闭。';
 
   @override
-  String get failRefused => 'Mozilla 服务器拒绝了连接。请几分钟后再试。';
+  String get failRefused => 'DucksConnect 服务器拒绝了连接。请几分钟后再试。';
 
   @override
   String get failLocationRefused => '这个国家不对你的账户开放。请选择其他国家。';
@@ -1424,13 +1424,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get failQuota => '本月流量已用完。请添加另一个账户。';
 
   @override
-  String get failNotEntitled => 'Mozilla 不允许此账户使用 VPN。请添加另一个账户。';
+  String get failNotEntitled => 'DucksConnect 不允许此账户使用 VPN。请添加另一个账户。';
 
   @override
-  String get failRegion => 'Mozilla 不在你所在的国家提供服务。';
+  String get failRegion => 'DucksConnect 不在你所在的国家提供服务。';
 
   @override
-  String get failServer => 'Mozilla 服务暂时出现问题。应用会自动重试。';
+  String get failServer => 'DucksConnect 服务暂时出现问题。应用会自动重试。';
 
   @override
   String get failNoAccount => '没有可用的账户。请打开“账户”页。';
@@ -1717,7 +1717,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tunPrograms => '绕过 VPN 的程序';
 
   @override
-  String get tunProgramsHint => '它们直连，不经过 Mozilla。仅适用于不用 VPN 也能正常工作的程序。';
+  String get tunProgramsHint => '它们直连，不经过 DucksConnect。仅适用于不用 VPN 也能正常工作的程序。';
 
   @override
   String get tunProgramsEmpty => '还没有程序。';
@@ -1837,7 +1837,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get relayTestTitle => '中继状态测试';
 
   @override
-  String get relayTestHint => '仅检查中继，不向 Mozilla 发送请求或账户信息。';
+  String get relayTestHint => '仅检查中继，不向 DucksConnect 发送请求或账户信息。';
 
   @override
   String get relayTestPassed => '中继已就绪';
@@ -1855,7 +1855,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get warp => 'WARP';
 
   @override
-  String get warpHint => '当您的网络屏蔽 Mozilla 时，连接将经由 Cloudflare 的 WARP。';
+  String get warpHint => '当您的网络屏蔽 DucksConnect 时，连接将经由 Cloudflare 的 WARP。';
 
   @override
   String get warpUnavailable => '此版本不包含 WARP。';
@@ -1903,7 +1903,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get warpOnlyWarnTitle => '仅使用 WARP？';
 
   @override
-  String get warpOnlyWarn => '将不使用 Mozilla，所有连接都经过 WARP。确定吗？';
+  String get warpOnlyWarn => '将不使用 DucksConnect，所有连接都经过 WARP。确定吗？';
 
   @override
   String get warpOnlyConfirm => '开启';
@@ -1958,7 +1958,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get warpServicesHint =>
-      '你在这里选择或添加的一切都经 WARP 而不是 Mozilla。WARP 未连接时，经 Mozilla。';
+      '你在这里选择或添加的一切都经 WARP 而不是 DucksConnect。WARP 未连接时，经 DucksConnect。';
 
   @override
   String get serviceTelegram => 'Telegram';
@@ -1979,7 +1979,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get warpRulesHint => '域名或 IP，每行一个';
 
   @override
-  String get warpOtherPorts => 'Mozilla 不支持的端口';
+  String get warpOtherPorts => 'DucksConnect 不支持的端口';
 
   @override
   String get warpOtherPortsHint => '这些端口上的 TCP 和 UDP 流量经 WARP。';
@@ -2003,19 +2003,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get warpModeAuto => '自动';
 
   @override
-  String get warpModeAutoHint => '先直接连接 Mozilla，不行再通过 WARP。';
+  String get warpModeAutoHint => '先直接连接 DucksConnect，不行再通过 WARP。';
 
   @override
   String get warpModeAlways => '始终通过 WARP';
 
   @override
-  String get warpModeAlwaysHint => '与 Mozilla 的连接始终经过 WARP。';
+  String get warpModeAlwaysHint => '与 DucksConnect 的连接始终经过 WARP。';
 
   @override
   String get warpModeOnly => '仅 WARP';
 
   @override
-  String get warpModeOnlyHint => '跳过 Mozilla，所有流量都经过 WARP。';
+  String get warpModeOnlyHint => '跳过 DucksConnect，所有流量都经过 WARP。';
 
   @override
   String get warpModeOff => '关闭';
@@ -2065,7 +2065,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get stateWaiting => '等待中';
 
   @override
-  String get waitingForAccount => '請在「帳號」頁面新增 Firefox Account 以連線。';
+  String get waitingForAccount => '請在「帳號」頁面新增 DucksConnect account 以連線。';
 
   @override
   String get waitingForEnabledAccount => '所有帳號都已關閉。請在「帳號」頁面啟用一個。';
@@ -2178,11 +2178,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String accountsGuide(String size) {
-    return '每個 Firefox 帳號每月有 $size 流量。你可以新增多個帳號：一個用完後，應用程式會自動切換到下一個。';
+    return '每個 DucksConnect 帳號每月有 $size 流量。你可以新增多個帳號：一個用完後，應用程式會自動切換到下一個。';
   }
 
   @override
-  String get accountsGuideUnlimited => 'Firefox 帳號目前流量不限量。';
+  String get accountsGuideUnlimited => 'DucksConnect 帳號目前流量不限量。';
 
   @override
   String accountsOrderNote(int percent) {
@@ -2201,7 +2201,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get noAccounts => '尚無帳號';
 
   @override
-  String get noAccountsHint => '新增一個 Firefox Account 以連線。';
+  String get noAccountsHint => '新增一個 DucksConnect account 以連線。';
 
   @override
   String get delayTestFailed => '無法測量伺服器延遲。請檢查網路。';
@@ -2210,10 +2210,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get delayFromLastTest => '來自上次測試';
 
   @override
-  String get createAccountTitle => '還沒有 Firefox Account？';
+  String get createAccountTitle => '還沒有 DucksConnect account？';
 
   @override
-  String get createAccountHint => '可在 accounts.firefox.com 免費註冊，再回來點選「新增帳號」。';
+  String get createAccountHint => '可在 ducks.gt.tc 免費註冊，再回來點選「新增帳號」。';
 
   @override
   String get moveUp => '上移';
@@ -2268,7 +2268,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get reasonSignInRequired => '請重新登入以使用此帳號。';
 
   @override
-  String get reasonSignInConfirm => 'Mozilla 要求確認登入：請按「重新登入」（只需驗證碼）。';
+  String get reasonSignInConfirm => 'DucksConnect 要求確認登入：請按「重新登入」（只需驗證碼）。';
 
   @override
   String reasonSignInFailed(String detail) {
@@ -2287,7 +2287,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get reasonNotEntitled =>
-      'Mozilla 拒絕了此帳戶。請重新登入該帳戶；如果仍被拒絕，表示 Mozilla 不為此帳戶提供 VPN（通常是臨時信箱註冊的帳戶），請新增其他帳戶。';
+      'DucksConnect 拒絕了此帳戶。請重新登入該帳戶；如果仍被拒絕，表示 DucksConnect 不為此帳戶提供 VPN（通常是臨時信箱註冊的帳戶），請新增其他帳戶。';
 
   @override
   String get more => '更多';
@@ -2313,7 +2313,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get signInTitle => '登入';
 
   @override
-  String get signInIntro => '使用 Firefox Account 登入。';
+  String get signInIntro => '使用 DucksConnect account 登入。';
 
   @override
   String get email => '電子郵件';
@@ -2377,7 +2377,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String stepEmailCode(String email) {
-    return 'Mozilla 已將驗證碼寄到 $email，請在此輸入。';
+    return 'DucksConnect 已將驗證碼寄到 $email，請在此輸入。';
   }
 
   @override
@@ -2385,7 +2385,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String stepUnblockCode(String email) {
-    return 'Mozilla 認為這次登入異常，已將解除封鎖碼寄到 $email，請在此輸入。';
+    return 'DucksConnect 認為這次登入異常，已將解除封鎖碼寄到 $email，請在此輸入。';
   }
 
   @override
@@ -2393,7 +2393,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String stepEmailLink(String email) {
-    return '請開啟 Mozilla 寄到 $email 的確認連結，之後會自動繼續。';
+    return '請開啟 DucksConnect 寄到 $email 的確認連結，之後會自動繼續。';
   }
 
   @override
@@ -2403,14 +2403,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get signInCancelled => '已取消登入。';
 
   @override
-  String get signInNoAccount => '此電子郵件沒有 Firefox Account。';
+  String get signInNoAccount => '此電子郵件沒有 DucksConnect account。';
 
   @override
   String get signInNoAccountHint =>
-      '請檢查電子郵件地址，或用它在 Mozilla 網站免費建立 Firefox Account，從信箱確認後再在此新增。';
+      '請檢查電子郵件地址，或用它在 DucksConnect 網站免費建立 DucksConnect account，從信箱確認後再在此新增。';
 
   @override
-  String get createAccountButton => '建立 Firefox Account';
+  String get createAccountButton => '建立 DucksConnect account';
 
   @override
   String get signInWrongPassword => '密碼錯誤。';
@@ -2426,11 +2426,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get signInTooManyAttempts => '嘗試次數過多。請稍候再試。';
 
   @override
-  String get signInUnblockRejected => '解除封鎖碼未被接受。請使用 Mozilla 最新郵件中的代碼。';
+  String get signInUnblockRejected => '解除封鎖碼未被接受。請使用 DucksConnect 最新郵件中的代碼。';
 
   @override
   String get signInWrongCode =>
-      '驗證碼錯誤或已過期。請使用 Mozilla 最新郵件中的驗證碼；寄出新驗證碼後，舊的即失效。';
+      '驗證碼錯誤或已過期。請使用 DucksConnect 最新郵件中的驗證碼；寄出新驗證碼後，舊的即失效。';
 
   @override
   String get signInWrongTotp => '驗證碼錯誤。請輸入驗證器應用程式目前顯示的驗證碼。';
@@ -2442,7 +2442,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get signInTimedOut => '登入耗時過長。請重新開始。';
 
   @override
-  String get signInNetwork => '無法連線到 Mozilla。請檢查網路後再試。';
+  String get signInNetwork => '無法連線到 DucksConnect。請檢查網路後再試。';
 
   @override
   String get signInDns => 'DNS 沒有回應。請在設定中開啟系統 DNS，或重設設定。';
@@ -2572,7 +2572,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get openFolder => '開啟資料夾';
 
   @override
-  String get unofficialNote => '非官方用戶端，與 Mozilla 無關。';
+  String get unofficialNote => 'DucksConnect by DuckWorks';
 
   @override
   String get closeTitle => '要關閉視窗嗎？';
@@ -2682,7 +2682,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String noticePort(String port) {
-    return 'Mozilla 的代理不會連線到連接埠 $port。只有 80、443、8080 和 8443 連接埠會經過 VPN。';
+    return 'DucksConnect 的代理不會連線到連接埠 $port。只有 80、443、8080 和 8443 連接埠會經過 VPN。';
   }
 
   @override
@@ -2703,7 +2703,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get modeFastest => '最快';
 
   @override
-  String get modeRecommendedHint => '由 Mozilla 為您選擇位置。';
+  String get modeRecommendedHint => '由 DucksConnect 為您選擇位置。';
 
   @override
   String get modeFastestHint => '每次連線時自動選擇延遲最低的位置。';
@@ -2810,7 +2810,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get noServers => '尚無伺服器。核心連上 Mozilla 後就會顯示。';
+  String get noServers => '尚無伺服器。核心連上 DucksConnect 後就會顯示。';
 
   @override
   String get levelAll => '全部';
@@ -2855,7 +2855,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get browserSignInBroken => '無法開啟登入頁面。';
 
   @override
-  String get browserSignInBlocked => 'Mozilla 未能完成新增帳號的最後一步（HTTP 406）。';
+  String get browserSignInBlocked => 'DucksConnect 未能完成新增帳號的最後一步（HTTP 406）。';
 
   @override
   String get browserSignInFallback => '使用電子郵件和密碼登入';
@@ -3043,7 +3043,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get portRefusedNote => 'Mozilla 的代理不會連線到此連接埠。';
+  String get portRefusedNote => 'DucksConnect 的代理不會連線到此連接埠。';
 
   @override
   String get sectionAdvanced => '進階';
@@ -3082,13 +3082,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get tlsFragmentOffHint => '一般 TLS 連線';
 
   @override
-  String get sectionBypass => '如果 Mozilla 被封鎖';
+  String get sectionBypass => '如果 DucksConnect 被封鎖';
 
   @override
   String get sharedRelay => '共用中繼';
 
   @override
-  String get sharedRelayHint => '如果 Mozilla 封鎖了你所在的地區，則使用應用程式的共用中繼。已啟用的個人中繼優先。';
+  String get sharedRelayHint => '如果 DucksConnect 封鎖了你所在的地區，則使用應用程式的共用中繼。已啟用的個人中繼優先。';
 
   @override
   String get personalRelay => '個人中繼';
@@ -3101,7 +3101,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get apiRelayHint =>
-      '你自己的 Cloudflare Worker，或你自己主機上的 relay.php。\n僅在 Mozilla 無法直接回應時使用：登入、帳戶和伺服器清單經過它，VPN 流量不經過。';
+      '你自己的 Cloudflare Worker，或你自己主機上的 relay.php。\n僅在 DucksConnect 無法直接回應時使用：登入、帳戶和伺服器清單經過它，VPN 流量不經過。';
 
   @override
   String get upstreamProxy => '上游代理';
@@ -3117,7 +3117,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get upstreamProxyHint =>
-      '與 Mozilla 的連線會經過此代理，適用於封鎖或限速 Mozilla 的網路。\n如果代理在本裝置上執行，請將其排除在 VPN 之外。';
+      '與 DucksConnect 的連線會經過此代理，適用於封鎖或限速 DucksConnect 的網路。\n如果代理在本裝置上執行，請將其排除在 VPN 之外。';
 
   @override
   String get upstreamProxyInvalid => '請輸入代理位址，例如 127.0.0.1。';
@@ -3428,16 +3428,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get connectRetrying => '無法連線。請檢查網路。';
 
   @override
-  String get failUnreachable => '無法連線到 Mozilla 的伺服器。請嘗試其他網路。';
+  String get failUnreachable => '無法連線到 DucksConnect 的伺服器。請嘗試其他網路。';
 
   @override
-  String get failUpstreamProxy => '無法透過上游代理連線到 Mozilla。請檢查代理是否正在執行。';
+  String get failUpstreamProxy => '無法透過上游代理連線到 DucksConnect。請檢查代理是否正在執行。';
 
   @override
   String get failInsideVpn => '此網路已經通過 VPN。請將其關閉。';
 
   @override
-  String get failRefused => 'Mozilla 伺服器拒絕了連線。請幾分鐘後再試。';
+  String get failRefused => 'DucksConnect 伺服器拒絕了連線。請幾分鐘後再試。';
 
   @override
   String get failLocationRefused => '這個國家未對您的帳號開放。請選擇其他國家。';
@@ -3457,13 +3457,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get failQuota => '本月流量已用完。請新增另一個帳號。';
 
   @override
-  String get failNotEntitled => 'Mozilla 不允許此帳號使用 VPN。請新增另一個帳號。';
+  String get failNotEntitled => 'DucksConnect 不允許此帳號使用 VPN。請新增另一個帳號。';
 
   @override
-  String get failRegion => 'Mozilla 不在您所在的國家提供服務。';
+  String get failRegion => 'DucksConnect 不在您所在的國家提供服務。';
 
   @override
-  String get failServer => 'Mozilla 服務暫時發生問題。應用程式會自動重試。';
+  String get failServer => 'DucksConnect 服務暫時發生問題。應用程式會自動重試。';
 
   @override
   String get failNoAccount => '沒有可用的帳號。請開啟「帳號」頁面。';
@@ -3753,7 +3753,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get tunPrograms => '繞過 VPN 的程式';
 
   @override
-  String get tunProgramsHint => '它們直接連線，不經過 Mozilla。僅適用於不用 VPN 也能正常運作的程式。';
+  String get tunProgramsHint => '它們直接連線，不經過 DucksConnect。僅適用於不用 VPN 也能正常運作的程式。';
 
   @override
   String get tunProgramsEmpty => '還沒有程式。';
@@ -3873,7 +3873,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get relayTestTitle => '中繼狀態測試';
 
   @override
-  String get relayTestHint => '僅檢查中繼，不向 Mozilla 傳送請求或帳戶資訊。';
+  String get relayTestHint => '僅檢查中繼，不向 DucksConnect 傳送請求或帳戶資訊。';
 
   @override
   String get relayTestPassed => '中繼已就緒';
@@ -3891,7 +3891,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get warp => 'WARP';
 
   @override
-  String get warpHint => '當您的網路封鎖 Mozilla 時，連線將經由 Cloudflare 的 WARP。';
+  String get warpHint => '當您的網路封鎖 DucksConnect 時，連線將經由 Cloudflare 的 WARP。';
 
   @override
   String get warpUnavailable => '此版本不包含 WARP。';
@@ -3939,7 +3939,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get warpOnlyWarnTitle => '僅使用 WARP？';
 
   @override
-  String get warpOnlyWarn => '將不使用 Mozilla，所有連線都經過 WARP。確定嗎？';
+  String get warpOnlyWarn => '將不使用 DucksConnect，所有連線都經過 WARP。確定嗎？';
 
   @override
   String get warpOnlyConfirm => '開啟';
@@ -3994,7 +3994,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get warpServicesHint =>
-      '你在這裡選取或新增的一切都經 WARP 而不是 Mozilla。WARP 未連線時，經 Mozilla。';
+      '你在這裡選取或新增的一切都經 WARP 而不是 DucksConnect。WARP 未連線時，經 DucksConnect。';
 
   @override
   String get serviceTelegram => 'Telegram';
@@ -4015,7 +4015,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get warpRulesHint => '網域或 IP，每行一個';
 
   @override
-  String get warpOtherPorts => 'Mozilla 不支援的連接埠';
+  String get warpOtherPorts => 'DucksConnect 不支援的連接埠';
 
   @override
   String get warpOtherPortsHint => '這些連接埠上的 TCP 和 UDP 流量經 WARP。';
@@ -4039,19 +4039,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get warpModeAuto => '自動';
 
   @override
-  String get warpModeAutoHint => '先直接連線 Mozilla，不行再透過 WARP。';
+  String get warpModeAutoHint => '先直接連線 DucksConnect，不行再透過 WARP。';
 
   @override
   String get warpModeAlways => '始終透過 WARP';
 
   @override
-  String get warpModeAlwaysHint => '與 Mozilla 的連線始終經過 WARP。';
+  String get warpModeAlwaysHint => '與 DucksConnect 的連線始終經過 WARP。';
 
   @override
   String get warpModeOnly => '僅 WARP';
 
   @override
-  String get warpModeOnlyHint => '跳過 Mozilla，所有流量都經過 WARP。';
+  String get warpModeOnlyHint => '跳過 DucksConnect，所有流量都經過 WARP。';
 
   @override
   String get warpModeOff => '關閉';

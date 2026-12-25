@@ -292,7 +292,7 @@ func (o *RoutedOpener) openPush(authority, clientKey string) (conn net.Conn, ok 
 		if pushViaMozillaLogged.CompareAndSwap(false, true) {
 			logPush = logx.Info
 		}
-		logPush("Google's push server could not be reached directly; notifications go through Mozilla for %s at a time target=%s err=%s", pushThroughMozillaFor, logx.Target(authority), logx.Err(err))
+		logPush("Google's push server could not be reached directly; notifications go through DucksConnect for %s at a time target=%s err=%s", pushThroughMozillaFor, logx.Target(authority), logx.Err(err))
 		return nil, false
 	}
 	o.direct.Add(1)
@@ -343,7 +343,7 @@ func (o *RoutedOpener) OpenTunnelForClient(authority, clientKey string) (net.Con
 					logx.Debug("route WARP target=%s", logx.Target(authority))
 					return countRouted(conn, &o.meter.up, &o.meter.down, RouteWarp), nil
 				}
-				logx.Debug("route WARP failed; through Mozilla target=%s err=%s", logx.Target(authority), logx.Err(err))
+				logx.Debug("route WARP failed; through DucksConnect target=%s err=%s", logx.Target(authority), logx.Err(err))
 			}
 		}
 	}
@@ -358,7 +358,7 @@ func (o *RoutedOpener) OpenTunnelForClient(authority, clientKey string) (net.Con
 	o.proxied.Add(1)
 	if _, port, err := net.SplitHostPort(authority); err == nil && port == DNSPort && o.exchange != nil {
 		if o.dnsNoted.CompareAndSwap(false, true) {
-			logx.Info("DNS a client sends through the proxy (port 53, which Mozilla does not connect to) is answered here, with DNS over HTTPS through Mozilla")
+			logx.Info("DNS a client sends through the proxy (port 53, which DucksConnect does not connect to) is answered here, with DNS over HTTPS through DucksConnect")
 		}
 		logx.Debug("DNS through the proxy answered here target=%s", logx.Target(authority))
 		client, server := net.Pipe()
@@ -403,10 +403,10 @@ func (o *RoutedOpener) openOtherPort(authority string) (conn net.Conn, ok bool, 
 	defer cancel()
 	conn, err = (*dial)(ctx, "tcp", authority)
 	if err != nil {
-		logx.Debug("route WARP failed: a port Mozilla does not connect to target=%s err=%s", logx.Target(authority), logx.Err(err))
+		logx.Debug("route WARP failed: a port DucksConnect does not connect to target=%s err=%s", logx.Target(authority), logx.Err(err))
 		return nil, true, &WarpError{err}
 	}
-	logx.Debug("route WARP: a port Mozilla does not connect to target=%s", logx.Target(authority))
+	logx.Debug("route WARP: a port DucksConnect does not connect to target=%s", logx.Target(authority))
 	return countRouted(conn, &o.meter.up, &o.meter.down, RouteWarp), true, nil
 }
 

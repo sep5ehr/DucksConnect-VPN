@@ -17,7 +17,7 @@ import (
 // 2026-11-15: ~150 lines in the same second, all one cause).
 func TestRepeatedFailuresCollapseOneOutage(t *testing.T) {
 	var r repeatedFailures
-	const outage = "connecting to Mozilla failed: context deadline exceeded"
+	const outage = "connecting to DucksConnect failed: context deadline exceeded"
 
 	// The first is worth saying at once.
 	log, held := r.note(outage)
@@ -45,7 +45,7 @@ func TestRepeatedFailuresCollapseOneOutage(t *testing.T) {
 
 func TestRepeatedFailuresSpeakAgainAfterTheWindow(t *testing.T) {
 	var r repeatedFailures
-	const outage = "connecting to Mozilla failed"
+	const outage = "connecting to DucksConnect failed"
 	r.note(outage)
 	r.note(outage)
 	r.note(outage)
@@ -66,7 +66,7 @@ func TestRepeatedFailuresSpeakAgainAfterTheWindow(t *testing.T) {
 // unreported.
 func TestRepeatedFailuresSettleOnRecovery(t *testing.T) {
 	var r repeatedFailures
-	const outage = "connecting to Mozilla failed"
+	const outage = "connecting to DucksConnect failed"
 	r.note(outage)
 	for i := 0; i < 5; i++ {
 		r.note(outage)
@@ -166,8 +166,8 @@ func TestWaitingConnectionsAreNotLogged(t *testing.T) {
 	defer client.Close()
 	s := &SOCKSServer{Conns: &Connections{}}
 	for i, err := range []error{
-		NotConnected(errors.New("connecting to Mozilla failed 0s ago; trying again in 2s: timeout")),
-		NotConnected(errors.New("connecting to Mozilla failed 1s ago; trying again in 1s: timeout")),
+		NotConnected(errors.New("connecting to DucksConnect failed 0s ago; trying again in 2s: timeout")),
+		NotConnected(errors.New("connecting to DucksConnect failed 1s ago; trying again in 1s: timeout")),
 		fmt.Errorf("waiting: %w", context.Canceled),
 		fmt.Errorf("rebuilding upstream proxy session: %w for 9s: timeout", errRebuildCoolingDown),
 		ErrNoUsableSession,

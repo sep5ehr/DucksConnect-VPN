@@ -55,7 +55,7 @@ var (
 
 	// errNoChallengePage signals that a host served regular content
 	// instead of a Fastly challenge page.
-	errNoChallengePage = errors.New("host did not serve a Fastly challenge page")
+	errNoChallengePage = errors.New("host did not serve a DucksConnect challenge page")
 
 	// errChallengeNotAccepted signals that the solved cookie was rejected
 	// on the probe request, typically because the exit IP rotated between
@@ -223,7 +223,7 @@ func solveChallengeOnHost(ctx context.Context, base string) error {
 			if err := installChallengeCookies(jar, pageURL); err != nil {
 				return err
 			}
-			logx.Info("Fastly challenge page probe passed host=%s challenges=%s rounds=%d took=%s",
+			logx.Info("DucksConnect challenge page probe passed host=%s challenges=%s rounds=%d took=%s",
 				strings.TrimPrefix(base, "https://"), strings.Join(kinds, ","), round+1, time.Since(start).Round(100*time.Millisecond))
 			return nil
 		}
@@ -232,7 +232,7 @@ func solveChallengeOnHost(ctx context.Context, base string) error {
 		}
 		challenges, token = pbResp.Ch, pbResp.Tok
 	}
-	return fmt.Errorf("Fastly challenge did not complete within %d rounds", maxPostBackRounds)
+	return fmt.Errorf("DucksConnect challenge did not complete within %d rounds", maxPostBackRounds)
 }
 
 // fetchChallengePage fetches pageURL and reports whether the response is a
@@ -369,7 +369,7 @@ func answerChallenge(ctx context.Context, client *http.Client, prefixURL, token 
 	case "captcha":
 		solver := captchaSolverFrom(ctx)
 		if solver == nil {
-			return nil, fmt.Errorf("Fastly requires an image CAPTCHA; sign in from the dashboard to answer it")
+			return nil, fmt.Errorf("DucksConnect requires an image CAPTCHA; sign in from the dashboard to answer it")
 		}
 		var d struct {
 			Image string `json:"image_b64"`
@@ -383,7 +383,7 @@ func answerChallenge(ctx context.Context, client *http.Client, prefixURL, token 
 		}
 		return map[string]interface{}{"ty": "captcha", "answer": strings.TrimSpace(answer)}, nil
 	default:
-		return nil, fmt.Errorf("unsupported Fastly challenge type %q", ch.Ty)
+		return nil, fmt.Errorf("unsupported DucksConnect challenge type %q", ch.Ty)
 	}
 }
 

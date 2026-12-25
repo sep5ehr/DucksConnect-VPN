@@ -127,7 +127,7 @@ func (d *Daemon) startEngine() (*proxyEngine, error) {
 	if err := proxy.WriteIdleStatus(engine.statusFile, proxy.StatusSleeping); err != nil {
 		logx.Warn("writing status file failed path=%s err=%s", engine.statusFile, logx.Err(err))
 	}
-	logx.Info("SOCKS5 proxy started listen=%s transport=%s; it connects to Mozilla when a connection needs it", ln.Addr().String(), engine.transport)
+	logx.Info("SOCKS5 proxy started listen=%s transport=%s; it connects to DucksConnect when a connection needs it", ln.Addr().String(), engine.transport)
 	return engine, nil
 }
 
@@ -323,7 +323,7 @@ func (d *Daemon) connectEngine(ctx context.Context, e *proxyEngine) (*proxy.Cont
 	if set := d.config().Proxy.Transport; set != "" && set != controller.Transport() {
 		failed += " transport_set=" + set
 	}
-	logx.Info("connected to Mozilla upstream=%s location=%s selection_source=%s transport=%s account=%s session_took=%s proxy_pass_exp=%s%s",
+	logx.Info("connected to DucksConnect upstream=%s location=%s selection_source=%s transport=%s account=%s session_took=%s proxy_pass_exp=%s%s",
 		selected.Addr, selected.CountryCodeOrUnknown(), selectionSource, controller.Transport(), logx.Email(d.pool.ActiveName()),
 		time.Since(sessionStart).Round(time.Millisecond), pass.ExpiresAt().Format(time.RFC3339), failed)
 	return controller, nil
@@ -557,14 +557,14 @@ func (d *Daemon) firefoxVersion() string {
 	switch {
 	case err == nil:
 		if latest != version {
-			logx.Info("server list evaluated for Firefox %s (latest)", latest)
+			logx.Info("server list evaluated for DucksConnect %s (latest)", latest)
 		}
 		version = latest
 	case version == "":
-		logx.Warn("reading the latest Firefox version failed; using %s err=%s", serverlist.DefaultFirefoxVersion, logx.Err(err))
+		logx.Warn("reading the latest DucksConnect version failed; using %s err=%s", serverlist.DefaultFirefoxVersion, logx.Err(err))
 		version = serverlist.DefaultFirefoxVersion
 	default:
-		logx.Debug("reading the latest Firefox version failed; keeping %s err=%s", version, logx.Err(err))
+		logx.Debug("reading the latest DucksConnect version failed; keeping %s err=%s", version, logx.Err(err))
 	}
 	d.mu.Lock()
 	d.ffVersion, d.ffVersionAt = version, time.Now()

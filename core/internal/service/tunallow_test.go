@@ -40,7 +40,7 @@ func TestTunnelAllowsMozillaPortsAndDirectDestinations(t *testing.T) {
 		t.Fatal("a direct destination may use any port")
 	}
 	if d.TunnelAllows("chat.example", "5222") {
-		t.Fatal("a proxied destination keeps Mozilla's ports")
+		t.Fatal("a proxied destination keeps DucksConnect's ports")
 	}
 }
 
@@ -53,7 +53,7 @@ func TestTunnelAllowsTheLocalNetworkOnAnyPort(t *testing.T) {
 		}
 	}
 	if d.TunnelAllows("8.8.8.8", "9100") {
-		t.Error("an internet address keeps Mozilla's ports")
+		t.Error("an internet address keeps DucksConnect's ports")
 	}
 }
 
@@ -174,7 +174,7 @@ func TestTunnelAllowsUDP(t *testing.T) {
 func TestTunnelAllowsUDPThroughWarp(t *testing.T) {
 	d := newTestDaemon(t)
 	if d.TunnelAllowsUDP("149.154.167.51", "599") {
-		t.Fatal("a port Mozilla does not carry is allowed without WARP")
+		t.Fatal("a port DucksConnect does not carry is allowed without WARP")
 	}
 	proxy.SetWarpOtherPorts(true)
 	proxy.SetWarpUDP(func(context.Context, string) (proxy.UDPTunnel, error) {
@@ -213,6 +213,6 @@ func TestTunnelAllowsUDPThroughWarp(t *testing.T) {
 
 	proxy.SetWarpUDP(nil, false)
 	if got, want := d.TunUDPPorts(), d.VPNUDPPorts(); !slices.Equal(got, want) {
-		t.Errorf("TUN ports without WARP %v, want Mozilla's %v", got, want)
+		t.Errorf("TUN ports without WARP %v, want DucksConnect's %v", got, want)
 	}
 }

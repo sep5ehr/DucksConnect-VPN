@@ -106,7 +106,7 @@ func dialUpstream(ctx context.Context, address string) (net.Conn, error) {
 	}
 	if at, ok := edgeAddress(address); ok {
 		// The custom edge in place of the server's own address.
-		logx.Debug("connecting to Mozilla's server through the custom edge proxy=%s edge=%s", address, at)
+		logx.Debug("connecting to DucksConnect's server through the custom edge proxy=%s edge=%s", address, at)
 		return resolver.Dial(ctx, "tcp", at)
 	}
 	steps := upstreamSteps()
@@ -126,7 +126,7 @@ func dialUpstream(ctx context.Context, address string) (net.Conn, error) {
 		cancel()
 		if err == nil {
 			if i > 0 {
-				logx.Info("Mozilla's server answered over %s after %s failed proxy=%s err=%s", stepName(step), stepName(steps[0]), address, logx.Err(failed.first))
+				logx.Info("DucksConnect's server answered over %s after %s failed proxy=%s err=%s", stepName(step), stepName(steps[0]), address, logx.Err(failed.first))
 			}
 			return conn, nil
 		}

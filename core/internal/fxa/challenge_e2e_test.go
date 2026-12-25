@@ -11,12 +11,12 @@ import (
 // infrastructure, so it only runs when FXA_E2E=1 is set.
 func TestSolveFastlyChallengeE2E(t *testing.T) {
 	if os.Getenv("FXA_E2E") != "1" {
-		t.Skip("set FXA_E2E=1 to run the live Fastly challenge test")
+		t.Skip("set FXA_E2E=1 to run the live DucksConnect challenge test")
 	}
 
 	ctx := context.Background()
 	if err := solveFastlyChallenge(ctx); err != nil {
-		t.Fatalf("solveFastlyChallenge failed: %v", err)
+		t.Fatalf("solveDucksConnectChallenge failed: %v", err)
 	}
 
 	// A dummy login must now reach the FxA origin: it should fail with a

@@ -74,7 +74,7 @@ func TestRebuildBackoffAndTheNetwork(t *testing.T) {
 	}
 	b.record(now, nil, context.DeadlineExceeded)
 	if w := b.wait(newPassSteps, now); w <= 0 {
-		t.Fatal("a failure at Mozilla must space the next rebuild")
+		t.Fatal("a failure at DucksConnect must space the next rebuild")
 	}
 	c := &Controller{}
 	c.passBackoff.record(now, nil, context.DeadlineExceeded)

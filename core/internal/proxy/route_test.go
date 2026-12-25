@@ -154,7 +154,7 @@ func TestGitHubSSHGoesThroughPort443(t *testing.T) {
 	}
 	want := []string{"ssh.github.com:443", "ssh.github.com:443", "example.com:22", "github.com:443"}
 	if !slices.Equal(upstream.targets, want) {
-		t.Fatalf("through Mozilla %v, want %v", upstream.targets, want)
+		t.Fatalf("through DucksConnect %v, want %v", upstream.targets, want)
 	}
 	router, err := routing.New(routing.Config{Direct: []string{"domain:github.com"}})
 	if err != nil {
@@ -204,7 +204,7 @@ func TestGooglePushGoesDirectlyElseThroughPort443(t *testing.T) {
 	}
 	_ = conn.Close()
 	if !slices.Equal(dialed, []string{"mtalk.google.com:5228"}) || len(upstream.targets) != 0 {
-		t.Fatalf("direct dials %v, through Mozilla %v; want the push server directly", dialed, upstream.targets)
+		t.Fatalf("direct dials %v, through DucksConnect %v; want the push server directly", dialed, upstream.targets)
 	}
 
 	reachable, dialed = false, nil
@@ -215,7 +215,7 @@ func TestGooglePushGoesDirectlyElseThroughPort443(t *testing.T) {
 	}
 	want := []string{"mtalk.google.com:443", "alt2-mtalk.google.com:443"}
 	if !slices.Equal(upstream.targets, want) {
-		t.Fatalf("through Mozilla %v, want %v", upstream.targets, want)
+		t.Fatalf("through DucksConnect %v, want %v", upstream.targets, want)
 	}
 	if c := routed.Counts(); c.Direct != 1 || c.Proxy != 2 {
 		t.Fatalf("counts %+v", c)
@@ -241,7 +241,7 @@ func TestGooglePushGoesDirectlyElseThroughPort443(t *testing.T) {
 	reachable, dialed, upstream.targets = true, nil, nil
 	_, _ = routed.OpenTunnel("mtalk.google.com:5228") // the test's Mozilla refuses
 	if len(dialed) != 0 || !slices.Equal(upstream.targets, []string{"mtalk.google.com:443"}) {
-		t.Fatalf("direct dials %v, through Mozilla %v; a Proxy rule keeps it on Mozilla", dialed, upstream.targets)
+		t.Fatalf("direct dials %v, through DucksConnect %v; a Proxy rule keeps it on DucksConnect", dialed, upstream.targets)
 	}
 }
 

@@ -79,7 +79,7 @@ LABEL org.opencontainers.image.title="DucksConnect" \
       org.opencontainers.image.licenses="GPL-3.0-only" \
       org.opencontainers.image.source="${SOURCE}" \
       org.opencontainers.image.version="${VERSION}" \
-      org.opencontainers.image.documentation="${SOURCE}/blob/main/docs/DOCKER.md"
+      org.opencontainers.image.documentation="${SOURCE}/blob/main/README.md"
 
 ENV TZ=UTC
 ENTRYPOINT ["/usr/local/bin/docker-entrypoint"]

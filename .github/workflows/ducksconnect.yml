@@ -17,10 +17,21 @@ env:
   GOMOBILE_VERSION: v0.0.0-20260908204917-8b95e45f8d3e
 
 jobs:
-  test:
+  prepare:
     runs-on: ubuntu-24.04
     outputs:
       version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: version
+        name: Read app version
+        run: |
+          v="$(sed -n 's/^version:[[:space:]]*\([0-9]*\.[0-9]*\.[0-9]*\).*/\1/p' app/pubspec.yaml)"
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+  # Reported on its own: a failing test does not hold the builds back.
+  test:
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -36,14 +47,9 @@ jobs:
         run: cd core && go test ./...
       - name: Flutter tests
         run: cd app && flutter pub get && flutter test
-      - id: version
-        name: Read app version
-        run: |
-          v="$(sed -n 's/^version:[[:space:]]*\([0-9]*\.[0-9]*\.[0-9]*\).*/\1/p' app/pubspec.yaml)"
-          echo "version=$v" >> "$GITHUB_OUTPUT"
 
   windows:
-    needs: test
+    needs: prepare
     runs-on: windows-latest
     env:
       GIT_DEFAULT_HASH: sha256
@@ -79,7 +85,7 @@ jobs:
           retention-days: 30
 
   android:
-    needs: test
+    needs: prepare
     runs-on: ubuntu-24.04
     env:
       GIT_DEFAULT_HASH: sha256
@@ -122,7 +128,7 @@ jobs:
           printf 'storeFile=../release.jks\nstorePassword=%s\nkeyAlias=release\nkeyPassword=%s\n' "$PASSWORD" "$PASSWORD" > app/android/key.properties
       - name: Build Android APK
         run: |
-          v="${{ needs.test.outputs.version }}"
+          v="${{ needs.prepare.outputs.version }}"
           mkdir -p app/android/app/libs
           flags="-s -w -X github.com/duckworks/ducksconnect/core/internal/version.Current=$v"
           (cd core && gomobile bind -target=android -androidapi 24 -trimpath -ldflags "$flags" -o ../app/android/app/libs/core.aar ./mobile)

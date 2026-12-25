@@ -512,7 +512,7 @@ func TestRoutedOpenerRoutesUDP(t *testing.T) {
 		t.Fatalf("err = %v", err)
 	}
 	if upstream.count.Load() != before {
-		t.Fatal("Mozilla was asked")
+		t.Fatal("DucksConnect was asked")
 	}
 	// Refused by a rule.
 	if _, err := o.OpenUDP("ads.example:443", ""); !errors.Is(err, ErrBlockedByRule) {
@@ -595,7 +595,7 @@ func TestRoutedOpenerSendsUDPThroughWarp(t *testing.T) {
 	}
 	tunnel.Close()
 	if upstream.count.Load() != before+1 || len(opened) != 1 {
-		t.Fatalf("Mozilla asked %d times, WARP %q", upstream.count.Load()-before, opened)
+		t.Fatalf("DucksConnect asked %d times, WARP %q", upstream.count.Load()-before, opened)
 	}
 
 	// WARP alone: every port.
@@ -708,7 +708,7 @@ func TestRoutedOpenerWarpRulesUDP(t *testing.T) {
 	}
 	tunnel.Close()
 	if len(opened) != 2 || upstream.count.Load() != 1 {
-		t.Fatalf("WARP %q, Mozilla %d", opened, upstream.count.Load())
+		t.Fatalf("WARP %q, DucksConnect %d", opened, upstream.count.Load())
 	}
 	if !WarpCarriesUDP() || !WarpCarriesRuleUDP() {
 		t.Error("WarpCarriesUDP or WarpCarriesRuleUDP")
@@ -755,7 +755,7 @@ func TestRoutedOpenerWarpOtherPortsTCP(t *testing.T) {
 		conn.Close()
 	}
 	if !slices.Equal(dialed, []string{"mail.example:993"}) || !slices.Equal(upstream.targets(), []string{"ssh.github.com:443", "site.example:443"}) {
-		t.Fatalf("WARP %q, Mozilla %q", dialed, upstream.targets())
+		t.Fatalf("WARP %q, DucksConnect %q", dialed, upstream.targets())
 	}
 	if !WarpCarriesOtherPorts() {
 		t.Error("WarpCarriesOtherPorts")
@@ -768,7 +768,7 @@ func TestRoutedOpenerWarpOtherPortsTCP(t *testing.T) {
 	}
 	conn.Close()
 	if len(dialed) != 1 || !slices.Contains(upstream.targets(), "mail.example:993") {
-		t.Fatalf("WARP %q, Mozilla %q", dialed, upstream.targets())
+		t.Fatalf("WARP %q, DucksConnect %q", dialed, upstream.targets())
 	}
 	if WarpCarriesOtherPorts() {
 		t.Error("WarpCarriesOtherPorts with the setting off")

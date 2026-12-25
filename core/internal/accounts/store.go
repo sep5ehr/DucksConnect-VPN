@@ -380,7 +380,7 @@ func (s *Store) readAccountLocked(id string) (Account, error) {
 	switch acc.ReasonCode {
 	case ReasonSignInConfirm, ReasonSignInFailed, ReasonSignInWait, ReasonSignInRetry:
 		acc.Status = StatusReauthRequired
-		acc.ReasonCode, acc.Reason, acc.ReasonDetail = ReasonSignInRequired, "Firefox Account sign-in required", ""
+		acc.ReasonCode, acc.Reason, acc.ReasonDetail = ReasonSignInRequired, "DucksConnect account sign-in required", ""
 		acc.RetryAt = time.Time{}
 	}
 	return acc, nil
