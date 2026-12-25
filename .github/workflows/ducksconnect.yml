@@ -130,6 +130,18 @@ jobs:
               s = s.replace('    Copy-Item "$app\\DucksConnect.exe" "$app\\firefox-vpn.exe"\n    New-Item -ItemType File "$app\\core\\firefox-vpn-core.exe" | Out-Null\n', '')
               s = s.replace('    Remove-Item "$app\\firefox-vpn.exe", "$app\\core\\firefox-vpn-core.exe"\n', '')
               p.write_text(s, encoding="utf-8")
+          # Apply the engine executable names consistently in the app,
+          # core, service installer and maintenance scripts.
+          for base in (Path("app"), Path("core"), Path("scripts")):
+              for p in base.rglob("*"):
+                  if p.is_file() and p.suffix.lower() in (".dart", ".go", ".ps1", ".iss", ".cpp", ".h", ".rc", ".cmake", ".txt", ".yaml", ".yml", ".kts"):
+                      edit(p, lambda s: s.replace("arman-vpn-core", "ducksconnect-core").replace("arman-vpn-tun", "ducksconnect-tun"))
+          # The command directories are part of the core's public build identity.
+          for old, new in (("core/cmd/arman-vpn-core", "core/cmd/ducksconnect-core"),
+                           ("core/cmd/arman-vpn-tun", "core/cmd/ducksconnect-tun")):
+              src, dst = Path(old), Path(new)
+              if src.exists() and not dst.exists():
+                  src.rename(dst)
           # Use the renamed Go module path in build-time linker flags.
           edit("scripts/build-windows.ps1", lambda s: s.replace("github.com/armanlife/arman-vpn-client/core/", "github.com/duckworks/ducksconnect/core/"))
           edit("app/windows/runner/Runner.rc", lambda s: s.replace('"Arman VPN"', '"DucksConnect"')
