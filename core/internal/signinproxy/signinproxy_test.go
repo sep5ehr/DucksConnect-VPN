@@ -18,7 +18,7 @@ func TestAllowed(t *testing.T) {
 	for host, want := range map[string]bool{
 		"accounts.firefox.com":           true,
 		"api.accounts.firefox.com":       true,
-		"API.Accounts.DucksConnect.com.": true,
+		"API.Accounts.Firefox.com.": true,
 		"firefox.com":                    true,
 		"cdn.mozilla.net":                true,
 		"accounts.google.com":            true,
