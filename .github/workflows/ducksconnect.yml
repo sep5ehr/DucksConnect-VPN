@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           git clone --depth 1 https://github.com/armanlife/arman-vpn-client.git "$RUNNER_TEMP/upstream"
-          rsync -a --delete --exclude='.git' --exclude='.github/workflows/*' "$RUNNER_TEMP/upstream/" ./
+          rsync -a --delete --exclude='.git' --exclude='.github/workflows/*' --exclude='patches/' "$RUNNER_TEMP/upstream/" ./
           mkdir -p app/lib/ui
           cp patches/login_gate.dart app/lib/ui/login_gate.dart
           python3 - <<'PY'
