@@ -11,8 +11,8 @@ import (
 // ownPrograms are this app's own executables, which never skip the VPN by
 // choice.
 var ownPrograms = map[string]bool{
-	"arman-vpn.exe": true, "ducksconnect-core.exe": true, "ducksconnect-tun.exe": true,
-	"arman-vpn": true, "ducksconnect-core": true, "ducksconnect-tun": true,
+	"ducksconnect.exe": true, "ducksconnect-core.exe": true, "ducksconnect-tun.exe": true,
+	"ducksconnect": true, "ducksconnect-core": true, "ducksconnect-tun": true,
 }
 
 // runningPrograms are the programs running on this computer, for the TUN

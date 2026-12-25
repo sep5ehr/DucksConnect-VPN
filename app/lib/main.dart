@@ -63,7 +63,14 @@ Future<void> main(List<String> args) async {
       manageAutostart: !args.any((a) => a.startsWith('--data-dir=')),
     ).start();
   }
-  runApp(VpnApp(core: core, settings: settings, navigatorKey: navigatorKey));
+  runApp(
+    VpnApp(
+      core: core,
+      settings: settings,
+      navigatorKey: navigatorKey,
+      requireLogin: true,
+    ),
+  );
 }
 
 /// Android: the core runs in this app's process, in a foreground service
@@ -97,5 +104,5 @@ Future<void> runAndroid() async {
     onHide: () => core.onScreen = false,
   );
   Updates.start(core, settings);
-  runApp(VpnApp(core: core, settings: settings));
+  runApp(VpnApp(core: core, settings: settings, requireLogin: true));
 }

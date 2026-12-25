@@ -26,7 +26,7 @@ func renamePackage(r *release, name string) {
 
 func TestManifestDownloadUsesExactURLsAndSurvivesRestart(t *testing.T) {
 	r := newRelease(t, "1.2.3")
-	name := "Arman-VPN-Windows-x64.zip"
+	name := "DucksConnect-Windows-x64.zip"
 	renamePackage(r, name)
 	signVersion(r, r.version)
 	var paths []string
@@ -93,7 +93,7 @@ func TestFixedPackageNeedsASignedMatchingVersion(t *testing.T) {
 	for _, mode := range []string{"matching", "older", "missing", "tampered", "legacy alias"} {
 		t.Run(mode, func(t *testing.T) {
 			r := newRelease(t, "1.2.3")
-			name := "Arman-VPN-Windows-x64.zip"
+			name := "DucksConnect-Windows-x64.zip"
 			renamePackage(r, name)
 			if mode == "legacy alias" {
 				// A release before 1.0.15: the versioned name binds it.
@@ -173,10 +173,10 @@ func (g githubFails) RoundTrip(req *http.Request) (*http.Response, error) {
 // not check out is not tried elsewhere.
 func TestUpdatesComeThroughAMirrorWhenGitHubIsFiltered(t *testing.T) {
 	r := newRelease(t, "1.2.3")
-	name := "Arman-VPN-Windows-x64.zip"
+	name := "DucksConnect-Windows-x64.zip"
 	renamePackage(r, name)
 	signVersion(r, r.version)
-	github := "https://github.com/armanlife/arman-vpn-client/releases/download/v1.2.3/"
+	github := "https://github.com/sep5ehr/DucksConnect-VPN/releases/download/v1.2.3/"
 	server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
 		target, ok := strings.CutPrefix(req.URL.Path, "/good/")
 		if !ok || !strings.HasPrefix(target, github) {

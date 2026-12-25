@@ -42,7 +42,7 @@ func TestAutomaticRelayKeepsCustomControlPlaneIsolated(t *testing.T) {
 				io.WriteString(w, `{"relays":{"enabled":false,"urls":[]}}`)
 			}))
 			defer metadata.Close()
-			t.Setenv("ARMAN_VPN_UPDATE_SERVER", metadata.URL)
+			t.Setenv("DUCKSCONNECT_UPDATE_SERVER", metadata.URL)
 			fixture := auditRoundTripper(func(r *http.Request) (*http.Response, error) {
 				return coreResponse(r, http.StatusUnavailableForLegalReasons, `{"error":"fixture refusal"}`, nil), nil
 			})
@@ -452,7 +452,7 @@ func TestAutomaticRelayQuotaFailureAfterSuccessfulHealthTriesNextWorker(t *testi
 }
 
 func TestAutomaticRelayUsesTheLocalUpdateServerManifest(t *testing.T) {
-	t.Setenv("ARMAN_VPN_UPDATE_SERVER", "http://127.0.0.1:18199/")
+	t.Setenv("DUCKSCONNECT_UPDATE_SERVER", "http://127.0.0.1:18199/")
 	pool := newAutomaticRelays(config.Network{})
 	if len(pool.manifestURLs) != 1 || pool.manifestURLs[0] != "http://127.0.0.1:18199/updates.json" {
 		t.Fatal("local release server did not supply the relay manifest")

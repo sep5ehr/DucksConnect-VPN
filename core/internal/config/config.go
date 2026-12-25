@@ -1004,14 +1004,14 @@ const DataDirName = "user-data"
 // (inside the macOS bundle). A core started from either place uses the
 // app's data folder, so it sees the app's accounts and settings.
 const (
-	AppFolder      = "Arman VPN"
+	AppFolder      = "DucksConnect"
 	PortableMarker = "portable"
 	CoreFolder     = "core"
 )
 
 // appExecutables are the desktop app's executables: Windows, Linux, and
-// macOS (inside Arman VPN.app/Contents/MacOS).
-var appExecutables = []string{"arman-vpn.exe", "arman-vpn", "Arman VPN"}
+// macOS (inside DucksConnect.app/Contents/MacOS).
+var appExecutables = []string{"ducksconnect.exe", "ducksconnect", "DucksConnect"}
 
 // DefaultDataDir returns the data folder: DataDirName next to the running
 // executable (symlinks resolved, so a linked binary still uses its real
@@ -1124,7 +1124,7 @@ func defaultDataDirFor(exeDir, goos string, getenv func(string) string, exists f
 }
 
 // linuxDataFolder is the app's data folder on Linux, in XDG_DATA_HOME.
-const linuxDataFolder = "arman-vpn"
+const linuxDataFolder = "ducksconnect"
 
 // CheckWritable verifies that dir can be created and written, so a
 // read-only installation folder fails with a clear message at startup.

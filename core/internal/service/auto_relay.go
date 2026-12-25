@@ -23,8 +23,8 @@ import (
 )
 
 const (
-	relayManifestURL    = "https://raw.githubusercontent.com/arman-org/update-manifests/main/arman-vpn-client/updates.json"
-	relayManifestMirror = "https://cdn.jsdelivr.net/gh/arman-org/update-manifests@main/arman-vpn-client/updates.json"
+	relayManifestURL    = "https://raw.githubusercontent.com/sep5ehr/DucksConnect-VPN/main/.github/updates.json"
+	relayManifestMirror = "https://cdn.jsdelivr.net/gh/sep5ehr/DucksConnect-VPN@main/.github/updates.json"
 	autoRelayBudget     = 20 * time.Second
 	relayProbeTimeout   = 4 * time.Second
 	maxRelayManifest    = 512 * 1024

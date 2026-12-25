@@ -10,7 +10,7 @@ import (
 func TestInside(t *testing.T) {
 	mount := filepath.Join(t.TempDir(), ".mount_abc")
 	for path, want := range map[string]bool{
-		filepath.Join(mount, "arman-vpn", "core", "ducksconnect-tun"): true,
+		filepath.Join(mount, "ducksconnect", "core", "ducksconnect-tun"): true,
 		mount:                            false,
 		filepath.Join(mount+"x", "file"): false,
 		filepath.Join(filepath.Dir(mount), "file"): false,
@@ -24,7 +24,7 @@ func TestInside(t *testing.T) {
 // A process that is not inside the mount the variables name, as the tests
 // are, is not running from the AppImage, and its files stay where they are.
 func TestNotFromTheAppImage(t *testing.T) {
-	t.Setenv("APPIMAGE", filepath.Join(t.TempDir(), "Arman-VPN.AppImage"))
+	t.Setenv("APPIMAGE", filepath.Join(t.TempDir(), "DucksConnect.AppImage"))
 	t.Setenv("APPDIR", t.TempDir())
 	if _, _, ok := Image(); ok {
 		t.Fatal("running from an AppImage")
@@ -43,7 +43,7 @@ func TestStageCopiesTheFileAndItsSignature(t *testing.T) {
 	t.Cleanup(func() {
 		stageDir = func() (string, error) {
 			cache, err := os.UserCacheDir()
-			return filepath.Join(cache, "arman-vpn", "appimage"), err
+			return filepath.Join(cache, "ducksconnect", "appimage"), err
 		}
 	})
 	src := filepath.Join(t.TempDir(), "ducksconnect-tun")

@@ -11,9 +11,9 @@ import (
 func TestLastRunLines(t *testing.T) {
 	dir := t.TempDir()
 	old := "x INFO  service starting version=old\nx INFO  old line\n"
-	_ = os.WriteFile(filepath.Join(dir, "arman-vpn-2026-12-01.log"), []byte(old), 0o600)
+	_ = os.WriteFile(filepath.Join(dir, "ducksconnect-2026-12-01.log"), []byte(old), 0o600)
 	today := "a INFO  before\r\nb INFO  service starting version=1\r\nc INFO  connecting\r\nd INFO  WARP: starting the engine\r\n"
-	_ = os.WriteFile(filepath.Join(dir, "arman-vpn-2026-12-02.log"), []byte(today), 0o600)
+	_ = os.WriteFile(filepath.Join(dir, "ducksconnect-2026-12-02.log"), []byte(today), 0o600)
 	got := lastRunLines(dir, 10)
 	want := []string{"b INFO  service starting version=1", "c INFO  connecting", "d INFO  WARP: starting the engine"}
 	if strings.Join(got, "|") != strings.Join(want, "|") {
@@ -40,7 +40,7 @@ func TestDiagnosticsMarker(t *testing.T) {
 	diagnostic = "1"
 	logFileOn = true // the test's log stays where it is
 	t.Cleanup(func() { diagnostic, logFileOn = "", false })
-	_ = os.WriteFile(filepath.Join(logDir, "arman-vpn-2026-12-02.log"), []byte("x INFO  service starting\ny INFO  last\n"), 0o600)
+	_ = os.WriteFile(filepath.Join(logDir, "ducksconnect-2026-12-02.log"), []byte("x INFO  service starting\ny INFO  last\n"), 0o600)
 	if lines := startDiagnostics(dir, logDir); lines != nil {
 		t.Fatalf("a first start: %q", lines)
 	}

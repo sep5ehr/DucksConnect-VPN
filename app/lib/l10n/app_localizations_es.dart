@@ -10,7 +10,7 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
-  String get appTitle => 'Arman VPN';
+  String get appTitle => 'DucksConnect';
 
   @override
   String get navOverview => 'Resumen';
@@ -1314,7 +1314,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String updateDeniedMac(String version) {
-    return 'macOS no dejó que la app se actualizara a la versión $version. Permite Arman VPN en System Settings › Privacy & Security › App Management, o descarga la nueva versión.';
+    return 'macOS no dejó que la app se actualizara a la versión $version. Permite DucksConnect en System Settings › Privacy & Security › App Management, o descarga la nueva versión.';
   }
 
   @override
@@ -1763,7 +1763,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'El servicio TUN es más reciente que esta app. Actualice la app para usar el modo TUN.';
 
   @override
-  String get tunBusy => 'Otra copia de Arman VPN está usando el modo TUN.';
+  String get tunBusy => 'Otra copia de DucksConnect está usando el modo TUN.';
 
   @override
   String get tunNoDriver =>
@@ -1790,11 +1790,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tunInstallPrompt =>
-      'Arman VPN quiere instalar el servicio para el modo TUN.';
+      'DucksConnect quiere instalar el servicio para el modo TUN.';
 
   @override
   String get tunRemovePrompt =>
-      'Arman VPN quiere quitar el servicio del modo TUN.';
+      'DucksConnect quiere quitar el servicio del modo TUN.';
 
   @override
   String tunRemoveFailed(String error) {

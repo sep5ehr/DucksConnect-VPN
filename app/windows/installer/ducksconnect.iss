@@ -2,7 +2,7 @@
 ; compiles it with the built app:
 ;
 ;   ISCC /DAppVersion=1.1.9 /DSourceDir=<the app's folder> /DOutputDir=<dir>
-;        /DOutputName=<file name without .exe> arman-vpn.iss
+;        /DOutputName=<file name without .exe> ducksconnect.iss
 ;
 ; It installs for the current user only, without administrator rights, by
 ; default into %LOCALAPPDATA%\Programs\DucksConnect (apart from
@@ -39,7 +39,7 @@
 [Setup]
 ; The same id in every version, so a new one replaces the old; the app's
 ; own update finds this Setup's entry by it (core\internal\update).
-AppId={{6F3A2C1E-9B4D-4E7A-8C21-5D0F7B9E4A63}
+AppId={{480D23A8-F43A-4718-ACE8-41A0D1CDA51E}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
@@ -235,7 +235,7 @@ end;
 // installed (core\cmd\ducksconnect-tun).
 function TunServiceInstalled: Boolean;
 begin
-  Result := RegKeyExists(HKLM, 'SYSTEM\CurrentControlSet\Services\ArmanVPNTun');
+  Result := RegKeyExists(HKLM, 'SYSTEM\CurrentControlSet\Services\DucksConnectTun');
 end;
 
 // IsUnder tells whether Dir is Parent or a folder inside it.

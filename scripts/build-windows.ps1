@@ -7,7 +7,7 @@
 # - DucksConnect-<version>-Windows-x64.zip: the portable app, an "DucksConnect"
 #   folder to unpack anywhere (or over an older one);
 # - DucksConnect-<version>-Windows-Setup-x64.exe: the installer
-#   (app\windows\installer\arman-vpn.iss, Inno Setup 6).
+#   (app\windows\installer\ducksconnect.iss, Inno Setup 6).
 # The app keeps its data (accounts, settings, logs) in user-data beside it.
 # The zip and the installer are made from a clean copy, never with a
 # user-data folder. The version is "major.minor.patch" from app\pubspec.yaml,
@@ -101,7 +101,7 @@ if (Test-Path $warpEngine) {
 
 # A clean copy named as the user sees it, for the zip and the installer.
 $stage = "$root\dist\.stage-$version"
-$app = "$stage\Arman VPN"
+$app = "$stage\DucksConnect"
 Remove-Item -Recurse -Force $stage -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force $app | Out-Null
 Get-ChildItem $out -Force | Where-Object { $_.Name -notin 'user-data', 'portable' } | Copy-Item -Destination $app -Recurse
@@ -114,7 +114,7 @@ try {
     Compress-Archive -Path $app -DestinationPath $zip -CompressionLevel Optimal -Force
 
     $setupName = "DucksConnect-$version-Windows-Setup-x64"
-    & $iscc /Q "/DAppVersion=$version" "/DSourceDir=$app" "/DOutputDir=$root\dist" "/DOutputName=$setupName" "$root\app\windows\installer\arman-vpn.iss"
+    & $iscc /Q "/DAppVersion=$version" "/DSourceDir=$app" "/DOutputDir=$root\dist" "/DOutputName=$setupName" "$root\app\windows\installer\ducksconnect.iss"
     if ($LASTEXITCODE -ne 0) { throw 'the installer did not build' }
 } finally { Remove-Item -Recurse -Force $stage -ErrorAction SilentlyContinue }
 

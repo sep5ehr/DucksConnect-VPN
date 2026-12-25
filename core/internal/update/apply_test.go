@@ -185,7 +185,7 @@ func TestApplyLeavesARunningAppAlone(t *testing.T) {
 	if err := Apply(dataDir); err == nil {
 		t.Fatal("no error")
 	}
-	if read(t, filepath.Join(appDir, "arman-vpn.exe")) != "app 1.0.0" || f.started != nil {
+	if read(t, filepath.Join(appDir, "ducksconnect.exe")) != "app 1.0.0" || f.started != nil {
 		t.Fatal("changed a running app")
 	}
 	if r := readResult(t, dataDir); r.OK {

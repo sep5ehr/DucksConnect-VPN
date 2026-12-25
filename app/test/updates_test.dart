@@ -28,22 +28,22 @@ void main() {
   test('a Download link fetches the newest release, passed on later too', () {
     expect(
       latestLink(
-        'https://github.com/o/r/releases/download/v1.0.22/Arman-VPN-Android-universal.apk',
+        'https://github.com/o/r/releases/download/v1.0.22/DucksConnect-Android-universal.apk',
       ),
-      'https://github.com/o/r/releases/latest/download/Arman-VPN-Android-universal.apk',
+      'https://github.com/o/r/releases/latest/download/DucksConnect-Android-universal.apk',
     );
     // A release page's file.
     expect(
       latestLink(apkUrl(page, 'arm64-v8a')),
-      'https://github.com/o/r/releases/latest/download/Arman-VPN-Android-arm64-v8a.apk',
+      'https://github.com/o/r/releases/latest/download/DucksConnect-Android-arm64-v8a.apk',
     );
     expect(
       latestLink(releaseFileUrl(page, windowsName(installed: true))),
-      'https://github.com/o/r/releases/latest/download/Arman-VPN-Windows-Setup-x64.exe',
+      'https://github.com/o/r/releases/latest/download/DucksConnect-Windows-Setup-x64.exe',
     );
     // Other hosts' links stay as they are.
     for (final url in [
-      'https://downloads.example/download/v1.2.3/Arman-VPN-Android-universal.apk',
+      'https://downloads.example/download/v1.2.3/DucksConnect-Android-universal.apk',
       'https://github.com/o/r/releases/tag/v1.2.3',
       'https://github.com/o/r/releases/download/v1.2.3/file?x=1',
     ]) {
@@ -76,11 +76,11 @@ void main() {
   test('a phone downloads the APK for its processor', () {
     expect(
       apkUrl(page, 'arm64-v8a'),
-      'https://github.com/o/r/releases/download/v1.2.3/Arman-VPN-Android-arm64-v8a.apk',
+      'https://github.com/o/r/releases/download/v1.2.3/DucksConnect-Android-arm64-v8a.apk',
     );
     expect(
       apkUrl(page, 'armeabi-v7a'),
-      endsWith('/v1.2.3/Arman-VPN-Android-armeabi-v7a.apk'),
+      endsWith('/v1.2.3/DucksConnect-Android-armeabi-v7a.apk'),
     );
     expect(apkUrl(page, 'x86_64'), endsWith('-x86_64.apk'));
   });
@@ -88,22 +88,22 @@ void main() {
   test('another processor gets the universal APK', () {
     expect(
       apkUrl(page, 'x86'),
-      endsWith('/Arman-VPN-Android-universal.apk'),
+      endsWith('/DucksConnect-Android-universal.apk'),
     );
     expect(
       apkUrl(page, ''),
-      endsWith('/Arman-VPN-Android-universal.apk'),
+      endsWith('/DucksConnect-Android-universal.apk'),
     );
   });
 
   test('a computer downloads the file for its kind of copy', () {
     expect(
       releaseFileUrl(page, windowsName(installed: true)),
-      'https://github.com/o/r/releases/download/v1.2.3/Arman-VPN-Windows-Setup-x64.exe',
+      'https://github.com/o/r/releases/download/v1.2.3/DucksConnect-Windows-Setup-x64.exe',
     );
     expect(
       releaseFileUrl(page, windowsName(installed: false)),
-      endsWith('/Arman-VPN-Windows-x64.zip'),
+      endsWith('/DucksConnect-Windows-x64.zip'),
     );
     expect(linuxName('3.10.0 (stable) on "linux_arm64"'), 'Linux-arm64.tar.gz');
     expect(linuxName('3.10.0 (stable) on "linux_x64"'), 'Linux-amd64.tar.gz');
@@ -118,18 +118,18 @@ void main() {
     expect(archiveKey('linux', arm, packaging: 'appimage'), 'appimage-arm64');
     expect(archiveKey('linux', arm, packaging: ''), 'arm64');
     const env = {
-      'APPIMAGE': '/home/u/Apps/Arman-VPN-Linux-x86_64.AppImage',
-      'APPDIR': '/tmp/.mount_ArmanAb12',
+      'APPIMAGE': '/home/u/Apps/DucksConnect-Linux-x86_64.AppImage',
+      'APPDIR': '/tmp/.mount_DucksConnectAb12',
     };
     expect(
-      appImageOf(env, '/tmp/.mount_ArmanAb12/arman-vpn/arman-vpn'),
-      '/home/u/Apps/Arman-VPN-Linux-x86_64.AppImage',
+      appImageOf(env, '/tmp/.mount_DucksConnectAb12/ducksconnect/ducksconnect'),
+      '/home/u/Apps/DucksConnect-Linux-x86_64.AppImage',
     );
     // Started from elsewhere with the variables set (by an AppImage that
     // started it): not running from it.
-    expect(appImageOf(env, '/home/u/.local/share/arman-vpn/app'), isNull);
-    expect(appImageOf(env, '/tmp/.mount_ArmanAb12x/arman-vpn'), isNull);
-    expect(appImageOf(const {}, '/tmp/.mount_ArmanAb12/arman-vpn'), isNull);
+    expect(appImageOf(env, '/home/u/.local/share/ducksconnect/app'), isNull);
+    expect(appImageOf(env, '/tmp/.mount_DucksConnectAb12x/ducksconnect'), isNull);
+    expect(appImageOf(const {}, '/tmp/.mount_DucksConnectAb12/ducksconnect'), isNull);
   });
 
   test('a copy a .deb or .rpm installed takes the same kind', () {
@@ -166,9 +166,9 @@ void main() {
           'https://github.com/o/r/releases/download/v1.2.3/SHA256SUMS.txt.sig',
       'downloads': {
         'deb-amd64': {
-          'file': 'Arman-VPN-Linux-amd64.deb',
+          'file': 'DucksConnect-Linux-amd64.deb',
           'url':
-              'https://github.com/o/r/releases/download/v1.2.3/Arman-VPN-Linux-amd64.deb',
+              'https://github.com/o/r/releases/download/v1.2.3/DucksConnect-Linux-amd64.deb',
         },
       },
     })!;
@@ -193,11 +193,11 @@ void main() {
       final url = await serve({
         'GET /updates.json': (200, updates),
         // GitHub sends a published release's file on to its storage.
-        'HEAD /releases/download/v1.0.6/Arman-VPN-Windows-x64.zip': (
+        'HEAD /releases/download/v1.0.6/DucksConnect-Windows-x64.zip': (
           302,
           '',
         ),
-        'HEAD /releases/download/v1.0.4/Arman-VPN-Android-universal.apk':
+        'HEAD /releases/download/v1.0.4/DucksConnect-Android-universal.apk':
             (302, ''),
       });
       final release = await checkForUpdate(
@@ -268,7 +268,7 @@ void main() {
         final mirrorRequests = <String>[];
         final primary = await serve({
           'GET /updates.json': response,
-          'HEAD /releases/download/v1.0.6/Arman-VPN-Windows-x64.zip': (
+          'HEAD /releases/download/v1.0.6/DucksConnect-Windows-x64.zip': (
             302,
             '',
           ),
@@ -286,7 +286,7 @@ void main() {
         expect(release?.url, '$primary/releases/tag/v1.0.6');
         expect(primaryRequests, [
           'GET /updates.json',
-          'HEAD /releases/download/v1.0.6/Arman-VPN-Windows-x64.zip',
+          'HEAD /releases/download/v1.0.6/DucksConnect-Windows-x64.zip',
         ]);
         expect(mirrorRequests, ['GET /updates.json']);
       }

@@ -1,4 +1,4 @@
-# Builds the Android app with its core into dist\Arman-VPN-<version>-android\:
+# Builds the Android app with its core into dist\DucksConnect-<version>-android\:
 # one APK per ABI (arm64-v8a, armeabi-v7a, x86_64). It first binds the Go
 # core into app\android\app\libs\core.aar with gomobile, then builds the
 # Flutter app. The version is "major.minor.patch" from app\pubspec.yaml, passed
@@ -12,7 +12,7 @@
 # -Diagnostic makes a build to find out why the app closes on a phone: the
 # core also keeps its log in files and, after a run that ended without
 # stopping, shows that run's last lines (core/mobile/diagnostic.go). Its
-# APKs go to dist\Arman-VPN-<version>-android-diagnostic\.
+# APKs go to dist\DucksConnect-<version>-android-diagnostic\.
 param([switch]$Diagnostic)
 $ErrorActionPreference = 'Stop'
 
@@ -20,7 +20,7 @@ $root = Split-Path -Parent $PSScriptRoot
 $match = Select-String -Path "$root\app\pubspec.yaml" -Pattern '^version:\s*(\d+\.\d+\.\d+)'
 if (-not $match) { throw 'No version in app\pubspec.yaml' }
 $version = $match.Matches[0].Groups[1].Value
-$out = "$root\dist\Arman-VPN-$version-android"
+$out = "$root\dist\DucksConnect-$version-android"
 if ($Diagnostic) { $out += "-diagnostic" }
 
 if (-not $env:ANDROID_HOME) { $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk" }
@@ -57,7 +57,7 @@ if (-not $env:GOTOOLCHAIN) {
     if ([version]$have -lt [version]$need) { $env:GOTOOLCHAIN = "go$need+auto" }
 }
 
-$ldflags = "-s -w -X github.com/armanlife/arman-vpn-client/core/internal/version.Current=$version"
+$ldflags = "-s -w -X github.com/sep5ehr/DucksConnect-VPN/core/internal/version.Current=$version"
 
 # Optional local build settings (scripts\build-local.ps1), for a machine
 # that is set up to add its own. Without that file the ordinary library is
@@ -67,7 +67,7 @@ if (Test-Path "$PSScriptRoot\build-local.ps1") {
     $local = & "$PSScriptRoot\build-local.ps1"
 }
 $ldflags += $local.Ldflags
-if ($Diagnostic) { $ldflags += ' -X github.com/armanlife/arman-vpn-client/core/mobile.diagnostic=1' }
+if ($Diagnostic) { $ldflags += ' -X github.com/sep5ehr/DucksConnect-VPN/core/mobile.diagnostic=1' }
 
 Push-Location "$root\core"
 # gomobile builds from a temporary module of its own, so a workspace file
@@ -140,7 +140,7 @@ try {
 
 New-Item -ItemType Directory -Force $out | Out-Null
 foreach ($apk in Get-ChildItem "$root\app\build\app\outputs\flutter-apk\app-*-release.apk") {
-    $name = $apk.Name -replace '^app-', "Arman-VPN-$version-" -replace '-release', ''
+    $name = $apk.Name -replace '^app-', "DucksConnect-$version-" -replace '-release', ''
     Copy-Item $apk.FullName (Join-Path $out $name) -Force
 }
 Get-ChildItem $out | ForEach-Object { Write-Host ("Built {0} ({1:N1} MB)" -f $_.FullName, ($_.Length / 1MB)) }

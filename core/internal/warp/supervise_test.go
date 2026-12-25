@@ -13,7 +13,7 @@ import (
 // fakeEngine makes this test binary stand in for the engine: run with it
 // set, it says no gateway answers after a moment, as a whole failed scan
 // does, and waits to be ended.
-const fakeEngine = "ARMAN_VPN_TEST_FAKE_WARP"
+const fakeEngine = "DUCKSCONNECT_TEST_FAKE_WARP"
 
 func TestMain(m *testing.M) {
 	switch os.Getenv(fakeEngine) {

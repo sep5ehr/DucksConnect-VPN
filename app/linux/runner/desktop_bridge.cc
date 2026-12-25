@@ -43,7 +43,7 @@ struct Indicator {
     if (LoadFrom({"libayatana-appindicator3.so.1", "libappindicator3.so.1"})) {
       return true;
     }
-    const gchar* dir = g_getenv("ARMAN_VPN_TRAY_LIBS");
+    const gchar* dir = g_getenv("DUCKSCONNECT_TRAY_LIBS");
     if (dir == nullptr || dir[0] == '\0') {
       return false;
     }
@@ -108,7 +108,7 @@ struct Indicator {
   }
 };
 
-constexpr const char* kAutostartFile = "arman-vpn.desktop";
+constexpr const char* kAutostartFile = "ducksconnect.desktop";
 
 }  // namespace
 
@@ -210,9 +210,9 @@ static GtkWidget* build_menu(DesktopBridge* self, FlValue* items, bool rtl,
 // tray_icon is the icon at path as the tray takes it: a name in an icon
 // folder of the app's own, where each icon is copied once, rather than the
 // file path, which some trays (StatusNotifierItem hosts) do not resolve.
-// The name is armanvpntray_<file>: no theme has it, and it has no dash,
+// The name is ducksconnecttray_<file>: no theme has it, and it has no dash,
 // since KDE looks a name up in the system's theme first and drops its
-// dashed parts until one matches ("arman-vpn-off" showed Firefox's own
+// dashed parts until one matches ("ducksconnect-off" showed Firefox's own
 // icon). Without the library's icon folder call, the path goes.
 static std::string tray_icon(DesktopBridge* self, const gchar* path) {
   if (self->api.set_theme_path == nullptr || path[0] == '\0') {
@@ -220,7 +220,7 @@ static std::string tray_icon(DesktopBridge* self, const gchar* path) {
   }
   if (self->icon_dir.empty()) {
     g_autofree gchar* dir = g_build_filename(g_get_user_runtime_dir(),
-                                             "arman-vpn-tray", nullptr);
+                                             "ducksconnect-tray", nullptr);
     g_mkdir_with_parents(dir, 0700);
     self->icon_dir = dir;
     self->api.set_theme_path(self->indicator, dir);
@@ -230,7 +230,7 @@ static std::string tray_icon(DesktopBridge* self, const gchar* path) {
   if (dot) {
     *dot = '\0';
   }
-  std::string name = std::string("armanvpntray_") + base;
+  std::string name = std::string("ducksconnecttray_") + base;
   if (self->icons_copied.insert(name).second) {
     g_autofree gchar* data = nullptr;
     gsize length = 0;
@@ -312,7 +312,7 @@ static void notify(DesktopBridge* self, const gchar* title, const gchar* body) {
       self->bus, "org.freedesktop.Notifications",
       "/org/freedesktop/Notifications", "org.freedesktop.Notifications",
       "Notify",
-      g_variant_new("(susssasa{sv}i)", "Arman VPN", self->notification,
+      g_variant_new("(susssasa{sv}i)", "DucksConnect", self->notification,
                     self->app_icon.c_str(), title, body, &actions, &hints, -1),
       G_VARIANT_TYPE("(u)"), G_DBUS_CALL_FLAGS_NONE, -1, nullptr, on_notified,
       self);
@@ -336,7 +336,7 @@ static void set_autostart(DesktopBridge* self, bool enabled,
   g_autofree gchar* entry = g_strdup_printf(
       "[Desktop Entry]\n"
       "Type=Application\n"
-      "Name=Arman VPN\n"
+      "Name=DucksConnect\n"
       "Exec=%s\n"
       "Icon=%s\n"
       "Terminal=false\n"
@@ -435,7 +435,7 @@ DesktopBridge* desktop_bridge_new(FlView* view, GtkWindow* window) {
                                             self, nullptr);
   if (self->api.Load()) {
     self->indicator = self->api.create(
-        "arman-vpn", "network-vpn", kCategoryApplicationStatus);
+        "ducksconnect", "network-vpn", kCategoryApplicationStatus);
   }
   self->bus = g_bus_get_sync(G_BUS_TYPE_SESSION, nullptr, nullptr);
   if (self->bus) {

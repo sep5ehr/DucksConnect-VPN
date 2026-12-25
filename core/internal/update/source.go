@@ -59,7 +59,7 @@ func validMirror(raw string) bool {
 }
 
 const packageFile = "package.json"
-const versionPrefix = "# Arman VPN version: "
+const versionPrefix = "# DucksConnect version: "
 
 func (m *Manager) defaultSource(v string) Source {
 	base := m.baseURL + "v" + v + "/"

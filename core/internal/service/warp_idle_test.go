@@ -14,7 +14,7 @@ import (
 
 // fakeWarp makes this test binary stand in for the WARP engine: "ready"
 // has a tunnel and keeps it; "drop" loses it a moment later.
-const fakeWarp = "ARMAN_VPN_TEST_FAKE_WARP"
+const fakeWarp = "DUCKSCONNECT_TEST_FAKE_WARP"
 
 func TestMain(m *testing.M) {
 	if mode := os.Getenv(fakeWarp); mode != "" {

@@ -45,7 +45,7 @@ var stageDir = func() (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return filepath.Join(cache, "arman-vpn", "appimage"), nil
+	return filepath.Join(cache, "ducksconnect", "appimage"), nil
 }
 
 // Staged returns path itself, or for a file inside the AppImage's mount a

@@ -13,7 +13,7 @@ import (
 const SocketPath = "/var/run/ducksconnect-tun.sock"
 
 // LaunchdLabel is the service's launchd job.
-const LaunchdLabel = "com.arman.firefoxvpn.tun"
+const LaunchdLabel = "com.duckworks.ducksconnect.tun"
 
 // ServiceFile is the service's launchd job file.
 const ServiceFile = "/Library/LaunchDaemons/" + LaunchdLabel + ".plist"

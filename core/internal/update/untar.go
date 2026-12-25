@@ -14,12 +14,12 @@ import (
 )
 
 // linuxPackage is the Linux app's tar.gz for this processor
-// (scripts/build-linux.sh): an arman-vpn folder with the app, its lib/ and
+// (scripts/build-linux.sh): an ducksconnect folder with the app, its lib/ and
 // data/, and core/.
 var linuxPackage = appPackage{
-	name:   func(v string) string { return "Arman-VPN-" + v + "-Linux-" + runtime.GOARCH + ".tar.gz" },
-	file:   "Arman-VPN-Linux-" + runtime.GOARCH + ".tar.gz",
-	app:    "arman-vpn",
+	name:   func(v string) string { return "DucksConnect-" + v + "-Linux-" + runtime.GOARCH + ".tar.gz" },
+	file:   "DucksConnect-Linux-" + runtime.GOARCH + ".tar.gz",
+	app:    "ducksconnect",
 	core:   "core/ducksconnect-core",
 	unpack: untar,
 }
@@ -28,9 +28,9 @@ var linuxPackage = appPackage{
 // VPN.app, for Apple silicon and Intel, as the disk image holds it. The
 // app's folder is the bundle, so an update replaces its Contents.
 var macPackage = appPackage{
-	name:   func(v string) string { return "Arman-VPN-" + v + "-macOS.tar.gz" },
-	file:   "Arman-VPN-macOS.tar.gz",
-	app:    "Contents/MacOS/Arman VPN",
+	name:   func(v string) string { return "DucksConnect-" + v + "-macOS.tar.gz" },
+	file:   "DucksConnect-macOS.tar.gz",
+	app:    "Contents/MacOS/DucksConnect",
 	core:   "Contents/MacOS/ducksconnect-core",
 	unpack: untar,
 }
@@ -126,7 +126,7 @@ func untar(file, dir string) error {
 	linked := map[string]string{}
 	for _, e := range entries {
 		// The top folder's own entry; the app inside it has its name too
-		// (arman-vpn/arman-vpn).
+		// (ducksconnect/ducksconnect).
 		if top != "" && strings.TrimSuffix(e.name, "/")+"/" == top {
 			continue
 		}

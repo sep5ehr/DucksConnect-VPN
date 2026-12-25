@@ -4,7 +4,7 @@ import 'dart:io';
 /// AppImage, or the archive's folder run where it was unpacked. It is what
 /// `install.sh desktop` writes for an installed copy, and without one the
 /// desktop knows neither the window's name nor its icon (GNOME showed
-/// "Com.arman.firefoxvpn" and a cog). The entry starts [program] (the
+/// "Com.ducksconnect.firefoxvpn" and a cog). The entry starts [program] (the
 /// AppImage file, or the folder's executable), and the icon is copied into
 /// the user's icons, out of the AppImage's mount, which is gone once the
 /// app quits. Each start writes them again when they changed, so a file the
@@ -41,29 +41,29 @@ class PortableEntry {
 
   /// The entry `install.sh desktop` writes for an installed copy.
   String get installedEntry =>
-      '$dataHome/applications/com.arman.firefoxvpn.desktop';
+      '$dataHome/applications/com.duckworks.ducksconnect.desktop';
 
   /// The entry of a copy the .deb or .rpm installed.
   String get packageEntry =>
-      '$systemData/applications/com.arman.firefoxvpn.desktop';
+      '$systemData/applications/com.duckworks.ducksconnect.desktop';
 
-  String get entry => '$dataHome/applications/arman-vpn-portable.desktop';
+  String get entry => '$dataHome/applications/ducksconnect-portable.desktop';
 
   /// The icon outside the mount, for the menu, the autostart entry, and
   /// notifications.
-  String get icon => '$dataHome/icons/hicolor/256x256/apps/arman-vpn.png';
+  String get icon => '$dataHome/icons/hicolor/256x256/apps/ducksconnect.png';
 
   /// The entry's text.
   String get desktopFile =>
       '[Desktop Entry]\n'
       'Type=Application\n'
-      'Name=Arman VPN\n'
+      'Name=DucksConnect\n'
       "Comment=Free VPN through Mozilla's servers\n"
       'Exec=${execArg(program)}\n'
       'Icon=$icon\n'
       'Terminal=false\n'
       'Categories=Network;\n'
-      'StartupWMClass=com.arman.firefoxvpn\n';
+      'StartupWMClass=com.duckworks.ducksconnect\n';
 
   /// Writes the icon and, without an installed copy's entry, the menu
   /// entry. Returns the icon's path, or null when it could not be copied.

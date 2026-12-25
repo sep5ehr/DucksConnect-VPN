@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Builds the Linux app's .deb and .rpm from the archive scripts/build-linux.sh
-# made for this machine's processor: dist/Arman-VPN-<version>-Linux-<arch>.tar.gz
-# becomes dist/Arman-VPN-<version>-Linux-<amd64|arm64>.deb and
-# dist/Arman-VPN-<version>-Linux-<x86_64|aarch64>.rpm, each named as its
+# made for this machine's processor: dist/DucksConnect-<version>-Linux-<arch>.tar.gz
+# becomes dist/DucksConnect-<version>-Linux-<amd64|arm64>.deb and
+# dist/DucksConnect-<version>-Linux-<x86_64|aarch64>.rpm, each named as its
 # family names processors.
 #
-# Both install the archive's arman-vpn folder in /opt/arman-vpn, with
-# /usr/bin/arman-vpn, the applications menu's entry, and the icon. They
+# Both install the archive's ducksconnect folder in /opt/ducksconnect, with
+# /usr/bin/ducksconnect, the applications menu's entry, and the icon. They
 # need GTK 3 and recommend the tray icon's library, which the package
 # manager installs with them. A "package" file in the folder says which
 # kind it is, so the app offers the same kind when a new version comes out
@@ -26,7 +26,7 @@ case "$(uname -m)" in
   aarch64 | arm64) arch=arm64 rpm_arch=aarch64 ;;
   *) echo "no Linux build for $(uname -m)" >&2; exit 1 ;;
 esac
-archive="$root/dist/Arman-VPN-$version-Linux-$arch.tar.gz"
+archive="$root/dist/DucksConnect-$version-Linux-$arch.tar.gz"
 [ -f "$archive" ] || { echo "$archive is missing: run scripts/build-linux.sh first" >&2; exit 1; }
 
 work="$(mktemp -d)"
@@ -42,18 +42,18 @@ fi
 tar -xzf "$archive" -C "$work"
 # The links under the names before 1.0.9 are for updates from those
 # versions' copies in the user's folder; a package never was one.
-rm -f "$work/arman-vpn/firefox-vpn" "$work/arman-vpn/core/firefox-vpn-core"
+rm -f "$work/ducksconnect/firefox-vpn" "$work/ducksconnect/core/firefox-vpn-core"
 
-cat >"$work/com.arman.firefoxvpn.desktop" <<'EOF'
+cat >"$work/com.duckworks.ducksconnect.desktop" <<'EOF'
 [Desktop Entry]
 Type=Application
-Name=Arman VPN
+Name=DucksConnect
 Comment=Free VPN through Mozilla's servers
-Exec=/opt/arman-vpn/arman-vpn
-Icon=arman-vpn
+Exec=/opt/ducksconnect/ducksconnect
+Icon=ducksconnect
 Terminal=false
 Categories=Network;
-StartupWMClass=com.arman.firefoxvpn
+StartupWMClass=com.duckworks.ducksconnect
 EOF
 
 cat >"$work/postinstall.sh" <<'EOF'
@@ -75,7 +75,7 @@ case "$1" in
   *) exit 0 ;;
 esac
 # The TUN service the app installed goes with it.
-tun=/opt/arman-vpn-tun/arman-vpn-tun
+tun=/opt/ducksconnect-tun/ducksconnect-tun
 if [ -x "$tun" ]; then
   "$tun" uninstall >/dev/null 2>&1 || true
 fi
@@ -86,15 +86,15 @@ EOF
 config() {
   printf '%s\n' "$1" >"$work/package-$1"
   cat <<EOF
-name: arman-vpn
+name: ducksconnect
 arch: $arch
 platform: linux
 version: $version
 section: net
 priority: optional
-maintainer: Arman VPN <33343170+armanlife@users.noreply.github.com>
-vendor: Arman VPN
-homepage: https://github.com/armanlife/arman-vpn-client
+maintainer: DucksConnect <33343170+ducksconnectlife@users.noreply.github.com>
+vendor: DucksConnect
+homepage: https://github.com/sep5ehr/DucksConnect-VPN
 license: GPL-3.0-only
 description: |-
   Free VPN client through Mozilla's servers.
@@ -107,20 +107,20 @@ overrides:
     depends: ["libgtk-3.so.0()(64bit)"]
     recommends: ["libayatana-appindicator3.so.1()(64bit)"]
 contents:
-  - src: $work/arman-vpn
-    dst: /opt/arman-vpn
+  - src: $work/ducksconnect
+    dst: /opt/ducksconnect
     type: tree
   - src: $work/package-$1
-    dst: /opt/arman-vpn/package
+    dst: /opt/ducksconnect/package
     file_info: {mode: 0644}
-  - src: /opt/arman-vpn/arman-vpn
-    dst: /usr/bin/arman-vpn
+  - src: /opt/ducksconnect/ducksconnect
+    dst: /usr/bin/ducksconnect
     type: symlink
-  - src: $work/com.arman.firefoxvpn.desktop
-    dst: /usr/share/applications/com.arman.firefoxvpn.desktop
+  - src: $work/com.duckworks.ducksconnect.desktop
+    dst: /usr/share/applications/com.duckworks.ducksconnect.desktop
     file_info: {mode: 0644}
-  - src: $work/arman-vpn/data/app_icon.png
-    dst: /usr/share/icons/hicolor/256x256/apps/arman-vpn.png
+  - src: $work/ducksconnect/data/app_icon.png
+    dst: /usr/share/icons/hicolor/256x256/apps/ducksconnect.png
     file_info: {mode: 0644}
 scripts:
   postinstall: $work/postinstall.sh
@@ -131,8 +131,8 @@ EOF
 mkdir -p "$root/dist"
 config deb >"$work/deb.yaml"
 config rpm >"$work/rpm.yaml"
-deb="$root/dist/Arman-VPN-$version-Linux-$arch.deb"
-rpm="$root/dist/Arman-VPN-$version-Linux-$rpm_arch.rpm"
+deb="$root/dist/DucksConnect-$version-Linux-$arch.deb"
+rpm="$root/dist/DucksConnect-$version-Linux-$rpm_arch.rpm"
 "$nfpm" package --config "$work/deb.yaml" --packager deb --target "$deb"
 "$nfpm" package --config "$work/rpm.yaml" --packager rpm --target "$rpm"
 echo "Built $deb ($(du -h "$deb" | cut -f1)) and $rpm ($(du -h "$rpm" | cut -f1))"

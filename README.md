@@ -1,7 +1,24 @@
 # DucksConnect
 
-DucksConnect is a VPN client distributed by DuckWorks. It includes third-party open-source components; see LICENSE for applicable notices and license terms.
+VPN client by DuckWorks. Sign in with the username and password you were given.
 
-It is not made, owned, sponsored, or endorsed by Mozilla, Fastly, or the upstream authors, and is not affiliated with Mozilla. It relies on upstream services and does not provide VPN infrastructure or guarantee any monthly data allowance.
+## Account pages
 
-Applicable GPL-3.0 license terms and required third-party notices are retained in this repository.
+At every start the app opens `https://ducks.gt.tc/vpn/<hash>`, where the hash is
+SHA-256 of the username followed by the password. The page holds:
+
+```html
+<main id="source-content">
+  <div class="source-line">user@example.com</div>
+  <div class="source-line">secret</div>
+</main>
+```
+
+To revoke a user, remove the page and change the Mozilla account's password.
+
+## License and origin
+
+DucksConnect is a modified version of
+[Arman VPN](https://github.com/armanlife/arman-vpn-client) (changed December 2026),
+under the GPL-3.0 (see `LICENSE`). It is not affiliated with or endorsed by
+Mozilla, Fastly or the Arman VPN authors.

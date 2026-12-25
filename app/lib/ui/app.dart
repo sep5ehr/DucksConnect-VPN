@@ -82,11 +82,15 @@ class VpnApp extends StatelessWidget {
     required this.core,
     required this.settings,
     this.navigatorKey,
+    this.requireLogin = false,
   });
 
   final CoreController core;
   final AppSettings settings;
   final GlobalKey<NavigatorState>? navigatorKey;
+
+  /// The app asks for the DucksConnect username and password first.
+  final bool requireLogin;
 
   static const localizationsDelegates = [
     AppLocalizations.delegate,
@@ -127,7 +131,12 @@ class VpnApp extends StatelessWidget {
           ),
         );
       },
-      home: DucksConnectLoginGate(child: Shell(core: core, settings: settings)),
+      home: requireLogin
+          ? DucksConnectLoginGate(
+              core: core,
+              child: Shell(core: core, settings: settings),
+            )
+          : Shell(core: core, settings: settings),
     ),
   );
 }

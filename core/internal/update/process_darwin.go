@@ -16,7 +16,7 @@ import (
 	"github.com/duckworks/ducksconnect/core/internal/logx"
 )
 
-// On macOS the app is its bundle (Arman VPN.app), in the release's
+// On macOS the app is its bundle (DucksConnect.app), in the release's
 // tar.gz.
 func init() { thePackage = macPackage }
 

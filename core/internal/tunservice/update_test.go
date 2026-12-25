@@ -73,7 +73,7 @@ func TestABuildWithoutAKeyTakesNoUpdates(t *testing.T) {
 }
 
 func TestTheSignatureOfAMacAppsExecutableIsInItsResources(t *testing.T) {
-	app := filepath.Join("Applications", "Arman VPN.app", "Contents")
+	app := filepath.Join("Applications", "DucksConnect.app", "Contents")
 	for exe, want := range map[string]string{
 		filepath.Join(app, "MacOS", "ducksconnect-tun"): filepath.Join(app, "Resources", "ducksconnect-tun.sig"),
 		filepath.Join("opt", "ducksconnect-tun", "x"):   filepath.Join("opt", "ducksconnect-tun", "x.sig"),

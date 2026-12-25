@@ -1,15 +1,26 @@
-import 'dart:convert';
+import 'dart:async';
 
-import 'package:crypto/crypto.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
+import '../core/account_page.dart';
+import '../core/core_api.dart';
+import '../core/core_controller.dart';
+import '../core/models.dart';
+import 'signin_dialog.dart';
 import 'widgets.dart';
 
-/// Per-launch DucksConnect access step. The credentials are used locally
-/// only to derive the requested SHA-256 URL and are not persisted.
+/// Asked at every start of the app: the username and password lead to the
+/// user's page on the DucksConnect panel, and the Mozilla account on it is
+/// signed in. The accounts of the start before are removed first, so a
+/// revoked user is left with none.
 class DucksConnectLoginGate extends StatefulWidget {
-  const DucksConnectLoginGate({super.key, required this.child});
+  const DucksConnectLoginGate({
+    super.key,
+    required this.core,
+    required this.child,
+  });
 
+  final CoreController core;
   final Widget child;
 
   @override
@@ -35,42 +46,95 @@ class _DucksConnectLoginGateState extends State<DucksConnectLoginGate> {
     super.dispose();
   }
 
+  @override
+  void initState() {
+    super.initState();
+    _startLock = _lock()..ignore();
+  }
+
+  /// The lock of this start: a sign-in waits for it, so the two never
+  /// remove accounts at once.
+  late final Future<void> _startLock;
+
+  /// The core, once it answers.
+  Future<CoreApi> _api() async {
+    for (var i = 0; i < 100; i++) {
+      final api = widget.core.api;
+      if (api != null) return api;
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+    }
+    throw Exception('the core does not answer');
+  }
+
+  /// Turns the VPN off and forgets every account.
+  Future<void> _lock() async {
+    final api = await _api();
+    await api.setPower(false);
+    for (final account in (await api.accounts()).accounts) {
+      await api.removeAccount(account.id);
+    }
+    await widget.core.refresh(accountsToo: true);
+  }
+
+  Future<bool> _signIn(MozillaLogin login) async {
+    final api = await _api();
+    var state = await api.startSignIn(login.email, login.password);
+    while (!state.finished && state.step == SignInStep.working) {
+      await Future<void>.delayed(const Duration(seconds: 1));
+      state = await api.signInState(state.id);
+    }
+    if (!state.finished) {
+      // Mozilla asks for a code or a CAPTCHA.
+      if (!mounted) return false;
+      await showSignInDialog(context, widget.core, started: state);
+    }
+    return (await api.accounts()).accounts.isNotEmpty;
+  }
+
   Future<void> _continue() async {
     if (_opening) return;
-    final username = _username.text;
+    final username = _username.text.trim();
     final password = _password.text;
     final isFa = Localizations.localeOf(context).languageCode == 'fa';
-    if (username.trim().isEmpty || password.isEmpty) {
+    if (username.isEmpty || password.isEmpty) {
       setState(() => _error = isFa
           ? 'نام کاربری و رمز عبور را وارد کنید.'
           : 'Enter your username and password.');
       return;
     }
-
-    final hash = sha256.convert(utf8.encode('$username$password')).toString();
-    final url = 'https://ducks.gt.tc/vpn/$hash';
     setState(() {
       _opening = true;
       _error = null;
     });
 
+    String? error;
     try {
-      await openLink(context, url);
-      if (!mounted) return;
-      _password.clear();
-      setState(() {
-        _entered = true;
-        _opening = false;
-      });
+      await _startLock.catchError((Object _) {});
+      await _lock();
+      final login = await readAccountPage(accountPageUri(username, password));
+      if (login == null) {
+        error = isFa
+            ? 'ورود ممکن نشد. نام کاربری و رمز را بررسی کنید.'
+            : 'Sign-in failed. Check your username and password.';
+      } else if (!await _signIn(login)) {
+        error = isFa
+            ? 'اتصال به حساب ناموفق بود. دوباره تلاش کنید.'
+            : 'Could not sign in to the account. Try again.';
+      } else {
+        await widget.core.refresh(accountsToo: true);
+      }
     } catch (_) {
-      if (!mounted) return;
-      setState(() {
-        _opening = false;
-        _error = isFa
-            ? 'باز کردن صفحه ممکن نشد. اتصال اینترنت را بررسی کنید.'
-            : 'Could not open the account page. Check your connection.';
-      });
+      error = isFa
+          ? 'خطا در اتصال. اینترنت را بررسی کنید.'
+          : 'Connection error. Check your internet.';
     }
+    if (!mounted) return;
+    if (error == null) _password.clear();
+    setState(() {
+      _opening = false;
+      _entered = error == null;
+      _error = error;
+    });
   }
 
   InputDecoration _decoration({
@@ -133,8 +197,7 @@ class _DucksConnectLoginGateState extends State<DucksConnectLoginGate> {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Icon(Icons.flutter_dash_rounded,
-                          size: 62, color: _navy),
+                      const Center(child: AppLogo(size: 72)),
                       const SizedBox(height: 12),
                       const Text(
                         'DucksConnect',
@@ -224,14 +287,6 @@ class _DucksConnectLoginGateState extends State<DucksConnectLoginGate> {
                             ),
                           ),
                         ),
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        isFa
-                            ? 'صفحه حساب در مرورگر باز می‌شود. ورود به حساب سرویس را خودتان انجام دهید.'
-                            : 'Your account page opens in the browser. Complete the service sign-in yourself.',
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(color: Color(0xFF536575), fontSize: 12),
                       ),
                       const SizedBox(height: 10),
                       const Text(

@@ -93,7 +93,7 @@ BEGIN
             VALUE "FileDescription", "DucksConnect" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "ducksconnect" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 Arman" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 DucksConnect" "\0"
             VALUE "OriginalFilename", "DucksConnect.exe" "\0"
             VALUE "ProductName", "DucksConnect" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"

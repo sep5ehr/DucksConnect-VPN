@@ -1,6 +1,6 @@
 # Builds the Windows app and its core and puts them over the installed copy
 # (the Setup's per-user install, in the folder chosen at install time; by
-# default %LOCALAPPDATA%\Programs\Arman VPN), to try a change
+# default %LOCALAPPDATA%\Programs\DucksConnect), to try a change
 # without making and running an installer:
 # - a running copy is closed first: the app by its process id, after which
 #   its core restores the system proxy and exits, as when the app quits;
@@ -10,7 +10,7 @@
 #   was connected;
 # - an installed TUN service is asked to replace itself with the new one,
 #   which it does when the build is signed with its key (the developer key
-#   in ARMAN_VPN_SIGNING_KEY_FILE; scripts\signing-key.ps1). The core gets
+#   in DUCKSCONNECT_SIGNING_KEY_FILE; scripts\signing-key.ps1). The core gets
 #   the same key: the app then installs only updates signed with it.
 # The version is "major.minor.patch" from app\pubspec.yaml, or -AppVersion: an
 # older one makes the app find the latest release as an update, to try the
@@ -27,12 +27,12 @@ $version = $match.Matches[0].Groups[1].Value
 if ($AppVersion) { $version = $AppVersion }
 
 # The install folder, from the Setup's uninstall entry (AppId in
-# app\windows\installer\arman-vpn.iss).
+# app\windows\installer\ducksconnect.iss).
 $uninstallKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{6F3A2C1E-9B4D-4E7A-8C21-5D0F7B9E4A63}_is1'
 $dir = (Get-ItemProperty $uninstallKey -ErrorAction SilentlyContinue).InstallLocation
-if (-not $dir) { throw 'Arman VPN is not installed for this user; run the Setup once' }
+if (-not $dir) { throw 'DucksConnect is not installed for this user; run the Setup once' }
 $dir = $dir.TrimEnd('\')
-$appExe = "$dir\arman-vpn.exe"
+$appExe = "$dir\ducksconnect.exe"
 $dataDir = "$dir\user-data"
 
 # The same build as scripts\build-windows.ps1, the core into app\build.
@@ -55,8 +55,8 @@ try {
     $env:APP_VERSION = $version
     go generate ./cmd/ducksconnect-core
     if ($LASTEXITCODE -ne 0) { throw 'go generate failed' }
-    $ldflags = "-s -w -X github.com/armanlife/arman-vpn-client/core/internal/version.Current=$version"
-    if ($public) { $ldflags += " -X github.com/armanlife/arman-vpn-client/core/internal/signing.Key=$public" }
+    $ldflags = "-s -w -X github.com/sep5ehr/DucksConnect-VPN/core/internal/version.Current=$version"
+    if ($public) { $ldflags += " -X github.com/sep5ehr/DucksConnect-VPN/core/internal/signing.Key=$public" }
     # Optional local build settings (scripts\build-local.ps1), the same seam
     # scripts\build-windows.ps1 uses, so the copy put over an installed one
     # is the same build as a release and not a plainer one. Without that file
@@ -162,7 +162,7 @@ Write-Host "Installed $version in $dir"
 # app's core asks only when the service is older, and a test build keeps
 # the version. It refuses a build its key did not sign (then install it
 # again: core\ducksconnect-tun.exe install, with the administrator prompt).
-if (Get-Service ArmanVPNTun -ErrorAction SilentlyContinue) {
+if (Get-Service DucksConnectTun -ErrorAction SilentlyContinue) {
     $p = Start-Process -FilePath "$dir\core\ducksconnect-tun.exe" -ArgumentList update -Wait -PassThru -NoNewWindow -RedirectStandardError "$coreOut\tun-update.txt"
     $why = (Get-Content "$coreOut\tun-update.txt" -Raw -ErrorAction SilentlyContinue)
     if ($p.ExitCode -eq 0) { Write-Host 'The TUN service updated itself' }
