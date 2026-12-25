@@ -13,6 +13,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  # The repository uses SHA-256 object names.
+  GIT_DEFAULT_HASH: sha256
   FLUTTER_VERSION: 3.50.2
   GOMOBILE_VERSION: v0.0.0-20260908204917-8b95e45f8d3e
 
@@ -23,6 +25,8 @@ jobs:
       version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
       - id: version
         name: Read app version
         run: |
@@ -34,6 +38,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
       - uses: actions/setup-go@v5
         with:
           go-version-file: core/go.mod
@@ -51,10 +57,10 @@ jobs:
   windows:
     needs: prepare
     runs-on: windows-latest
-    env:
-      GIT_DEFAULT_HASH: sha256
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
       - uses: actions/setup-go@v5
         with:
           go-version-file: core/go.mod
@@ -87,10 +93,10 @@ jobs:
   android:
     needs: prepare
     runs-on: ubuntu-24.04
-    env:
-      GIT_DEFAULT_HASH: sha256
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
       - uses: actions/setup-go@v5
         with:
           go-version-file: core/go.mod
