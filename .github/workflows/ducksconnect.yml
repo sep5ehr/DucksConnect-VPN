@@ -1,0 +1,205 @@
+name: DucksConnect build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ducksconnect-build-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  FLUTTER_VERSION: 3.50.2
+  GOMOBILE_VERSION: v0.0.0-20260908204917-8b95e45f8d3e
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    outputs:
+      source_sha: ${{ steps.commit.outputs.sha }}
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Import upstream source and apply DucksConnect branding
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/armanlife/arman-vpn-client.git "$RUNNER_TEMP/upstream"
+          rsync -a --delete --exclude='.git' --exclude='.github/workflows/*' "$RUNNER_TEMP/upstream/" ./
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, re
+
+          def edit(path, fn):
+              p = Path(path)
+              if p.exists():
+                  old = p.read_text(encoding="utf-8")
+                  new = fn(old)
+                  if new != old:
+                      p.write_text(new, encoding="utf-8")
+
+          # Keep the upstream license and notices; rebrand only product-facing
+          # identifiers. The Go module path stays upstream to avoid breaking imports.
+          edit("README.md", lambda s: s.replace("Arman VPN", "DucksConnect").replace("armanlife/arman-vpn-client", "sep5ehr/DucksConnect-VPN"))
+          edit("app/pubspec.yaml", lambda s: s.replace("name: arman_vpn", "name: ducks_connect").replace("Cross-platform shell for the Go VPN core", "DucksConnect VPN client"))
+          edit("app/lib/app_info.dart", lambda s: s.replace("armanlife/arman-vpn-client", "sep5ehr/DucksConnect-VPN")
+               .replace("https://raw.githubusercontent.com/arman-org/update-manifests/main/arman-vpn-client/updates.json",
+                        "https://raw.githubusercontent.com/sep5ehr/DucksConnect-VPN/main/.github/updates.json")
+               .replace("https://cdn.jsdelivr.net/gh/arman-org/update-manifests@main/arman-vpn-client/updates.json",
+                        "https://cdn.jsdelivr.net/gh/sep5ehr/DucksConnect-VPN@main/.github/updates.json"))
+          edit("app/lib/ui/app.dart", lambda s: s.replace("0xFF5B5BD6", "0xFFFFD93D")
+               .replace("0xFF111218", "0xFF0D1720").replace("0xFFF5F5FA", "0xFFFFFDF5")
+               .replace("0xFF1A1B23", "0xFF1A2B3C").replace("0xFF15161D", "0xFF132231")
+               .replace("0xFFECECF4", "0xFFFFF4D6"))
+          edit("app/lib/ui/widgets.dart", lambda s: s.replace("0xFF141B3D", "0xFF1A2B3C")
+               .replace("0xFF070A18", "0xFF0D1720").replace("0xFF10D9A0", "0xFF4CAF50")
+               .replace("0xFFFFB547", "0xFFFF8C42").replace("0xFFFF5C7A", "0xFFE74C3C")
+               .replace("0xFF7C83FF", "0xFFFFD93D").replace("0xFF9AA3C7", "0xFFD8E1E8"))
+          for p in Path("app/lib/l10n").glob("*.arb"):
+              edit(p, lambda s: re.sub(r'("appTitle"\s*:\s*)"[^"]*"', r'\1"DucksConnect"', s))
+          edit("app/android/app/build.gradle.kts", lambda s: s.replace("com.arman.firefoxvpn", "com.duckworks.ducksconnect")
+               .replace("com/arman/firefoxvpn", "com/duckworks/ducksconnect"))
+          edit("app/android/app/src/main/AndroidManifest.xml", lambda s: s.replace('android:label="Arman VPN"', 'android:label="DucksConnect"'))
+          edit("app/windows/runner/Runner.rc", lambda s: s.replace('"Arman VPN"', '"DucksConnect"')
+               .replace('"arman-vpn"', '"ducksconnect"').replace('"arman-vpn.exe"', '"DucksConnect.exe"')
+               .replace('"Arman"', '"DuckWorks"'))
+          edit("app/linux/CMakeLists.txt", lambda s: s.replace('set(BINARY_NAME "arman-vpn")', 'set(BINARY_NAME "ducksconnect")')
+               .replace('set(APPLICATION_ID "com.arman.firefoxvpn")', 'set(APPLICATION_ID "com.duckworks.ducksconnect")'))
+          iss = Path("app/windows/installer/arman-vpn.iss")
+          if iss.exists():
+              edit(iss, lambda s: s.replace("Arman VPN", "DucksConnect").replace("Arman-VPN", "DucksConnect"))
+          # Remove the upstream's own build workflows: this repository has
+          # its own workflow, while retaining upstream composite build actions.
+          wf = Path(".github/workflows")
+          if wf.exists():
+              for p in wf.iterdir():
+                  if p.name != "ducksconnect.yml":
+                      if p.is_file(): p.unlink()
+          # Build metadata must exist for the app's updater. It is intentionally
+          # pinned to this project's own repository, not the upstream release feed.
+          Path(".github/updates.json").write_text(
+              json.dumps({"android":"0.0.0","windows":"0.0.0","linux":"0.0.0","macos":"0.0.0"}, indent=2)+"\n",
+              encoding="utf-8")
+          PY
+          # Add a short project-specific README while preserving the upstream
+          # GPL license file and source attribution.
+          cat > README.md <<'EOF'
+          # DucksConnect
+
+          DucksConnect is an independent VPN client derived from the open-source Arman VPN client.
+
+          It is not made, owned, sponsored, or endorsed by Mozilla, Fastly, or the upstream authors, and is not affiliated with Mozilla. It relies on upstream services and does not provide VPN infrastructure or guarantee any monthly data allowance.
+
+          The upstream GPL-3.0 license and required notices are retained.
+          EOF
+      - id: version
+        name: Read app version
+        run: |
+          v="$(sed -n 's/^version:[[:space:]]*\([0-9]*\.[0-9]*\.[0-9]*\).*/\1/p' app/pubspec.yaml)"
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+      - id: commit
+        name: Commit imported source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Import upstream VPN source with DucksConnect branding"
+            git push origin HEAD:main
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          fi
+
+  windows:
+    needs: prepare
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.source_sha }}
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: core/go.mod
+          cache-dependency-path: core/go.sum
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+      - name: WARP engine
+        uses: ./.github/actions/warp-engine
+        with:
+          platforms: windows-x86_64.zip=windows-x64
+      - name: Build Windows installer
+        shell: pwsh
+        run: |
+          ./scripts/build-windows.ps1
+          $setup = Get-ChildItem dist -Filter '*Windows-Setup-x64.exe' | Select-Object -First 1
+          if (-not $setup) { throw 'Windows installer was not produced' }
+          Copy-Item $setup.FullName dist/DucksConnect.exe -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DucksConnect-Windows
+          path: dist/DucksConnect.exe
+          if-no-files-found: error
+          retention-days: 30
+
+  android:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.source_sha }}
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: core/go.mod
+          cache-dependency-path: core/go.sum
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Install Android NDK and gomobile
+        run: |
+          ndk="$(sed -n 's/.*ndkVersion = "\(.*\)".*/\1/p' app/android/app/build.gradle.kts)"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$ndk" >/dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$ndk" >> "$GITHUB_ENV"
+          go install "golang.org/x/mobile/cmd/gomobile@$GOMOBILE_VERSION" "golang.org/x/mobile/cmd/gobind@$GOMOBILE_VERSION"
+      - name: WARP engine
+        uses: ./.github/actions/warp-engine
+        with:
+          platforms: android-arm64-v8a.tar.gz=android-arm64-v8a android-armeabi-v7a.tar.gz=android-armeabi-v7a android-x86_64.tar.gz=android-x86_64
+      - name: Build Android APK
+        run: |
+          v="${{ needs.prepare.outputs.version }}"
+          mkdir -p app/android/app/libs
+          flags="-s -w -X github.com/armanlife/arman-vpn-client/core/internal/version.Current=$v"
+          (cd core && gomobile bind -target=android -androidapi 24 -trimpath -ldflags "$flags" -o ../app/android/app/libs/core.aar ./mobile)
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            install -D -m 0755 "third_party/aether/android-$abi/aether" "app/android/app/src/main/jniLibs/$abi/libaether.so"
+          done
+          cd app
+          flutter pub get
+          flutter build apk --release --dart-define=APP_VERSION="$v"
+          mkdir -p ../dist
+          cp build/app/outputs/flutter-apk/app-release.apk ../dist/DucksConnect.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DucksConnect-Android
+          path: dist/DucksConnect.apk
+          if-no-files-found: error
+          retention-days: 30
