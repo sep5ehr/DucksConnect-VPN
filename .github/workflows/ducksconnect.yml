@@ -66,6 +66,16 @@ jobs:
           edit("app/android/app/build.gradle.kts", lambda s: s.replace("com.arman.firefoxvpn", "com.duckworks.ducksconnect")
                .replace("com/arman/firefoxvpn", "com/duckworks/ducksconnect"))
           edit("app/android/app/src/main/AndroidManifest.xml", lambda s: s.replace('android:label="Arman VPN"', 'android:label="DucksConnect"'))
+          # The Android package name is shared by Kotlin classes, manifest
+          # components, JNI registration, and the Gradle namespace.
+          for base in (Path("app/android/app/src/main"),):
+              for p in base.rglob("*"):
+                  if p.is_file() and p.suffix in (".kt", ".java", ".xml", ".cpp", ".h", ".mk"):
+                      edit(p, lambda s: s.replace("com.arman.firefoxvpn", "com.duckworks.ducksconnect")
+                           .replace("com/arman/firefoxvpn", "com/duckworks/ducksconnect"))
+          # Keep Dart package imports in sync with the pubspec package name.
+          for p in Path("app").rglob("*.dart"):
+              edit(p, lambda s: s.replace("package:arman_vpn/", "package:ducks_connect/"))
           edit("app/windows/runner/Runner.rc", lambda s: s.replace('"Arman VPN"', '"DucksConnect"')
                .replace('"arman-vpn"', '"ducksconnect"').replace('"arman-vpn.exe"', '"DucksConnect.exe"')
                .replace('"Arman"', '"DuckWorks"'))
