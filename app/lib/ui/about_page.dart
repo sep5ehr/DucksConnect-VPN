@@ -158,7 +158,7 @@ class _AboutPageState extends State<AboutPage> {
                   ),
                 ],
               ),
-              if (Platform.isAndroid) ...[
+              if (Platform.isAndroid && !managedApp) ...[
                 const Divider(height: 24),
                 Row(
                   children: [

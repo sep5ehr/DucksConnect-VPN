@@ -170,3 +170,14 @@ int _g2d(int gy, int gm, int gd) {
   if (leap == -1) leap = 4;
   return (leap: leap, march: march);
 }
+
+/// Text of the core (errors, log lines) without the service's own names.
+String debrand(String text) => text
+    .replaceAll(
+      RegExp(
+        r'[a-z0-9.-]*(mozilla\.(org|com|net)|firefox\.com|fastly-masque\.net)',
+        caseSensitive: false,
+      ),
+      'account-server',
+    )
+    .replaceAll(RegExp('mozilla|firefox', caseSensitive: false), 'DucksConnect');

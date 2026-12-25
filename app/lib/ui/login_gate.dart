@@ -8,6 +8,7 @@ import '../core/android_core.dart';
 import '../core/core_api.dart';
 import '../core/core_controller.dart';
 import '../core/models.dart';
+import 'format.dart';
 import 'signin_dialog.dart';
 import 'widgets.dart';
 
@@ -76,6 +77,14 @@ class _DucksConnectLoginGateState extends State<DucksConnectLoginGate> {
     await (await _api()).setPower(false);
   }
 
+  /// Removes the saved account of a user whose subscription has ended.
+  Future<void> _forget() async {
+    final api = await _api();
+    for (final account in (await api.accounts()).accounts) {
+      await api.removeAccount(account.id);
+    }
+  }
+
   /// Signs the core into the account on the user's page. An account the
   /// core already holds is kept, so a start does not sign in anew (which can
   /// ask for a code sent to the account's email). Every other account is
@@ -126,23 +135,34 @@ class _DucksConnectLoginGateState extends State<DucksConnectLoginGate> {
     String? error;
     try {
       await _startLock.catchError((Object _) {});
-      final login = await readAccountPage(accountPageUri(username, password));
-      if (login == null) {
-        error = isFa
-            ? 'ورود ممکن نشد. نام کاربری و رمز را بررسی کنید.'
-            : 'Sign-in failed. Check your username and password.';
-      } else {
-        final why = await _signIn(login);
-        if (why == null) {
-          if (Platform.isAndroid) await AndroidCore.setUnlocked(true);
-          await widget.core.refresh(accountsToo: true);
-        } else {
+      final page = await readAccountPage(accountPageUri(username, password));
+      switch (page.status) {
+        case PanelStatus.notFound:
           error = isFa
-              ? 'اتصال به حساب ناموفق بود. دوباره تلاش کنید.'
-              : 'Could not sign in to the account. Try again.';
-          // The core's reason, for whoever runs the panel.
-          if (why.isNotEmpty) error = '$error\n$why';
-        }
+              ? 'همچین کاربری پیدا نشد. نام کاربری، رمز و اینترنت را بررسی کنید.'
+              : 'No such user. Check the username, password and internet.';
+        case PanelStatus.inactive:
+          await _forget();
+          error = isFa
+              ? 'این کاربر غیر فعال است.'
+              : 'This user is not active.';
+        case PanelStatus.expired:
+          await _forget();
+          error = isFa
+              ? 'این کاربر منقضی شده است.'
+              : 'This user has expired.';
+        case PanelStatus.ok:
+          final why = await _signIn(page.login!);
+          if (why == null) {
+            if (Platform.isAndroid) await AndroidCore.setUnlocked(true);
+            await widget.core.refresh(accountsToo: true);
+          } else {
+            error = isFa
+                ? 'اتصال به حساب ناموفق بود. دوباره تلاش کنید.'
+                : 'Could not sign in to the account. Try again.';
+            // The core's reason, for whoever runs the panel.
+            if (why.isNotEmpty) error = '$error\n${debrand(why)}';
+          }
       }
     } catch (_) {
       error = isFa

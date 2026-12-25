@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
+import '../app_info.dart';
 import '../core/android_core.dart';
 import '../core/core_api.dart';
 import '../core/core_controller.dart';
@@ -271,7 +272,7 @@ class _SignInDialogState extends State<_SignInDialog> {
             onPressed: _close,
             child: Text(failed ? l.close : l.cancel),
           ),
-          if (noPassword)
+          if (noPassword && !managedApp)
             FilledButton.icon(
               onPressed: () => openLink(context, firefoxAccountSetPasswordUrl),
               icon: const Icon(Icons.open_in_new_rounded, size: 18),
@@ -368,7 +369,7 @@ class _SignInDialogState extends State<_SignInDialog> {
               _ErrorBox(_problem(l, _formProblem, _formProblemText)),
             ],
             // No Firefox Account has this email: how to make one.
-            if (_formProblem == SignInError.noAccount) ...[
+            if (_formProblem == SignInError.noAccount && !managedApp) ...[
               const SizedBox(height: 12),
               Text(
                 l.signInNoAccountHint,

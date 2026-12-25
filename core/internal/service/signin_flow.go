@@ -483,7 +483,7 @@ func signInFailure(err error) signInProblem {
 	case 114:
 		return signInProblem{signInThrottled, "Too many attempts. Wait a while and try again."}
 	case 210: // UNABLE_TO_LOGIN_NO_PASSWORD_SET: made with Google or Apple sign-in
-		return signInProblem{signInNoPassword, "This account has no password: it was made with Google or Apple sign-in. Set one on accounts.firefox.com (Forgot password), then sign in with it."}
+		return signInProblem{signInNoPassword, "This account has no password: it was made with Google or Apple sign-in. Set one with Forgot password, then sign in with it."}
 	case 127:
 		return signInProblem{signInUnblockRejected, "The unblock code was not accepted."}
 	}

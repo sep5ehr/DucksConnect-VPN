@@ -8,6 +8,7 @@ import 'package:webview_flutter/webview_flutter.dart' as wf;
 import 'package:webview_windows/webview_windows.dart' as ww;
 
 import '../app_settings.dart';
+import '../app_info.dart';
 import '../core/android_core.dart';
 import '../core/core_api.dart';
 import '../core/core_controller.dart';
@@ -36,7 +37,10 @@ Future<void> startAddAccount(
   AppSettings settings, {
   String email = '',
 }) async {
-  if (settings.signInMethod == SignInMethod.browser && browserSignInSupported) {
+  // The managed app never shows the service's own sign-in page.
+  if (!managedApp &&
+      settings.signInMethod == SignInMethod.browser &&
+      browserSignInSupported) {
     await _openBrowserSignIn(
       Navigator.of(context, rootNavigator: true),
       core,

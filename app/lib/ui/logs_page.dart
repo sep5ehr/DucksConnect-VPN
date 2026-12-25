@@ -313,7 +313,7 @@ class _LogsPageState extends State<LogsPage> {
     final time = t == null
         ? ''
         : '${formatTime(t)}:${t.second.toString().padLeft(2, '0')}';
-    return '$time ${e.level.padRight(5)} ${e.message}';
+    return '$time ${e.level.padRight(5)} ${debrand(e.message)}';
   }
 
   @override
@@ -429,7 +429,7 @@ class _LogLine extends StatelessWidget {
               text: '${e.level.padRight(5)}  ',
               style: TextStyle(color: color, fontWeight: FontWeight.w700),
             ),
-            TextSpan(text: e.message),
+            TextSpan(text: debrand(e.message)),
           ],
         ),
       ),

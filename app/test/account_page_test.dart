@@ -1,4 +1,5 @@
 import 'package:ducks_connect/core/account_page.dart';
+import 'package:ducks_connect/ui/format.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -16,15 +17,28 @@ void main() {
       // Android quotes a string.
       '"a%40example.com|p%20%7C%22w"',
     ]) {
-      final login = parseAccountPage(result)!;
-      expect(login.email, 'a@example.com');
-      expect(login.password, 'p |"w');
+      final page = parseAccountPage(result)!;
+      expect(page.status, PanelStatus.ok);
+      expect(page.login!.email, 'a@example.com');
+      expect(page.login!.password, 'p |"w');
     }
   });
 
-  test('no account is no account', () {
-    for (final result in ['', '""', 'null', 'a|', '|b', null]) {
+  test('a stopped or expired user is told apart', () {
+    expect(parseAccountPage('inactive')!.status, PanelStatus.inactive);
+    expect(parseAccountPage('"expired"')!.status, PanelStatus.expired);
+  });
+
+  test('nothing to tell yet', () {
+    for (final result in ['', '""', 'none', '"none"', 'a|', '|b', null]) {
       expect(parseAccountPage(result), isNull);
     }
+  });
+
+  test('the core\'s text is shown without the service\'s names', () {
+    expect(
+      debrand('Mozilla refused; GET https://vpn.mozilla.org/api'),
+      'DucksConnect refused; GET https://account-server/api',
+    );
   });
 }

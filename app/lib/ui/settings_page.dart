@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import '../app_settings.dart';
+import '../app_info.dart';
 import '../core/android_core.dart';
 import '../core/core_api.dart';
 import '../core/core_controller.dart';
@@ -2023,6 +2024,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 listen: appListen,
                 onChange: () => _changePort(appListen, _core.setAppPort),
               ),
+              if (!managedApp)
               _Row(
                 icon: Icons.dashboard_outlined,
                 label: l.webDashboard,
