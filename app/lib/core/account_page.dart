@@ -3,12 +3,13 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
+import 'package:flutter/foundation.dart';
 import 'package:webview_flutter/webview_flutter.dart' as wf;
 import 'package:webview_windows/webview_windows.dart' as ww;
 
 /// The DucksConnect panel. Each user has a page at `<panel>/<hash>`, where
 /// hash is SHA-256(username + password), with no separator. The page holds
-/// the Mozilla account in two lines, the email and then the password:
+/// the account in two lines, the email and then the password:
 ///
 ///     <main id="source-content">
 ///       <div class="source-line">user@example.com</div>
@@ -18,8 +19,8 @@ import 'package:webview_windows/webview_windows.dart' as ww;
 /// Removing the page (or the lines) revokes the user at the app's next start.
 const accountPanel = 'https://ducks.gt.tc/vpn';
 
-class MozillaLogin {
-  const MozillaLogin(this.email, this.password);
+class AccountLogin {
+  const AccountLogin(this.email, this.password);
 
   final String email;
   final String password;
@@ -45,7 +46,9 @@ const _readScript = '''
 })()
 ''';
 
-MozillaLogin? _parse(Object? result) {
+/// The account in what the page's script handed back; null for none.
+@visibleForTesting
+AccountLogin? parseAccountPage(Object? result) {
   // Android hands a JavaScript string back quoted, as JSON.
   var text = '$result';
   if (text.startsWith('"') && text.endsWith('"')) {
@@ -53,18 +56,18 @@ MozillaLogin? _parse(Object? result) {
   }
   final parts = text.split('|');
   if (parts.length != 2 || parts[0].isEmpty || parts[1].isEmpty) return null;
-  return MozillaLogin(
+  return AccountLogin(
     Uri.decodeComponent(parts[0]),
     Uri.decodeComponent(parts[1]),
   );
 }
 
-Future<MozillaLogin?> _poll(Future<Object?> Function() run) async {
+Future<AccountLogin?> _poll(Future<Object?> Function() run) async {
   final deadline = DateTime.now().add(const Duration(seconds: 25));
   while (DateTime.now().isBefore(deadline)) {
     await Future<void>.delayed(const Duration(milliseconds: 700));
     try {
-      final login = _parse(await run());
+      final login = parseAccountPage(await run());
       if (login != null) return login;
     } on Exception {
       // The page is still loading or reloading.
@@ -78,7 +81,7 @@ Future<MozillaLogin?> _poll(Future<Object?> Function() run) async {
 ///
 /// A hidden web view is used because free hosts may answer a plain request
 /// with a script that only a browser can pass.
-Future<MozillaLogin?> readAccountPage(Uri page) async {
+Future<AccountLogin?> readAccountPage(Uri page) async {
   if (Platform.isAndroid || Platform.isMacOS) {
     final view = wf.WebViewController();
     await view.setJavaScriptMode(wf.JavaScriptMode.unrestricted);
@@ -103,7 +106,7 @@ Future<MozillaLogin?> readAccountPage(Uri page) async {
 }
 
 /// Linux has no web view here: a plain request, reading the two lines.
-Future<MozillaLogin?> _readPlain(Uri page) async {
+Future<AccountLogin?> _readPlain(Uri page) async {
   final client = HttpClient()..connectionTimeout = const Duration(seconds: 15);
   try {
     final response = await (await client.getUrl(page)).close();
@@ -115,7 +118,7 @@ Future<MozillaLogin?> _readPlain(Uri page) async {
         .where((line) => line.isNotEmpty)
         .toList();
     if (lines.length < 2 || lines[0].indexOf('@') < 1) return null;
-    return MozillaLogin(lines[0], lines[1]);
+    return AccountLogin(lines[0], lines[1]);
   } finally {
     client.close(force: true);
   }

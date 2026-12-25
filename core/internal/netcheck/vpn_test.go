@@ -15,8 +15,8 @@ func TestInsideVPN(t *testing.T) {
 	t.Cleanup(func() { detailsURL = old })
 	for body, want := range map[string]bool{
 		`{"ip":"151.101.1.1","asn":54113,"isp":"DucksConnect","organization":"DucksConnect","asn_organization":"FASTLY"}`: true,
-		`{"ip":"151.101.1.1","isp":"DucksConnect, Inc."}`:                                                                 true,
-		`{"ip":"5.200.200.200","asn":58224,"isp":"Iran Telecommunication Company PJS"}`:                                   false,
+		`{"ip":"151.101.1.1","isp":"Fastly, Inc."}`:                                     true,
+		`{"ip":"5.200.200.200","asn":58224,"isp":"Iran Telecommunication Company PJS"}`: false,
 		`not json`: false,
 	} {
 		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {

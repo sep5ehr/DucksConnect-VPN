@@ -21,8 +21,9 @@ class QuickTile : TileService() {
         super.onClick()
         if (CoreService.on) {
             CoreService.turnOff(this)
-        } else if (CoreService.usesVpn(this) && VpnService.prepare(this) != null) {
-            // The VPN permission is asked in the app.
+        } else if (!CoreService.unlocked ||
+                (CoreService.usesVpn(this) && VpnService.prepare(this) != null)) {
+            // The sign-in and the VPN permission are asked in the app.
             openApp()
         } else {
             try {

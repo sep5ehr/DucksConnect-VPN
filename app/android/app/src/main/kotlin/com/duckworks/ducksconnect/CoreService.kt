@@ -245,6 +245,11 @@ class CoreService : VpnService() {
             return START_STICKY
         }
         startInForeground()
+        // Android's always-on VPN must not get past the sign-in.
+        if (intent?.action == VpnService.SERVICE_INTERFACE && !unlocked) {
+            turnOff(this)
+            return START_NOT_STICKY
+        }
         // Started by turnOn, or again by the system after it ended the
         // process: either way the VPN is on.
         startCore(this, on = true)
@@ -678,6 +683,13 @@ class CoreService : VpnService() {
         /** The core was last told that no network is connected. */
         @Volatile
         private var reportedDown = false
+
+        /**
+         * The user signed in since this process started. Until then only
+         * the app, after its sign-in, turns the VPN on.
+         */
+        @Volatile
+        var unlocked = false
 
         /** The VPN is on: the service runs. */
         @Volatile

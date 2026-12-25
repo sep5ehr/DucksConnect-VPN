@@ -2,11 +2,11 @@
 // API relay for the VPN client, as one PHP file (PHP 7.3 or later, with
 // the curl extension, on any host that serves HTTPS).
 //
-// When Mozilla's sign-in, Guardian, or server list cannot be reached from
+// When the account server's sign-in, Guardian, or server list cannot be reached from
 // your network, the client sends those requests (never the VPN traffic)
 // through this relay: upload the file, then set its URL in the app's
-// Settings > Connection > "If Mozilla is blocked" > "Cloudflare Worker" (the
-// dashboard's Settings > "If Mozilla is blocked"), for example
+// Settings > Connection > "If sign-in is blocked" > "Cloudflare Worker" (the
+// dashboard's Settings > "If sign-in is blocked"), for example
 // https://example.com/relay.php?secret=SECRET
 // Opened in a browser, the URL shows whether the relay works.
 //
@@ -48,8 +48,8 @@ function ends_with($text, $suffix)
 function page($state)
 {
     $states = [
-        'works' => [200, '#10b981', '✓ Working', 'Your relay is ready', "Put this page's address in Arman VPN:",
-            ['Settings', 'Connection', 'If Mozilla is blocked', 'Cloudflare Worker']],
+        'works' => [200, '#10b981', '✓ Working', 'Your relay is ready', "Put this page's address in DucksConnect:",
+            ['Settings', 'Connection', 'If sign-in is blocked', 'Cloudflare Worker']],
         'wrong' => [403, '#ef4444', '✗ Wrong secret', 'This address has no secret, or the wrong one',
             'It must end in <code>?secret=</code> followed by the $SECRET set in the file.', []],
         'unset' => [503, '#f59e0b', '⚠ Not set up', 'Set a secret first',
@@ -61,7 +61,7 @@ function page($state)
     header('Content-Type: text/html; charset=utf-8');
     echo <<<HTML
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Arman VPN relay</title>
+<title>DucksConnect relay</title>
 <style>
 :root{--bg:#eef0fb;--card:#fff;--text:#1d2040;--muted:#5d6385;--accent:#5b5bd6;--c:$color}
 @media (prefers-color-scheme:dark){:root{--bg:#0b0e1f;--card:#151a35;--text:#eef0ff;--muted:#9aa3c7;--accent:#8b8ff8}}
@@ -84,7 +84,7 @@ code{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--acc
 background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent)}
 .path i{color:var(--muted);font-style:normal}
 </style>
-<div class="card"><div class="brand"><span class="dot"></span>Arman VPN relay</div>
+<div class="card"><div class="brand"><span class="dot"></span>DucksConnect relay</div>
 <span class="badge">$badge</span><h1>$title</h1><p>$text</p>$path</div></html>
 HTML;
     exit;
@@ -108,7 +108,7 @@ if ($probe) {
     }
     header('Content-Type: application/json');
     header('Cache-Control: no-store');
-    echo json_encode(['relay' => 'arman-vpn', 'version' => 1, 'ready' => true]);
+    echo json_encode(['relay' => 'ducksconnect', 'version' => 1, 'ready' => true]);
     exit;
 }
 if ($browser) {

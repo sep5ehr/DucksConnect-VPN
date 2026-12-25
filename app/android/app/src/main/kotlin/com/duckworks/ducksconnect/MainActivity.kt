@@ -110,6 +110,10 @@ class MainActivity : FlutterActivity() {
                 "dataDir" -> result.success(CoreService.dataDir(this).absolutePath)
                 "startCore" -> result.success(CoreService.startCore(this, on = false))
                 "dashboardAddress" -> result.success(mobile.Mobile.dashboardAddress())
+                "setUnlocked" -> {
+                    CoreService.unlocked = call.argument<Boolean>("unlocked") == true
+                    result.success(null)
+                }
                 "setOn" -> {
                     if (call.argument<Boolean>("on") != true) {
                         CoreService.turnOff(this)

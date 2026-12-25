@@ -1,10 +1,10 @@
 // API relay for the VPN client, as a Cloudflare Worker.
 //
-// When Mozilla's sign-in, Guardian, or server list cannot be reached from
+// When the account server's sign-in, Guardian, or server list cannot be reached from
 // your network, the client sends those requests (never the VPN traffic)
 // through this relay: set its URL in the app's Settings > Connection >
-// "If Mozilla is blocked" > "Cloudflare Worker" (the dashboard's Settings >
-// "If Mozilla is blocked"), for example https://relay.NAME.workers.dev/?secret=SECRET
+// "If sign-in is blocked" > "Cloudflare Worker" (the dashboard's Settings >
+// "If sign-in is blocked"), for example https://relay.NAME.workers.dev/?secret=SECRET
 // Opened in a browser, the URL shows whether the relay works.
 //
 // The client asks for /?url=<target>; the relay sends the same method,
@@ -39,8 +39,8 @@ const STATES = {
   works: {
     status: 200, color: "#10b981", badge: "✓ Working",
     title: "Your relay is ready",
-    text: "Put this page's address in Arman VPN:",
-    path: ["Settings", "Connection", "If Mozilla is blocked", "Cloudflare Worker"],
+    text: "Put this page's address in DucksConnect:",
+    path: ["Settings", "Connection", "If sign-in is blocked", "Cloudflare Worker"],
   },
   wrong: {
     status: 403, color: "#ef4444", badge: "✗ Wrong secret",
@@ -58,7 +58,7 @@ function page(state) {
   const s = STATES[state];
   const path = s.path ? `<div class="path">${s.path.map((p) => `<span>${p}</span>`).join("<i>›</i>")}</div>` : "";
   const html = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Arman VPN relay</title>
+<title>DucksConnect relay</title>
 <style>
 :root{--bg:#eef0fb;--card:#fff;--text:#1d2040;--muted:#5d6385;--accent:#5b5bd6;--c:${s.color}}
 @media (prefers-color-scheme:dark){:root{--bg:#0b0e1f;--card:#151a35;--text:#eef0ff;--muted:#9aa3c7;--accent:#8b8ff8}}
@@ -81,7 +81,7 @@ code{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--acc
 background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent)}
 .path i{color:var(--muted);font-style:normal}
 </style>
-<div class="card"><div class="brand"><span class="dot"></span>Arman VPN relay</div>
+<div class="card"><div class="brand"><span class="dot"></span>DucksConnect relay</div>
 <span class="badge">${s.badge}</span><h1>${s.title}</h1><p>${s.text}</p>${path}</div></html>`;
   return new Response(html, { status: s.status, headers: { "Content-Type": "text/html; charset=utf-8" } });
 }
@@ -90,7 +90,7 @@ background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent)}
 // Cloudflare quota/availability errors cannot produce this success body.
 function health() {
   return new Response(JSON.stringify({
-    relay: "arman-vpn", version: 1, ready: true,
+    relay: "ducksconnect", version: 1, ready: true,
   }), {
     status: 200,
     headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
@@ -139,7 +139,7 @@ export default {
       const responseHeaders = new Headers(upstream.headers);
       // Distinguish a forwarded Guardian response from a Cloudflare error
       // generated before the worker runs (for example an exhausted quota).
-      responseHeaders.set("X-Arman-Relay", "1");
+      responseHeaders.set("X-DucksConnect-Relay", "1");
       return new Response(upstream.body, { status: upstream.status, statusText: upstream.statusText, headers: responseHeaders });
     } catch {
       return fail(502, "upstream request failed");

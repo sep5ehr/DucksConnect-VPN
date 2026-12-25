@@ -37,7 +37,7 @@ func TestAppListDownloadKeepsPackageNames(t *testing.T) {
 	if err := DownloadAppList(context.Background(), client, dir, "ir"); err != nil {
 		t.Fatal(err)
 	}
-	if asked != "/ducksconnect-org/android-direct-apps/main/dist/ir.json" {
+	if asked != "/sep5ehr/DucksConnect-VPN/main/lists/direct-apps/ir.json" {
 		t.Fatalf("asked for %q", asked)
 	}
 	got := ReadAppList(dir, "ir")
@@ -79,7 +79,7 @@ func TestAppListFallsBackToTheMirror(t *testing.T) {
 	if err := DownloadAppList(context.Background(), &http.Client{Transport: rewriteTo{srv}}, dir, "ru"); err != nil {
 		t.Fatal(err)
 	}
-	if strings.Join(asked, " ") != "/ducksconnect-org/android-direct-apps/main/dist/ru.json /gh/ducksconnect-org/android-direct-apps@main/dist/ru.json" {
+	if strings.Join(asked, " ") != "/sep5ehr/DucksConnect-VPN/main/lists/direct-apps/ru.json /gh/sep5ehr/DucksConnect-VPN@main/lists/direct-apps/ru.json" {
 		t.Fatalf("asked %v", asked)
 	}
 	if got := ReadAppList(dir, "ru"); strings.Join(got, ",") != "by.mtbank.Moby" {

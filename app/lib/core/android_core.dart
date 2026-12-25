@@ -184,6 +184,11 @@ class AndroidCore {
     }
   }
 
+  /// Whether the user has signed in at this start; without it the tile and
+  /// the widget open the app instead of turning the VPN on.
+  static Future<void> setUnlocked(bool unlocked) =>
+      _channel.invokeMethod<void>('setUnlocked', {'unlocked': unlocked});
+
   /// Turns the VPN on (asking the user for the VPN permission the first
   /// time) or off. It throws [VpnNotAllowed] when the user refuses.
   static Future<void> setOn(bool on) async {

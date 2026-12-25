@@ -56,8 +56,8 @@ func h1Server(t *testing.T, protos []string) (*url.URL, *atomic.Int32) {
 					return
 				}
 				if req.Method != http.MethodConnect || req.Header.Get("Proxy-Authorization") != "Bearer good" ||
-					!strings.Contains(req.Header.Get("User-Agent"), "DucksConnect") {
-					io.WriteString(server, "HTTP/1.1 400 Bad Request (JWT)\r\nContent-Length: 0\r\nX-DucksConnect-Proxy-Auth-Failed: 1\r\n\r\n")
+					!strings.Contains(req.Header.Get("User-Agent"), "Firefox") {
+					io.WriteString(server, "HTTP/1.1 400 Bad Request (JWT)\r\nContent-Length: 0\r\nX-Fastly-Proxy-Auth-Failed: 1\r\n\r\n")
 					return
 				}
 				io.WriteString(server, "HTTP/1.1 200 Connection Established\r\n\r\n")

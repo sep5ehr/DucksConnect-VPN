@@ -16,21 +16,21 @@ import (
 
 func TestAllowed(t *testing.T) {
 	for host, want := range map[string]bool{
-		"accounts.firefox.com":           true,
-		"api.accounts.firefox.com":       true,
+		"accounts.firefox.com":      true,
+		"api.accounts.firefox.com":  true,
 		"API.Accounts.Firefox.com.": true,
-		"firefox.com":                    true,
-		"cdn.mozilla.net":                true,
-		"accounts.google.com":            true,
-		"appleid.apple.com":              true,
-		"notfirefox.com":                 false,
-		"firefox.com.example.net":        false,
-		"storage.googleapis.com":         false,
-		"example.com":                    false,
-		"127.0.0.1":                      false,
-		"151.101.129.91":                 false,
-		"::1":                            false,
-		"":                               false,
+		"firefox.com":               true,
+		"cdn.mozilla.net":           true,
+		"accounts.google.com":       true,
+		"appleid.apple.com":         true,
+		"notfirefox.com":            false,
+		"firefox.com.example.net":   false,
+		"storage.googleapis.com":    false,
+		"example.com":               false,
+		"127.0.0.1":                 false,
+		"151.101.129.91":            false,
+		"::1":                       false,
+		"":                          false,
 	} {
 		if got := Allowed(host); got != want {
 			t.Errorf("Allowed(%q) = %v, want %v", host, got, want)

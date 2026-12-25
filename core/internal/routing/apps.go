@@ -18,14 +18,13 @@ import (
 
 // AppListURLs are where a region's phone apps that should connect directly
 // come from by default, tried in order ({region} is its code):
-// ducksconnect-org/android-direct-apps (kept by hand there, each app with its
-// names, category, and stores), from GitHub, then through jsDelivr. The
+// the repository's lists/direct-apps folder, from GitHub, then through jsDelivr. The
 // list is JSON, only the
 // package names: {country, apps: [package, ...]}. The lists are GPL-3.0,
 // so they are downloaded, not shipped.
 var AppListURLs = []string{
-	"https://raw.githubusercontent.com/ducksconnect-org/android-direct-apps/main/dist/{region}.json",
-	"https://cdn.jsdelivr.net/gh/ducksconnect-org/android-direct-apps@main/dist/{region}.json",
+	"https://raw.githubusercontent.com/sep5ehr/DucksConnect-VPN/main/lists/direct-apps/{region}.json",
+	"https://cdn.jsdelivr.net/gh/sep5ehr/DucksConnect-VPN@main/lists/direct-apps/{region}.json",
 }
 
 // appListURLs are AppListURLs for region.

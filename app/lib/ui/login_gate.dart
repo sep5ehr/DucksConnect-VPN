@@ -1,8 +1,10 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 
 import '../core/account_page.dart';
+import '../core/android_core.dart';
 import '../core/core_api.dart';
 import '../core/core_controller.dart';
 import '../core/models.dart';
@@ -10,9 +12,8 @@ import 'signin_dialog.dart';
 import 'widgets.dart';
 
 /// Asked at every start of the app: the username and password lead to the
-/// user's page on the DucksConnect panel, and the Mozilla account on it is
-/// signed in. The accounts of the start before are removed first, so a
-/// revoked user is left with none.
+/// user's page on the DucksConnect panel, and the account on it is signed
+/// in. Without the page the app stays locked and the VPN off.
 class DucksConnectLoginGate extends StatefulWidget {
   const DucksConnectLoginGate({
     super.key,
@@ -52,8 +53,7 @@ class _DucksConnectLoginGateState extends State<DucksConnectLoginGate> {
     _startLock = _lock()..ignore();
   }
 
-  /// The lock of this start: a sign-in waits for it, so the two never
-  /// remove accounts at once.
+  /// The lock of this start: a sign-in waits for it.
   late final Future<void> _startLock;
 
   /// The core, once it answers.
@@ -66,29 +66,45 @@ class _DucksConnectLoginGateState extends State<DucksConnectLoginGate> {
     throw Exception('the core does not answer');
   }
 
-  /// Turns the VPN off and forgets every account.
+  /// Turns the VPN off until the user has signed in. On Android it also
+  /// stops the tile and the widget from turning it on.
   Future<void> _lock() async {
-    final api = await _api();
-    await api.setPower(false);
-    for (final account in (await api.accounts()).accounts) {
-      await api.removeAccount(account.id);
+    if (Platform.isAndroid) {
+      await AndroidCore.setUnlocked(false);
+      await AndroidCore.setOn(false);
     }
-    await widget.core.refresh(accountsToo: true);
+    await (await _api()).setPower(false);
   }
 
-  Future<bool> _signIn(MozillaLogin login) async {
+  /// Signs the core into the account on the user's page. An account the
+  /// core already holds is kept, so a start does not sign in anew (which can
+  /// ask for a code sent to the account's email). Every other account is
+  /// removed. Null when signed in, else why not.
+  Future<String?> _signIn(AccountLogin login) async {
     final api = await _api();
+    var kept = false;
+    for (final account in (await api.accounts()).accounts) {
+      if (!kept &&
+          account.email.toLowerCase() == login.email.toLowerCase() &&
+          account.enabled &&
+          !account.needsSignIn) {
+        kept = true;
+      } else {
+        await api.removeAccount(account.id);
+      }
+    }
+    if (kept) return null;
     var state = await api.startSignIn(login.email, login.password);
     while (!state.finished && state.step == SignInStep.working) {
       await Future<void>.delayed(const Duration(seconds: 1));
       state = await api.signInState(state.id);
     }
     if (!state.finished) {
-      // Mozilla asks for a code or a CAPTCHA.
-      if (!mounted) return false;
+      // A code or a CAPTCHA is asked for.
+      if (!mounted) return '';
       await showSignInDialog(context, widget.core, started: state);
     }
-    return (await api.accounts()).accounts.isNotEmpty;
+    return (await api.accounts()).accounts.isNotEmpty ? null : state.error;
   }
 
   Future<void> _continue() async {
@@ -110,18 +126,23 @@ class _DucksConnectLoginGateState extends State<DucksConnectLoginGate> {
     String? error;
     try {
       await _startLock.catchError((Object _) {});
-      await _lock();
       final login = await readAccountPage(accountPageUri(username, password));
       if (login == null) {
         error = isFa
             ? 'ورود ممکن نشد. نام کاربری و رمز را بررسی کنید.'
             : 'Sign-in failed. Check your username and password.';
-      } else if (!await _signIn(login)) {
-        error = isFa
-            ? 'اتصال به حساب ناموفق بود. دوباره تلاش کنید.'
-            : 'Could not sign in to the account. Try again.';
       } else {
-        await widget.core.refresh(accountsToo: true);
+        final why = await _signIn(login);
+        if (why == null) {
+          if (Platform.isAndroid) await AndroidCore.setUnlocked(true);
+          await widget.core.refresh(accountsToo: true);
+        } else {
+          error = isFa
+              ? 'اتصال به حساب ناموفق بود. دوباره تلاش کنید.'
+              : 'Could not sign in to the account. Try again.';
+          // The core's reason, for whoever runs the panel.
+          if (why.isNotEmpty) error = '$error\n$why';
+        }
       }
     } catch (_) {
       error = isFa

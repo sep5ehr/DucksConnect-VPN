@@ -58,7 +58,7 @@ class PortableEntry {
       '[Desktop Entry]\n'
       'Type=Application\n'
       'Name=DucksConnect\n'
-      "Comment=Free VPN through Mozilla's servers\n"
+      "Comment=DucksConnect VPN\n"
       'Exec=${execArg(program)}\n'
       'Icon=$icon\n'
       'Terminal=false\n'
