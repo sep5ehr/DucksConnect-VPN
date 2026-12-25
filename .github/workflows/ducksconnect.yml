@@ -137,7 +137,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ needs.prepare.outputs.source_sha }}
+          ref: main
       - uses: actions/setup-go@v5
         with:
           go-version-file: core/go.mod
@@ -175,7 +175,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ needs.prepare.outputs.source_sha }}
+          ref: main
       - uses: actions/setup-go@v5
         with:
           go-version-file: core/go.mod
