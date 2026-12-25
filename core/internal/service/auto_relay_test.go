@@ -19,10 +19,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/config"
-	"github.com/armanlife/arman-vpn-client/core/internal/controlplane"
-	"github.com/armanlife/arman-vpn-client/core/internal/evasion"
-	"github.com/armanlife/arman-vpn-client/core/internal/guardian"
+	"github.com/duckworks/ducksconnect/core/internal/config"
+	"github.com/duckworks/ducksconnect/core/internal/controlplane"
+	"github.com/duckworks/ducksconnect/core/internal/evasion"
+	"github.com/duckworks/ducksconnect/core/internal/guardian"
 )
 
 func TestAutomaticRelayKeepsCustomControlPlaneIsolated(t *testing.T) {

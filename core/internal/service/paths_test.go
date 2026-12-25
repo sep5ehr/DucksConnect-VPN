@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/accounts"
-	"github.com/armanlife/arman-vpn-client/core/internal/config"
+	"github.com/duckworks/ducksconnect/core/internal/accounts"
+	"github.com/duckworks/ducksconnect/core/internal/config"
 )
 
 func TestReconcileAccountOrder(t *testing.T) {

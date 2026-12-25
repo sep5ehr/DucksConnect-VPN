@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/evasion"
+	"github.com/duckworks/ducksconnect/core/internal/evasion"
 )
 
 // fakeEngine makes this test binary stand in for the engine: run with it

@@ -5,8 +5,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/config"
-	"github.com/armanlife/arman-vpn-client/core/internal/warp"
+	"github.com/duckworks/ducksconnect/core/internal/config"
+	"github.com/duckworks/ducksconnect/core/internal/warp"
 )
 
 // The fingerprints the settings take are the ones the engine has, and one

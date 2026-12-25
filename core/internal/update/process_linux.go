@@ -9,7 +9,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/appimage"
+	"github.com/duckworks/ducksconnect/core/internal/appimage"
 )
 
 // On Linux the app is the release's tar.gz, or its AppImage when it runs

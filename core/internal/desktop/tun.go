@@ -14,21 +14,21 @@ import (
 	"strings"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/appimage"
-	"github.com/armanlife/arman-vpn-client/core/internal/config"
-	"github.com/armanlife/arman-vpn-client/core/internal/egress"
-	"github.com/armanlife/arman-vpn-client/core/internal/logx"
-	"github.com/armanlife/arman-vpn-client/core/internal/portowner"
-	"github.com/armanlife/arman-vpn-client/core/internal/proxy"
-	"github.com/armanlife/arman-vpn-client/core/internal/service"
-	"github.com/armanlife/arman-vpn-client/core/internal/tunapi"
-	"github.com/armanlife/arman-vpn-client/core/internal/version"
-	"github.com/armanlife/arman-vpn-client/core/internal/warp"
+	"github.com/duckworks/ducksconnect/core/internal/appimage"
+	"github.com/duckworks/ducksconnect/core/internal/config"
+	"github.com/duckworks/ducksconnect/core/internal/egress"
+	"github.com/duckworks/ducksconnect/core/internal/logx"
+	"github.com/duckworks/ducksconnect/core/internal/portowner"
+	"github.com/duckworks/ducksconnect/core/internal/proxy"
+	"github.com/duckworks/ducksconnect/core/internal/service"
+	"github.com/duckworks/ducksconnect/core/internal/tunapi"
+	"github.com/duckworks/ducksconnect/core/internal/version"
+	"github.com/duckworks/ducksconnect/core/internal/warp"
 )
 
 // The TUN mode in the app's core process. While the daemon wants a TUN
 // (Daemon.TunWanted), tunSync holds a session with the TUN service
-// (cmd/arman-vpn-tun, protocol internal/tunapi): it opens the adapter,
+// (cmd/ducksconnect-tun, protocol internal/tunapi): it opens the adapter,
 // binds the core's own connections outside it (egress), routes everything
 // into it, and closes it when the mode changes, the proxy goes off, or the
 // app quits. However this process ends, its pipe connection ends with it,

@@ -14,8 +14,8 @@ import (
 
 	utls "github.com/refraction-networking/utls"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/evasion"
-	"github.com/armanlife/arman-vpn-client/core/internal/logx"
+	"github.com/duckworks/ducksconnect/core/internal/evasion"
+	"github.com/duckworks/ducksconnect/core/internal/logx"
 )
 
 // A way may list several server names for the engine's TLS handshakes

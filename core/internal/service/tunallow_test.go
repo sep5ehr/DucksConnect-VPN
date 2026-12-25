@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/config"
-	"github.com/armanlife/arman-vpn-client/core/internal/proxy"
-	"github.com/armanlife/arman-vpn-client/core/internal/routing"
+	"github.com/duckworks/ducksconnect/core/internal/config"
+	"github.com/duckworks/ducksconnect/core/internal/proxy"
+	"github.com/duckworks/ducksconnect/core/internal/routing"
 )
 
 // The phone's VPN refuses at once what Mozilla would refuse, unless the

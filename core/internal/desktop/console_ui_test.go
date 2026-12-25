@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/logx"
-	"github.com/armanlife/arman-vpn-client/core/internal/service"
+	"github.com/duckworks/ducksconnect/core/internal/logx"
+	"github.com/duckworks/ducksconnect/core/internal/service"
 )
 
 func TestConsoleMenuItems(t *testing.T) {

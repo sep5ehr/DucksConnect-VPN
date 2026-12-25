@@ -28,9 +28,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/evasion"
-	"github.com/armanlife/arman-vpn-client/core/internal/logx"
-	"github.com/armanlife/arman-vpn-client/core/internal/netstate"
+	"github.com/duckworks/ducksconnect/core/internal/evasion"
+	"github.com/duckworks/ducksconnect/core/internal/logx"
+	"github.com/duckworks/ducksconnect/core/internal/netstate"
 )
 
 // binary is the engine's path set by SetBinary; empty looks beside the

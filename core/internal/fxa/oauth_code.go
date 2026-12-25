@@ -12,8 +12,8 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/controlplane"
-	"github.com/armanlife/arman-vpn-client/core/internal/logx"
+	"github.com/duckworks/ducksconnect/core/internal/controlplane"
+	"github.com/duckworks/ducksconnect/core/internal/logx"
 )
 
 // exchangeSessionWithOAuthCode uses FxA's session-authenticated code grant

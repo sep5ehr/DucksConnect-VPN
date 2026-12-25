@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/evasion"
+	"github.com/duckworks/ducksconnect/core/internal/evasion"
 )
 
 // A way that lists several names is one to choose for; one with a single

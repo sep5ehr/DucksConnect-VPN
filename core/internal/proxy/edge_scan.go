@@ -14,7 +14,7 @@ import (
 
 	"golang.org/x/net/http2"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/logx"
+	"github.com/duckworks/ducksconnect/core/internal/logx"
 )
 
 // The edge scan: which of the profile's candidate addresses answer for

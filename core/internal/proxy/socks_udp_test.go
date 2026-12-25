@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/routing"
-	"github.com/armanlife/arman-vpn-client/core/internal/tun"
+	"github.com/duckworks/ducksconnect/core/internal/routing"
+	"github.com/duckworks/ducksconnect/core/internal/tun"
 )
 
 // fakeUDPTunnel echoes its packets, with its target in front.

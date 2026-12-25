@@ -62,9 +62,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/logx"
-	"github.com/armanlife/arman-vpn-client/core/internal/signing"
-	"github.com/armanlife/arman-vpn-client/core/internal/version"
+	"github.com/duckworks/ducksconnect/core/internal/logx"
+	"github.com/duckworks/ducksconnect/core/internal/signing"
+	"github.com/duckworks/ducksconnect/core/internal/version"
 )
 
 // The states of Status.
@@ -102,7 +102,7 @@ var windowsPackage = appPackage{
 	name:   func(v string) string { return "Arman-VPN-" + v + "-Windows-x64.zip" },
 	file:   "Arman-VPN-Windows-x64.zip",
 	app:    "arman-vpn.exe",
-	core:   "core/arman-vpn-core.exe",
+	core:   "core/ducksconnect-core.exe",
 	unpack: unzip,
 }
 

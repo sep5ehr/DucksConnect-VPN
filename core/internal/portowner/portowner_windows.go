@@ -8,7 +8,7 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/tunapi"
+	"github.com/duckworks/ducksconnect/core/internal/tunapi"
 )
 
 var (

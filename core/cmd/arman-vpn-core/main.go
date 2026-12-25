@@ -13,22 +13,22 @@ import (
 
 	"golang.org/x/term"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/desktop"
-	"github.com/armanlife/arman-vpn-client/core/internal/logx"
-	"github.com/armanlife/arman-vpn-client/core/internal/service"
-	"github.com/armanlife/arman-vpn-client/core/internal/update"
-	"github.com/armanlife/arman-vpn-client/core/internal/version"
+	"github.com/duckworks/ducksconnect/core/internal/desktop"
+	"github.com/duckworks/ducksconnect/core/internal/logx"
+	"github.com/duckworks/ducksconnect/core/internal/service"
+	"github.com/duckworks/ducksconnect/core/internal/update"
+	"github.com/duckworks/ducksconnect/core/internal/version"
 )
 
 func main() {
 	flag.Usage = func() {
 		out := flag.CommandLine.Output()
-		fmt.Fprintln(out, "Usage: arman-vpn-core [-data-dir DIR] [-plain] [-verbose]")
-		fmt.Fprintln(out, "       arman-vpn-core -tray [-data-dir DIR]")
-		fmt.Fprintln(out, "       arman-vpn-core -app [-data-dir DIR] [-verbose]   (started by the desktop app)")
-		fmt.Fprintln(out, "       arman-vpn-core -update -data-dir DIR   (a copy started by the app's core, to install an update)")
-		fmt.Fprintln(out, "       arman-vpn-core -add-account | -list-accounts | -panel [-data-dir DIR]")
-		fmt.Fprintln(out, "       arman-vpn-core -setup-server USERNAME [-data-dir DIR]   (install.sh, new Linux servers)")
+		fmt.Fprintln(out, "Usage: ducksconnect-core [-data-dir DIR] [-plain] [-verbose]")
+		fmt.Fprintln(out, "       ducksconnect-core -tray [-data-dir DIR]")
+		fmt.Fprintln(out, "       ducksconnect-core -app [-data-dir DIR] [-verbose]   (started by the desktop app)")
+		fmt.Fprintln(out, "       ducksconnect-core -update -data-dir DIR   (a copy started by the app's core, to install an update)")
+		fmt.Fprintln(out, "       ducksconnect-core -add-account | -list-accounts | -panel [-data-dir DIR]")
+		fmt.Fprintln(out, "       ducksconnect-core -setup-server USERNAME [-data-dir DIR]   (install.sh, new Linux servers)")
 		fmt.Fprintln(out)
 		fmt.Fprintln(out, "Without a command, runs the proxy service and its web dashboard (default")
 		fmt.Fprintln(out, "http://127.0.0.1:10820) with a status screen in the terminal (-plain prints the")
@@ -185,10 +185,10 @@ func runCommand(opts commandOptions) error {
 
 // appInTerminalHint tells someone who typed -app what that mode is for: it
 // waits for the desktop app to turn the proxy on.
-const appInTerminalHint = `arman-vpn-core: -app is the desktop app's mode: the proxy stays off until the
+const appInTerminalHint = `ducksconnect-core: -app is the desktop app's mode: the proxy stays off until the
 app or the panel's power button turns it on, the log goes to user-data/logs
 only, and closing this terminal stops it. In a terminal or as a service, run
-arman-vpn-core without -app: the proxy is on from the start (-plain prints
+ducksconnect-core without -app: the proxy is on from the start (-plain prints
 the log).`
 
 // runConsole runs the service in the terminal until Ctrl+C or SIGTERM.

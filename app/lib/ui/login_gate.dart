@@ -5,9 +5,8 @@ import 'package:flutter/material.dart';
 
 import 'widgets.dart';
 
-/// A lightweight per-launch DucksConnect access step. Credentials are only
-/// used locally to derive the URL; neither value is persisted or transmitted
-/// separately from the SHA-256 path.
+/// Per-launch DucksConnect access step. The credentials are used locally
+/// only to derive the requested SHA-256 URL and are not persisted.
 class DucksConnectLoginGate extends StatefulWidget {
   const DucksConnectLoginGate({super.key, required this.child});
 
@@ -25,6 +24,10 @@ class _DucksConnectLoginGateState extends State<DucksConnectLoginGate> {
   bool _entered = false;
   String? _error;
 
+  static const _navy = Color(0xFF1A2B3C);
+  static const _yellow = Color(0xFFFFD93D);
+  static const _cream = Color(0xFFFFFDF5);
+
   @override
   void dispose() {
     _username.dispose();
@@ -37,14 +40,13 @@ class _DucksConnectLoginGateState extends State<DucksConnectLoginGate> {
     final username = _username.text;
     final password = _password.text;
     final isFa = Localizations.localeOf(context).languageCode == 'fa';
-    if (username.isEmpty || password.isEmpty) {
+    if (username.trim().isEmpty || password.isEmpty) {
       setState(() => _error = isFa
           ? 'نام کاربری و رمز عبور را وارد کنید.'
           : 'Enter your username and password.');
       return;
     }
 
-    // The requested format is the exact concatenation, without a separator.
     final hash = sha256.convert(utf8.encode('$username$password')).toString();
     final url = 'https://ducks.gt.tc/vpn/$hash';
     setState(() {
@@ -71,125 +73,173 @@ class _DucksConnectLoginGateState extends State<DucksConnectLoginGate> {
     }
   }
 
+  InputDecoration _decoration({
+    required String label,
+    required IconData icon,
+    Widget? suffix,
+  }) => InputDecoration(
+    labelText: label,
+    prefixIcon: Icon(icon, color: _navy),
+    suffixIcon: suffix,
+    filled: true,
+    fillColor: Colors.white,
+    isDense: true,
+    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 18),
+    constraints: const BoxConstraints(minHeight: 58, maxHeight: 58),
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+      borderSide: const BorderSide(color: Color(0xFFD8E1E8)),
+    ),
+    enabledBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+      borderSide: const BorderSide(color: Color(0xFFD8E1E8)),
+    ),
+    focusedBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+      borderSide: const BorderSide(color: _navy, width: 1.6),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     if (_entered) return widget.child;
-    final theme = Theme.of(context);
     final isFa = Localizations.localeOf(context).languageCode == 'fa';
-    final direction = isFa ? TextDirection.rtl : TextDirection.ltr;
 
     return Directionality(
-      textDirection: direction,
+      textDirection: isFa ? TextDirection.rtl : TextDirection.ltr,
       child: Scaffold(
+        backgroundColor: _cream,
         body: SafeArea(
           child: Center(
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(24),
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 420),
-                child: Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(28),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Icon(Icons.egg_alt_rounded,
-                            size: 58, color: theme.colorScheme.primary),
-                        const SizedBox(height: 14),
-                        Text(
-                          'DucksConnect',
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.headlineSmall?.copyWith(
-                            fontWeight: FontWeight.w800,
-                          ),
+                constraints: const BoxConstraints(maxWidth: 440),
+                child: Container(
+                  padding: const EdgeInsets.fromLTRB(28, 30, 28, 24),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFFF9E8),
+                    borderRadius: BorderRadius.circular(22),
+                    border: Border.all(color: const Color(0xFFFFE7A0)),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Color(0x14000000),
+                        blurRadius: 24,
+                        offset: Offset(0, 10),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const Icon(Icons.flutter_dash_rounded,
+                          size: 62, color: _navy),
+                      const SizedBox(height: 12),
+                      const Text(
+                        'DucksConnect',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: _navy,
+                          fontSize: 26,
+                          fontWeight: FontWeight.w800,
                         ),
-                        const SizedBox(height: 8),
-                        Text(
-                          isFa
-                              ? 'برای ادامه، با حساب DucksConnect وارد شوید.'
-                              : 'Sign in with your DucksConnect account to continue.',
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 24),
-                        TextField(
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        isFa
+                            ? 'برای ادامه، با حساب DucksConnect وارد شوید.'
+                            : 'Sign in with your DucksConnect account to continue.',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(color: _navy, fontSize: 14),
+                      ),
+                      const SizedBox(height: 26),
+                      SizedBox(
+                        height: 58,
+                        child: TextField(
                           controller: _username,
+                          maxLines: 1,
                           textInputAction: TextInputAction.next,
                           autocorrect: false,
                           enableSuggestions: false,
-                          decoration: InputDecoration(
-                            labelText: isFa ? 'نام کاربری' : 'Username',
-                            prefixIcon: const Icon(Icons.person_outline),
-                            border: const OutlineInputBorder(),
+                          style: const TextStyle(color: _navy),
+                          decoration: _decoration(
+                            label: isFa ? 'نام کاربری' : 'Username',
+                            icon: Icons.person_outline_rounded,
                           ),
                         ),
-                        const SizedBox(height: 14),
-                        TextField(
+                      ),
+                      const SizedBox(height: 14),
+                      SizedBox(
+                        height: 58,
+                        child: TextField(
                           controller: _password,
+                          maxLines: 1,
                           obscureText: !_showPassword,
                           autocorrect: false,
                           enableSuggestions: false,
                           textInputAction: TextInputAction.done,
                           onSubmitted: (_) => _continue(),
-                          decoration: InputDecoration(
-                            labelText: isFa ? 'رمز عبور' : 'Password',
-                            prefixIcon: const Icon(Icons.lock_outline),
-                            border: const OutlineInputBorder(),
-                            suffixIcon: IconButton(
+                          style: const TextStyle(color: _navy),
+                          decoration: _decoration(
+                            label: isFa ? 'رمز عبور' : 'Password',
+                            icon: Icons.lock_outline_rounded,
+                            suffix: IconButton(
                               onPressed: () => setState(
                                   () => _showPassword = !_showPassword),
                               icon: Icon(_showPassword
                                   ? Icons.visibility_off
                                   : Icons.visibility),
+                              color: _navy,
                             ),
                           ),
                         ),
-                        if (_error != null) ...[
-                          const SizedBox(height: 12),
-                          Text(
-                            _error!,
-                            style: TextStyle(color: theme.colorScheme.error),
-                            textAlign: TextAlign.center,
-                          ),
-                        ],
-                        const SizedBox(height: 22),
-                        FilledButton.icon(
+                      ),
+                      if (_error != null) ...[
+                        const SizedBox(height: 12),
+                        Text(
+                          _error!,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(color: Color(0xFFE74C3C)),
+                        ),
+                      ],
+                      const SizedBox(height: 22),
+                      SizedBox(
+                        height: 52,
+                        child: FilledButton.icon(
                           onPressed: _opening ? null : _continue,
                           icon: _opening
                               ? const SizedBox(
                                   width: 18,
                                   height: 18,
-                                  child: CircularProgressIndicator(
-                                      strokeWidth: 2),
+                                  child: CircularProgressIndicator(strokeWidth: 2),
                                 )
-                              : const Icon(Icons.open_in_browser_rounded),
-                          label: Text(isFa
-                              ? 'ورود و باز کردن صفحه حساب'
-                              : 'Sign in and open account page'),
+                              : const Icon(Icons.login_rounded),
+                          label: Text(isFa ? 'ورود' : 'Sign in'),
                           style: FilledButton.styleFrom(
-                            minimumSize: const Size.fromHeight(50),
+                            backgroundColor: _yellow,
+                            foregroundColor: _navy,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
                           ),
                         ),
-                        const SizedBox(height: 12),
-                        Text(
-                          isFa
-                              ? 'صفحه حساب در مرورگر باز می‌شود. ورود به Mozilla را خودتان انجام دهید.'
-                              : 'The account page opens in your browser. Complete Mozilla sign-in yourself.',
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          'DuckWorks',
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                      ],
-                    ),
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        isFa
+                            ? 'صفحه حساب در مرورگر باز می‌شود. ورود به حساب سرویس را خودتان انجام دهید.'
+                            : 'Your account page opens in the browser. Complete the service sign-in yourself.',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(color: Color(0xFF536575), fontSize: 12),
+                      ),
+                      const SizedBox(height: 10),
+                      const Text(
+                        'DuckWorks',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: Color(0xFF718096), fontSize: 11),
+                      ),
+                    ],
                   ),
                 ),
               ),

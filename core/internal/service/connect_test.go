@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/netcheck"
-	"github.com/armanlife/arman-vpn-client/core/internal/proxy"
+	"github.com/duckworks/ducksconnect/core/internal/netcheck"
+	"github.com/duckworks/ducksconnect/core/internal/proxy"
 )
 
 func shortConnectWindow(t *testing.T) {

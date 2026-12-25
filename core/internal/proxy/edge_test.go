@@ -18,8 +18,8 @@ import (
 
 	"golang.org/x/net/http2"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/evasion"
-	"github.com/armanlife/arman-vpn-client/core/internal/resolver"
+	"github.com/duckworks/ducksconnect/core/internal/evasion"
+	"github.com/duckworks/ducksconnect/core/internal/resolver"
 )
 
 // testAddresses is a profile with other addresses of the servers, from the

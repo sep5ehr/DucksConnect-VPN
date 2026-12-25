@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/evasion"
-	"github.com/armanlife/arman-vpn-client/core/internal/guardian"
-	"github.com/armanlife/arman-vpn-client/core/internal/netstate"
-	"github.com/armanlife/arman-vpn-client/core/internal/proxy"
-	"github.com/armanlife/arman-vpn-client/core/internal/warp"
+	"github.com/duckworks/ducksconnect/core/internal/evasion"
+	"github.com/duckworks/ducksconnect/core/internal/guardian"
+	"github.com/duckworks/ducksconnect/core/internal/netstate"
+	"github.com/duckworks/ducksconnect/core/internal/proxy"
+	"github.com/duckworks/ducksconnect/core/internal/warp"
 )
 
 // A direct connection that tries a network that needed WARP gets no head

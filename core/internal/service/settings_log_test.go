@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/config"
+	"github.com/duckworks/ducksconnect/core/internal/config"
 )
 
 // The settings line names modes and switches, never an address or a login.

@@ -1,11 +1,11 @@
 // Command winres writes the Windows resources of an executable (its icon,
 // version information, and application manifest) as .syso objects that go
-// build links into the package in the current folder: ./cmd/arman-vpn-core,
-// or with -program tun ./cmd/arman-vpn-tun. scripts/build-windows.ps1 runs
+// build links into the package in the current folder: ./cmd/ducksconnect-core,
+// or with -program tun ./cmd/ducksconnect-tun. scripts/build-windows.ps1 runs
 // it before each build with the release version in APP_VERSION (else
 // version.Current):
 //
-//	APP_VERSION=1.1.0 go generate ./cmd/arman-vpn-core ./cmd/arman-vpn-tun
+//	APP_VERSION=1.1.0 go generate ./cmd/ducksconnect-core ./cmd/ducksconnect-tun
 //
 // The objects are build output, not kept in Git; a build without them has
 // no icon, version information, or manifest.
@@ -20,18 +20,18 @@ import (
 	"github.com/tc-hib/winres"
 	winversion "github.com/tc-hib/winres/version"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/desktop"
-	"github.com/armanlife/arman-vpn-client/core/internal/version"
+	"github.com/duckworks/ducksconnect/core/internal/desktop"
+	"github.com/duckworks/ducksconnect/core/internal/version"
 )
 
 // program is what each executable's version information says.
 type program struct{ description, name string }
 
 var programs = map[string]program{
-	"core": {"Arman VPN Core", "arman-vpn-core"},
+	"core": {"Arman VPN Core", "ducksconnect-core"},
 	// The administrator prompt shows this description when the app
 	// installs the service.
-	"tun": {"Arman VPN TUN", "arman-vpn-tun"},
+	"tun": {"Arman VPN TUN", "ducksconnect-tun"},
 }
 
 func main() {

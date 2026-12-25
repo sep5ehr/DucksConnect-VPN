@@ -16,8 +16,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/config"
-	"github.com/armanlife/arman-vpn-client/core/internal/resolver"
+	"github.com/duckworks/ducksconnect/core/internal/config"
+	"github.com/duckworks/ducksconnect/core/internal/resolver"
 )
 
 func relayHealthFixture(t *testing.T, handler http.HandlerFunc) (*relayHealthTest, string) {

@@ -12,12 +12,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/config"
-	"github.com/armanlife/arman-vpn-client/core/internal/portowner"
-	"github.com/armanlife/arman-vpn-client/core/internal/proxy"
-	"github.com/armanlife/arman-vpn-client/core/internal/service"
-	"github.com/armanlife/arman-vpn-client/core/internal/tunapi"
-	"github.com/armanlife/arman-vpn-client/core/internal/version"
+	"github.com/duckworks/ducksconnect/core/internal/config"
+	"github.com/duckworks/ducksconnect/core/internal/portowner"
+	"github.com/duckworks/ducksconnect/core/internal/proxy"
+	"github.com/duckworks/ducksconnect/core/internal/service"
+	"github.com/duckworks/ducksconnect/core/internal/tunapi"
+	"github.com/duckworks/ducksconnect/core/internal/version"
 )
 
 // fakeHost is the daemon as tunSync sees it, recording what it was told.
@@ -434,7 +434,7 @@ func TestAnOlderServiceIsUpdatedFirst(t *testing.T) {
 	svc.handlers <- func(c *tunapi.Conn) {
 		expect(t, c, tunapi.TypeHello)
 		c.Send(tunapi.Hello("1.0.0"))
-		if m := expect(t, c, tunapi.TypeUpdate); m.Path != `C:\App\core\arman-vpn-tun.exe` {
+		if m := expect(t, c, tunapi.TypeUpdate); m.Path != `C:\App\core\ducksconnect-tun.exe` {
 			t.Errorf("update from %q", m.Path)
 		}
 		c.Send(tunapi.Message{Type: tunapi.TypeUpdating})
@@ -442,7 +442,7 @@ func TestAnOlderServiceIsUpdatedFirst(t *testing.T) {
 	svc.handlers <- func(*tunapi.Conn) {} // the wait for the restart
 	svc.handlers <- healthyService(t, "2.0.0", nil)
 	host.wanted.Store(true)
-	defer runSync(t, host, `C:\App\core\arman-vpn-tun.exe`)()
+	defer runSync(t, host, `C:\App\core\ducksconnect-tun.exe`)()
 	if s := waitState(t, host, service.TunOn, ""); s.ServiceVersion != "2.0.0" {
 		t.Fatalf("on with %q", s.ServiceVersion)
 	}
@@ -471,12 +471,12 @@ func TestAfterTheAppsUpdateAnOlderServiceUpdatesAtOnce(t *testing.T) {
 	}
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
-	sync := newTunSync(host, `C:\App\core\arman-vpn-tun.exe`)
+	sync := newTunSync(host, `C:\App\core\ducksconnect-tun.exe`)
 	sync.refresh = true
 	go sync.run(ctx)
 	select {
 	case path := <-updated:
-		if path != `C:\App\core\arman-vpn-tun.exe` {
+		if path != `C:\App\core\ducksconnect-tun.exe` {
 			t.Fatalf("update from %q", path)
 		}
 	case <-time.After(5 * time.Second):
@@ -504,7 +504,7 @@ func TestACompatibleServiceThatRefusesTheUpdateIsStillUsed(t *testing.T) {
 		session(t, c, nil)
 	}
 	host.wanted.Store(true)
-	defer runSync(t, host, `C:\App\core\arman-vpn-tun.exe`)()
+	defer runSync(t, host, `C:\App\core\ducksconnect-tun.exe`)()
 	waitState(t, host, service.TunOn, "")
 }
 
@@ -529,7 +529,7 @@ func TestAServiceOfAnotherProtocol(t *testing.T) {
 				}
 			}
 			host.wanted.Store(true)
-			defer runSync(t, host, `C:\App\core\arman-vpn-tun.exe`)()
+			defer runSync(t, host, `C:\App\core\ducksconnect-tun.exe`)()
 			waitState(t, host, service.TunError, c.code)
 		})
 	}

@@ -12,8 +12,8 @@ import (
 	"os"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/controlplane"
-	"github.com/armanlife/arman-vpn-client/core/internal/securefile"
+	"github.com/duckworks/ducksconnect/core/internal/controlplane"
+	"github.com/duckworks/ducksconnect/core/internal/securefile"
 )
 
 const remoteSettingsURL = "https://firefox.settings.services.mozilla.com/v1/buckets/main/collections/vpn-serverlist/records"

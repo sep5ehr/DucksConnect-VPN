@@ -15,8 +15,8 @@ import (
 
 	"golang.org/x/net/http2"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/controlplane"
-	"github.com/armanlife/arman-vpn-client/core/internal/logx"
+	"github.com/duckworks/ducksconnect/core/internal/controlplane"
+	"github.com/duckworks/ducksconnect/core/internal/logx"
 )
 
 // The keepalive PINGs the connection this often and waits this long for

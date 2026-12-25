@@ -13,9 +13,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/accounts"
-	"github.com/armanlife/arman-vpn-client/core/internal/fxa"
-	"github.com/armanlife/arman-vpn-client/core/internal/guardian"
+	"github.com/duckworks/ducksconnect/core/internal/accounts"
+	"github.com/duckworks/ducksconnect/core/internal/fxa"
+	"github.com/duckworks/ducksconnect/core/internal/guardian"
 )
 
 // All credentials in this file are local fixtures; the control plane

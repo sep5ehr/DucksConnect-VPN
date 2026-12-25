@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/warp"
+	"github.com/duckworks/ducksconnect/core/internal/warp"
 )
 
 // WARP chosen as the location is for now: everything goes through WARP

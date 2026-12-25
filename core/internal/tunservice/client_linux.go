@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/appimage"
+	"github.com/duckworks/ducksconnect/core/internal/appimage"
 )
 
 // pkexec's exit statuses for the prompt (pkexec(1)).

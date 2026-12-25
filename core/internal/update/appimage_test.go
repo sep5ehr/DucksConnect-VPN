@@ -23,7 +23,7 @@ func TestAnAppImageReplacesItsFile(t *testing.T) {
 	old := thePackage
 	thePackage = appImagePackage(image)
 	t.Cleanup(func() { thePackage = old })
-	if got := AppDir("/tmp/.mount_x/arman-vpn/core/arman-vpn-core"); got != dir {
+	if got := AppDir("/tmp/.mount_x/arman-vpn/core/ducksconnect-core"); got != dir {
 		t.Fatalf("app folder %s", got)
 	}
 	if !strings.HasSuffix(PackageFile(), ".AppImage") || !HasApp(dir) {

@@ -13,7 +13,7 @@ import (
 )
 
 // PipeName is the service's named pipe.
-const PipeName = `\\.\pipe\arman-vpn-tun`
+const PipeName = `\\.\pipe\ducksconnect-tun`
 
 // pipeName is PipeName; tests use their own.
 var pipeName = PipeName
@@ -22,7 +22,7 @@ var pipeName = PipeName
 // also carries in its core folder.
 const (
 	ServiceName = "ArmanVPNTun"
-	ExeName     = "arman-vpn-tun.exe"
+	ExeName     = "ducksconnect-tun.exe"
 )
 
 // ErrNoService means no service answers: it is not installed, or it is

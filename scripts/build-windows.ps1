@@ -1,12 +1,12 @@
 # Builds the Windows app with its core into dist\:
-# - Arman-VPN-<version>\: arman-vpn.exe (the Flutter app),
-#   core\arman-vpn-core.exe (the Go core, which the app starts with -app),
-#   and core\arman-vpn-tun.exe (the TUN service, which the app or Setup
+# - DucksConnect-<version>\: DucksConnect.exe (the Flutter app),
+#   core\ducksconnect-core.exe (the Go core, which the app starts with -app),
+#   and core\ducksconnect-tun.exe (the TUN service, which the app or Setup
 #   installs; scripts\build-windows-tun.ps1 says how it is signed), to run
 #   here;
-# - Arman-VPN-<version>-Windows-x64.zip: the portable app, an "Arman VPN"
+# - DucksConnect-<version>-Windows-x64.zip: the portable app, an "DucksConnect"
 #   folder to unpack anywhere (or over an older one);
-# - Arman-VPN-<version>-Windows-Setup-x64.exe: the installer
+# - DucksConnect-<version>-Windows-Setup-x64.exe: the installer
 #   (app\windows\installer\arman-vpn.iss, Inno Setup 6).
 # The app keeps its data (accounts, settings, logs) in user-data beside it.
 # The zip and the installer are made from a clean copy, never with a
@@ -26,7 +26,7 @@ $match = Select-String -Path "$root\app\pubspec.yaml" -Pattern '^version:\s*(\d+
 if (-not $match) { throw 'No version in app\pubspec.yaml' }
 $version = $match.Matches[0].Groups[1].Value
 if ($AppVersion) { $version = $AppVersion }
-$out = "$root\dist\Arman-VPN-$version"
+$out = "$root\dist\DucksConnect-$version"
 if (Test-Path $out) { throw "$out already exists; bump the version in app\pubspec.yaml" }
 
 # Inno Setup's compiler: ISCC on the PATH, else its usual places.
@@ -70,8 +70,8 @@ try {
     $env:APP_VERSION = $version
     go generate ./cmd/arman-vpn-core
     if ($LASTEXITCODE -ne 0) { throw 'go generate failed' }
-    $ldflags = "-s -w -X github.com/armanlife/arman-vpn-client/core/internal/version.Current=$version"
-    if ($public) { $ldflags += " -X github.com/armanlife/arman-vpn-client/core/internal/signing.Key=$public" }
+    $ldflags = "-s -w -X github.com/duckworks/ducksconnect/core/internal/version.Current=$version"
+    if ($public) { $ldflags += " -X github.com/duckworks/ducksconnect/core/internal/signing.Key=$public" }
     # Optional local build settings (scripts\build-local.ps1), for a machine
     # that is set up to add its own. Without that file the ordinary client is
     # built, which is what this repository's sources make on their own.
@@ -81,9 +81,9 @@ try {
     }
     $ldflags += $local.Ldflags
     if ($local.Tags.Count -gt 0) {
-        go build -trimpath -tags ($local.Tags -join ',') -ldflags $ldflags -o "$out\core\arman-vpn-core.exe" ./cmd/arman-vpn-core
+        go build -trimpath -tags ($local.Tags -join ',') -ldflags $ldflags -o "$out\core\ducksconnect-core.exe" ./cmd/arman-vpn-core
     } else {
-        go build -trimpath -ldflags $ldflags -o "$out\core\arman-vpn-core.exe" ./cmd/arman-vpn-core
+        go build -trimpath -ldflags $ldflags -o "$out\core\ducksconnect-core.exe" ./cmd/arman-vpn-core
     }
     if ($LASTEXITCODE -ne 0) { throw 'go build failed' }
     & "$PSScriptRoot\build-windows-tun.ps1" -Version $version -Out "$out\core" -PublicKey $public
@@ -110,13 +110,10 @@ try {
     # 1.0.9, which the update of those versions checks for and starts: a
     # copy of the app, which starts the one under the new name, and an
     # empty file (core\internal\update\legacy.go). The installer does not.
-    Copy-Item "$app\arman-vpn.exe" "$app\firefox-vpn.exe"
-    New-Item -ItemType File "$app\core\firefox-vpn-core.exe" | Out-Null
-    $zip = "$root\dist\Arman-VPN-$version-Windows-x64.zip"
+    $zip = "$root\dist\DucksConnect-$version-Windows-x64.zip"
     Compress-Archive -Path $app -DestinationPath $zip -CompressionLevel Optimal -Force
-    Remove-Item "$app\firefox-vpn.exe", "$app\core\firefox-vpn-core.exe"
 
-    $setupName = "Arman-VPN-$version-Windows-Setup-x64"
+    $setupName = "DucksConnect-$version-Windows-Setup-x64"
     & $iscc /Q "/DAppVersion=$version" "/DSourceDir=$app" "/DOutputDir=$root\dist" "/DOutputName=$setupName" "$root\app\windows\installer\arman-vpn.iss"
     if ($LASTEXITCODE -ne 0) { throw 'the installer did not build' }
 } finally { Remove-Item -Recurse -Force $stage -ErrorAction SilentlyContinue }

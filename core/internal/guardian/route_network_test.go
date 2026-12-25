@@ -3,8 +3,8 @@ package guardian
 import (
 	"testing"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/netstate"
-	"github.com/armanlife/arman-vpn-client/core/internal/resolver"
+	"github.com/duckworks/ducksconnect/core/internal/netstate"
+	"github.com/duckworks/ducksconnect/core/internal/resolver"
 )
 
 // The route is remembered by the network's operator when known, which a

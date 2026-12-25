@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/routing"
+	"github.com/duckworks/ducksconnect/core/internal/routing"
 )
 
 func TestLoadCreatesDefaultConfig(t *testing.T) {

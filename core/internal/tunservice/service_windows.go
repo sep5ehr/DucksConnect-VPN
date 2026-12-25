@@ -18,9 +18,9 @@ import (
 	"golang.org/x/sys/windows/svc"
 	"golang.org/x/sys/windows/svc/mgr"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/logx"
-	"github.com/armanlife/arman-vpn-client/core/internal/tunapi"
-	"github.com/armanlife/arman-vpn-client/core/internal/version"
+	"github.com/duckworks/ducksconnect/core/internal/logx"
+	"github.com/duckworks/ducksconnect/core/internal/tunapi"
+	"github.com/duckworks/ducksconnect/core/internal/version"
 )
 
 // The installed service lives in Program Files, where only administrators
@@ -31,8 +31,8 @@ const (
 	installFolder = "Arman VPN"
 	displayName   = "Arman VPN TUN"
 	description   = "Runs the TUN mode of Arman VPN."
-	newExeName    = "arman-vpn-tun.new.exe"
-	oldExeName    = "arman-vpn-tun.old.exe"
+	newExeName    = "ducksconnect-tun.new.exe"
+	oldExeName    = "ducksconnect-tun.old.exe"
 )
 
 // usersKey holds the SIDs of the users who installed the service, the
@@ -410,7 +410,7 @@ func startDetached(exe, command string, copyFirst bool, args ...string) error {
 		if err != nil {
 			return err
 		}
-		tmp, err := os.CreateTemp(os.TempDir(), "arman-vpn-tun-cleanup-*.exe")
+		tmp, err := os.CreateTemp(os.TempDir(), "ducksconnect-tun-cleanup-*.exe")
 		if err != nil {
 			return err
 		}

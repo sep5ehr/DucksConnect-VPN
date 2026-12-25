@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/evasion"
+	"github.com/duckworks/ducksconnect/core/internal/evasion"
 )
 
 // The settings made by hand narrow the ways and reach the engine's

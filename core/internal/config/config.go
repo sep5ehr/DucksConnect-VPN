@@ -21,11 +21,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/guardian"
-	"github.com/armanlife/arman-vpn-client/core/internal/hellosplit"
-	"github.com/armanlife/arman-vpn-client/core/internal/resolver"
-	"github.com/armanlife/arman-vpn-client/core/internal/routing"
-	"github.com/armanlife/arman-vpn-client/core/internal/securefile"
+	"github.com/duckworks/ducksconnect/core/internal/guardian"
+	"github.com/duckworks/ducksconnect/core/internal/hellosplit"
+	"github.com/duckworks/ducksconnect/core/internal/resolver"
+	"github.com/duckworks/ducksconnect/core/internal/routing"
+	"github.com/duckworks/ducksconnect/core/internal/securefile"
 )
 
 // CurrentVersion is the config schema version written by this build.
@@ -152,7 +152,7 @@ func CleanTunPrograms(programs []TunProgram) []TunProgram {
 //	clear  turn the system proxy off, once when chosen (a setting this
 //	       program made is restored first)
 //	tun    leave the setting alone (restoring this program's) and send every
-//	       app's TCP through the TUN service (cmd/arman-vpn-tun) while the
+//	       app's TCP through the TUN service (cmd/ducksconnect-tun) while the
 //	       proxy is on; only the desktop app's core does it
 type SystemProxy struct {
 	Mode string `json:"mode"`

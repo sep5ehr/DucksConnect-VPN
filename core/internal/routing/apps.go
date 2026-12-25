@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/securefile"
+	"github.com/duckworks/ducksconnect/core/internal/securefile"
 )
 
 // AppListURLs are where a region's phone apps that should connect directly

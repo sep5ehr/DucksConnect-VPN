@@ -20,8 +20,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/egress"
-	"github.com/armanlife/arman-vpn-client/core/internal/tunapi"
+	"github.com/duckworks/ducksconnect/core/internal/egress"
+	"github.com/duckworks/ducksconnect/core/internal/tunapi"
 )
 
 // TestEndToEnd runs a TUN for real, on a computer whose network it may

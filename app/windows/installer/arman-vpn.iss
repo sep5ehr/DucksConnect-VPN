@@ -21,7 +21,7 @@
 ; again.
 
 #define AppName "DucksConnect"
-#define AppExe "arman-vpn.exe"
+#define AppExe "DucksConnect.exe"
 #define AppDir "DucksConnect"
 #ifndef AppVersion
   #define AppVersion "0.0.0"
@@ -43,10 +43,10 @@ AppId={{6F3A2C1E-9B4D-4E7A-8C21-5D0F7B9E4A63}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
-AppPublisher=Arman
-AppPublisherURL=https://github.com/armanlife/arman-vpn-client
-AppSupportURL=https://github.com/armanlife/arman-vpn-client/issues
-AppUpdatesURL=https://github.com/armanlife/arman-vpn-client/releases
+AppPublisher=DuckWorks
+AppPublisherURL=https://github.com/sep5ehr/DucksConnect-VPN
+AppSupportURL=https://github.com/sep5ehr/DucksConnect-VPN/issues
+AppUpdatesURL=https://github.com/sep5ehr/DucksConnect-VPN/releases
 VersionInfoVersion={#AppVersion}
 DefaultDirName={code:DefaultDir}
 ; The folder is asked on the first install only; an update goes where the

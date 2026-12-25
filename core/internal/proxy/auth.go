@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/fxa"
-	"github.com/armanlife/arman-vpn-client/core/internal/logx"
+	"github.com/duckworks/ducksconnect/core/internal/fxa"
+	"github.com/duckworks/ducksconnect/core/internal/logx"
 )
 
 const oauthRefreshLead = 2 * time.Minute

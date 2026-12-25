@@ -79,13 +79,13 @@ func TestUntarUnpacksTheAppFolder(t *testing.T) {
 		tarFolder("arman-vpn/"),
 		tarExe("arman-vpn/arman-vpn", "app"),
 		tarRegular("arman-vpn/lib/libapp.so", "lib"),
-		tarExe("arman-vpn/core/arman-vpn-core", "core"),
+		tarExe("arman-vpn/core/ducksconnect-core", "core"),
 	)
 	out := filepath.Join(t.TempDir(), "out")
 	if err := untar(file, out); err != nil {
 		t.Fatal(err)
 	}
-	if read(t, filepath.Join(out, "arman-vpn")) != "app" || read(t, filepath.Join(out, "core", "arman-vpn-core")) != "core" || read(t, filepath.Join(out, "lib", "libapp.so")) != "lib" {
+	if read(t, filepath.Join(out, "arman-vpn")) != "app" || read(t, filepath.Join(out, "core", "ducksconnect-core")) != "core" || read(t, filepath.Join(out, "lib", "libapp.so")) != "lib" {
 		t.Fatal("wrong layout")
 	}
 	if runtime.GOOS != "windows" {
@@ -158,8 +158,8 @@ func TestALinuxReleaseInstalls(t *testing.T) {
 	r := newRelease(t, "1.2.3")
 	r.files[PackageFile()] = appTar(t,
 		tarExe("arman-vpn/arman-vpn", "app 1.2.3"),
-		tarExe("arman-vpn/core/arman-vpn-core", "core 1.2.3"),
-		tarExe("arman-vpn/core/arman-vpn-tun", "tun 1.2.3"),
+		tarExe("arman-vpn/core/ducksconnect-core", "core 1.2.3"),
+		tarExe("arman-vpn/core/ducksconnect-tun", "tun 1.2.3"),
 	)
 	r.sign()
 	r.serve(t)
@@ -169,7 +169,7 @@ func TestALinuxReleaseInstalls(t *testing.T) {
 	appDir, dataDir := appFolder(t, "1.0.0", false)
 	write(t, filepath.Join(appDir, "arman-vpn"), "app 1.0.0")
 	p := installed(t, appDir, dataDir)
-	if read(t, filepath.Join(p.Package, "core", "arman-vpn-core")) != "core 1.2.3" || read(t, filepath.Join(p.Package, "arman-vpn")) != "app 1.2.3" {
+	if read(t, filepath.Join(p.Package, "core", "ducksconnect-core")) != "core 1.2.3" || read(t, filepath.Join(p.Package, "arman-vpn")) != "app 1.2.3" {
 		t.Fatalf("unpacked into %s", p.Package)
 	}
 }
@@ -182,8 +182,8 @@ func TestAMacReleaseInstalls(t *testing.T) {
 	files := []tarFile{
 		tarRegular("Arman VPN.app/Contents/Info.plist", "plist 1.2.3"),
 		tarExe("Arman VPN.app/Contents/MacOS/Arman VPN", "app 1.2.3"),
-		tarExe("Arman VPN.app/Contents/MacOS/arman-vpn-core", "core 1.2.3"),
-		tarExe("Arman VPN.app/Contents/MacOS/arman-vpn-tun", "tun 1.2.3"),
+		tarExe("Arman VPN.app/Contents/MacOS/ducksconnect-core", "core 1.2.3"),
+		tarExe("Arman VPN.app/Contents/MacOS/ducksconnect-tun", "tun 1.2.3"),
 	}
 	if runtime.GOOS != "windows" {
 		files = append(files, tarSymlink("Arman VPN.app/Contents/Frameworks/App.framework/App", "Versions/Current/App"))
@@ -197,7 +197,7 @@ func TestAMacReleaseInstalls(t *testing.T) {
 	appDir, dataDir := appFolder(t, "1.0.0", false)
 	p := installed(t, appDir, dataDir)
 	contents := filepath.Join(p.Package, "Contents")
-	if read(t, filepath.Join(contents, "MacOS", "arman-vpn-core")) != "core 1.2.3" || read(t, filepath.Join(contents, "MacOS", "Arman VPN")) != "app 1.2.3" {
+	if read(t, filepath.Join(contents, "MacOS", "ducksconnect-core")) != "core 1.2.3" || read(t, filepath.Join(contents, "MacOS", "Arman VPN")) != "app 1.2.3" {
 		t.Fatalf("unpacked into %s", p.Package)
 	}
 	if entries, _ := os.ReadDir(p.Package); len(entries) != 1 {
@@ -213,9 +213,9 @@ func TestAppDirIsTheFolderThatHoldsTheCore(t *testing.T) {
 		pkg       appPackage
 		exe, want string
 	}{
-		{windowsPackage, "/Users/a/Arman VPN/core/arman-vpn-core.exe", "/Users/a/Arman VPN"},
-		{linuxPackage, "/home/a/.local/opt/arman-vpn/core/arman-vpn-core", "/home/a/.local/opt/arman-vpn"},
-		{macPackage, "/Applications/Arman VPN.app/Contents/MacOS/arman-vpn-core", "/Applications/Arman VPN.app"},
+		{windowsPackage, "/Users/a/Arman VPN/core/ducksconnect-core.exe", "/Users/a/Arman VPN"},
+		{linuxPackage, "/home/a/.local/opt/arman-vpn/core/ducksconnect-core", "/home/a/.local/opt/arman-vpn"},
+		{macPackage, "/Applications/Arman VPN.app/Contents/MacOS/ducksconnect-core", "/Applications/Arman VPN.app"},
 	} {
 		thePackage = c.pkg
 		if got := AppDir(filepath.FromSlash(c.exe)); got != filepath.FromSlash(c.want) {

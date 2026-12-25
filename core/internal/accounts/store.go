@@ -17,8 +17,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/fxa"
-	"github.com/armanlife/arman-vpn-client/core/internal/securefile"
+	"github.com/duckworks/ducksconnect/core/internal/fxa"
+	"github.com/duckworks/ducksconnect/core/internal/securefile"
 )
 
 const (

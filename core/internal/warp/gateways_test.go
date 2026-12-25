@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/evasion"
+	"github.com/duckworks/ducksconnect/core/internal/evasion"
 )
 
 // fakeGateways answers handshakes as the gateways in delays do, after

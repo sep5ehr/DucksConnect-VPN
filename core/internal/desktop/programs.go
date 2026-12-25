@@ -4,15 +4,15 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/service"
-	"github.com/armanlife/arman-vpn-client/core/internal/tunapi"
+	"github.com/duckworks/ducksconnect/core/internal/service"
+	"github.com/duckworks/ducksconnect/core/internal/tunapi"
 )
 
 // ownPrograms are this app's own executables, which never skip the VPN by
 // choice.
 var ownPrograms = map[string]bool{
-	"arman-vpn.exe": true, "arman-vpn-core.exe": true, "arman-vpn-tun.exe": true,
-	"arman-vpn": true, "arman-vpn-core": true, "arman-vpn-tun": true,
+	"arman-vpn.exe": true, "ducksconnect-core.exe": true, "ducksconnect-tun.exe": true,
+	"arman-vpn": true, "ducksconnect-core": true, "ducksconnect-tun": true,
 }
 
 // runningPrograms are the programs running on this computer, for the TUN

@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/resolver"
+	"github.com/duckworks/ducksconnect/core/internal/resolver"
 )
 
 // A sign-in the DNS servers failed, with the system's DNS off, says so.

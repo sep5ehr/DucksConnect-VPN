@@ -10,7 +10,7 @@ import (
 func TestInside(t *testing.T) {
 	mount := filepath.Join(t.TempDir(), ".mount_abc")
 	for path, want := range map[string]bool{
-		filepath.Join(mount, "arman-vpn", "core", "arman-vpn-tun"): true,
+		filepath.Join(mount, "arman-vpn", "core", "ducksconnect-tun"): true,
 		mount:                            false,
 		filepath.Join(mount+"x", "file"): false,
 		filepath.Join(filepath.Dir(mount), "file"): false,
@@ -29,7 +29,7 @@ func TestNotFromTheAppImage(t *testing.T) {
 	if _, _, ok := Image(); ok {
 		t.Fatal("running from an AppImage")
 	}
-	path := filepath.Join(t.TempDir(), "arman-vpn-tun")
+	path := filepath.Join(t.TempDir(), "ducksconnect-tun")
 	if got, err := Staged(path); err != nil || got != path {
 		t.Fatalf("%s %v", got, err)
 	}
@@ -46,14 +46,14 @@ func TestStageCopiesTheFileAndItsSignature(t *testing.T) {
 			return filepath.Join(cache, "arman-vpn", "appimage"), err
 		}
 	})
-	src := filepath.Join(t.TempDir(), "arman-vpn-tun")
+	src := filepath.Join(t.TempDir(), "ducksconnect-tun")
 	os.WriteFile(src, []byte("tun 1"), 0o644)
 	os.WriteFile(src+".sig", []byte("sig 1"), 0o644)
 	got, err := stage(src)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got != filepath.Join(dir, "arman-vpn-tun") {
+	if got != filepath.Join(dir, "ducksconnect-tun") {
 		t.Fatal(got)
 	}
 	if data, _ := os.ReadFile(got); string(data) != "tun 1" {

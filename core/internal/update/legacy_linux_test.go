@@ -14,7 +14,7 @@ func TestMigrateFixesTheMenuEntryAndRemovesTheLinks(t *testing.T) {
 	os.MkdirAll(filepath.Join(app, "core"), 0o755)
 	os.WriteFile(filepath.Join(app, "arman-vpn"), []byte("app"), 0o755)
 	os.Symlink("arman-vpn", filepath.Join(app, "firefox-vpn"))
-	os.Symlink("arman-vpn-core", filepath.Join(app, "core", "firefox-vpn-core"))
+	os.Symlink("ducksconnect-core", filepath.Join(app, "core", "firefox-vpn-core"))
 	entry := filepath.Join(t.TempDir(), "com.arman.firefoxvpn.desktop")
 	old := desktopFile
 	desktopFile = func() string { return entry }

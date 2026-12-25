@@ -14,7 +14,7 @@ import (
 // relayKey is stamped in by the official build and is written in no
 // repository:
 //
-//	-ldflags "-X github.com/armanlife/arman-vpn-client/core/internal/evasion.relayKey=<hex>"
+//	-ldflags "-X github.com/duckworks/ducksconnect/core/internal/evasion.relayKey=<hex>"
 //
 // 64 hex characters, as the key file holds them. A build without it
 // authorizes nothing, so it simply does not use shared endpoints.
