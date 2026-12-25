@@ -132,7 +132,7 @@ jobs:
               p.write_text(s, encoding="utf-8")
           # Use the renamed Go module path in build-time linker flags.
           edit("scripts/build-windows.ps1", lambda s: s.replace("github.com/armanlife/arman-vpn-client/core/", "github.com/duckworks/ducksconnect/core/"))
-                    edit("app/windows/runner/Runner.rc", lambda s: s.replace('"Arman VPN"', '"DucksConnect"')
+          edit("app/windows/runner/Runner.rc", lambda s: s.replace('"Arman VPN"', '"DucksConnect"')
                .replace('"arman-vpn"', '"ducksconnect"').replace('"arman-vpn.exe"', '"DucksConnect.exe"')
                .replace('"Arman"', '"DuckWorks"'))
           edit("app/linux/CMakeLists.txt", lambda s: s.replace('set(BINARY_NAME "arman-vpn")', 'set(BINARY_NAME "ducksconnect")')
@@ -158,11 +158,11 @@ jobs:
           cat > README.md <<'EOF'
           # DucksConnect
 
-          DucksConnect is an independent VPN client derived from the open-source Arman VPN client.
+          DucksConnect is a VPN client distributed by DuckWorks. It includes third-party open-source components; see LICENSE for applicable notices and license terms.
 
           It is not made, owned, sponsored, or endorsed by Mozilla, Fastly, or the upstream authors, and is not affiliated with Mozilla. It relies on upstream services and does not provide VPN infrastructure or guarantee any monthly data allowance.
 
-          The upstream GPL-3.0 license and required notices are retained.
+          Applicable GPL-3.0 license terms and required third-party notices are retained in this repository.
           EOF
       - id: version
         name: Read app version
